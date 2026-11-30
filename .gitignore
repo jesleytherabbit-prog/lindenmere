@@ -3,6 +3,6 @@
 PRIVADO*
 DIRECTIVA*
 # solo referencia local
-foro/
+/foro/
 .DS_Store
 .claude/
