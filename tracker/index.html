@@ -3,55 +3,1283 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lindenmere, 1924 · Tracker</title>
 <meta name="robots" content="noindex">
-<title>Lindenmere, 1924</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=EB+Garamond:ital@0;1&family=IM+Fell+English+SC&family=La+Belle+Aurore&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IM+Fell+English+SC&family=La+Belle+Aurore&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
-:root{--verde:#24352E;--perg:#E9DFC9;--oro:#B39A70;--lluvia:#87999A;--vino:#714D4A}
-*{box-sizing:border-box}html,body{margin:0;height:100%}
-body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;overflow:hidden;position:relative;
-  color:var(--perg);font-family:'EB Garamond',Georgia,serif;
-  background:radial-gradient(circle at 0 0,rgba(0,0,0,.5),transparent 420px),radial-gradient(circle at 100% 100%,rgba(0,0,0,.55),transparent 520px),linear-gradient(160deg,#2b3f36 0%,#24352E 45%,#1c2a24 100%) fixed}
-/* niebla que se mueve despacio */
-.fog{position:fixed;inset:-20%;pointer-events:none;opacity:.55;
-  background:radial-gradient(ellipse 35% 14% at 20% 30%,rgba(225,232,226,.35),transparent 70%),
-             radial-gradient(ellipse 40% 16% at 75% 70%,rgba(225,232,226,.3),transparent 70%),
-             radial-gradient(ellipse 30% 12% at 55% 12%,rgba(225,232,226,.25),transparent 70%),
-             radial-gradient(ellipse 45% 18% at 30% 88%,rgba(225,232,226,.28),transparent 70%);
-  animation:drift 38s ease-in-out infinite;filter:blur(4px)}
-.fog.b{animation-duration:55s;animation-direction:reverse;opacity:.4}
-@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(6%)}}
-main{position:relative;z-index:1;width:min(520px,100%);text-align:center;border:1px solid rgba(179,154,112,.6);outline:1px solid rgba(179,154,112,.3);outline-offset:-7px;
-  padding:38px 26px 30px;background:rgba(10,16,13,.35);backdrop-filter:blur(2px);animation:in 1.6s ease}
-@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.bird{width:92px;height:86px;margin:0 auto 10px;background:url('https://i.imgur.com/heokY6j.png') center/contain no-repeat;
-  filter:drop-shadow(0 0 8px rgba(179,154,112,.4)) grayscale(.3);opacity:.85;animation:p 6s ease-in-out infinite}
-@keyframes p{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.k{font-family:'IM Fell English SC',Georgia,serif;letter-spacing:3px;font-size:12px;color:var(--oro)}
-h1{margin:10px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-style:italic;font-size:clamp(28px,7vw,40px);line-height:1.1}
-.rule{width:120px;height:1px;margin:18px auto;background:linear-gradient(90deg,transparent,var(--oro),transparent)}
-p{font-size:17px;line-height:1.55;color:#d9cdb5;margin:0 0 10px}
-.mano{font-family:'La Belle Aurore',cursive;color:var(--oro);font-size:19px;margin:16px 0 22px}
-nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-a{display:inline-block;padding:10px 18px;border:1px solid var(--oro);color:var(--perg);text-decoration:none;font-family:'IM Fell English SC',Georgia,serif;letter-spacing:2px;font-size:14px;transition:.25s}
-a:hover,a:focus{background:var(--perg);color:var(--verde)}
+:root{
+  --verde:#24352E; --verde2:#1c2a24; --musgo:#536454; --perg:#E9DFC9; --perg2:#DDD0B2;
+  --sepia:#67564A; --tinta:#3f342c; --lluvia:#87999A; --oro:#B39A70; --vino:#714D4A;
+  --serif:'EB Garamond',Georgia,serif; --titulo:'Cormorant Garamond',Georgia,serif;
+  --rotulo:'IM Fell English SC',Georgia,serif; --maquina:'Special Elite','Courier New',monospace;
+  --mano:'La Belle Aurore',cursive;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:var(--serif); color:var(--perg); min-height:100vh;
+  background:
+    radial-gradient(circle at 0 0,rgba(0,0,0,.5),transparent 420px),
+    radial-gradient(circle at 100% 100%,rgba(0,0,0,.55),transparent 520px),
+    linear-gradient(160deg,#2b3f36 0%,var(--verde) 45%,var(--verde2) 100%) fixed;
+}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 22px 60px}
+
+/* ---------- cabecera ---------- */
+header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;
+  border:1px solid rgba(179,154,112,.6);outline:1px solid rgba(179,154,112,.3);outline-offset:-6px;
+  padding:16px 26px;background:rgba(0,0,0,.12);position:relative;overflow:hidden}
+.bird{width:84px;height:78px;background:url('https://i.imgur.com/heokY6j.png') center/contain no-repeat;
+  filter:drop-shadow(0 0 8px rgba(179,154,112,.4))}
+.brand .kicker{font-family:var(--rotulo);font-size:12px;letter-spacing:3px;color:var(--oro)}
+.brand h1{margin:0;font-family:var(--titulo);font-weight:500;font-size:44px;line-height:1;letter-spacing:12px;text-transform:uppercase}
+.brand .sub{font-family:var(--rotulo);letter-spacing:4px;font-size:13px;color:var(--oro)}
+.clock{text-align:right}
+.clock .date{font-family:var(--titulo);font-style:italic;font-size:24px;color:var(--perg)}
+.clock .rep{font-family:var(--rotulo);font-size:12px;letter-spacing:2px;color:var(--lluvia);margin-top:2px}
+.franjas{display:inline-flex;gap:0;margin-top:8px;border:1px solid var(--oro)}
+.franjas span{font-family:var(--rotulo);font-size:12px;letter-spacing:2px;padding:4px 12px;color:var(--oro)}
+.franjas span.on{background:var(--oro);color:var(--verde)}
+.franjas span.on.noche{background:var(--vino);color:var(--perg)}
+
+/* ---------- pestañas ---------- */
+nav{display:flex;gap:6px;margin:22px 0 0;padding-left:8px;flex-wrap:wrap}
+nav button{background:linear-gradient(180deg,#2f4639,#24352E);color:var(--perg);border:0;
+  border-radius:6px 16px 0 0;padding:8px 22px 7px 16px;font-family:var(--rotulo);font-size:14px;letter-spacing:4px;
+  box-shadow:inset 0 -2px 0 rgba(179,154,112,.35)}
+nav button b{font-family:var(--titulo);color:var(--oro);margin-right:10px;font-weight:600}
+nav button.on{background:var(--perg);color:var(--verde);box-shadow:none}
+nav button.on b{color:var(--vino)}
+nav .spacer{flex:1}
+nav button.master{border-radius:16px;background:transparent;border:1px dashed rgba(179,154,112,.6);color:var(--oro);padding:6px 16px;margin-bottom:4px}
+nav button.master.on{background:var(--vino);color:var(--perg);border-style:solid}
+
+/* ---------- hoja ---------- */
+.sheet{background:
+    radial-gradient(circle at 96% 4%,rgba(103,86,74,.10),transparent 80px),
+    radial-gradient(ellipse at center,#EEE6D2 40%,var(--perg2) 100%);
+  color:var(--tinta);box-shadow:inset 0 0 70px rgba(103,86,74,.28),0 4px 18px rgba(0,0,0,.45);
+  padding:26px;min-height:520px}
+.tab{display:none}.tab.on{display:block}
+h2.sec{font-family:var(--rotulo);font-weight:400;letter-spacing:4px;font-size:17px;color:var(--verde);
+  border-bottom:1px solid rgba(103,86,74,.45);padding-bottom:6px;margin:0 0 16px}
+h2.sec:before{content:"";display:inline-block;width:8px;height:8px;background:var(--oro);transform:rotate(45deg);margin:0 10px 2px 0}
+.hint{font-style:italic;color:var(--sepia);font-size:15px}
+
+/* ---------- mapa ---------- */
+.mapgrid{display:grid;grid-template-columns:1fr 330px;gap:22px;align-items:start}
+.map{position:relative;aspect-ratio:1448/1086;border:1px solid var(--sepia);box-shadow:0 3px 12px rgba(60,40,20,.35);overflow:hidden;background:#cfc3a4}
+.map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.map .ruins{opacity:0;transition:opacity 2.5s ease}
+.map.reveal .ruins{animation:ghost 9s ease-in-out infinite}
+@keyframes ghost{0%,100%{opacity:0}45%,55%{opacity:.85}}
+/* niebla global por Desgaste: los bordes se van cerrando */
+.edgefog{position:absolute;inset:0;pointer-events:none;transition:box-shadow 1.5s ease, background 1.5s ease}
+.drift{position:absolute;inset:-10%;pointer-events:none;opacity:.0;transition:opacity 1.5s;
+  background:
+   radial-gradient(ellipse 30% 12% at 20% 30%,rgba(235,240,235,.75),transparent 70%),
+   radial-gradient(ellipse 35% 14% at 75% 70%,rgba(235,240,235,.7),transparent 70%),
+   radial-gradient(ellipse 28% 10% at 55% 15%,rgba(235,240,235,.6),transparent 70%);
+  animation:drift 40s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(5%)}}
+/* niebla de cada lugar bloqueado */
+.cloud{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(240,243,238,.97) 0,rgba(232,236,230,.93) 45%,rgba(225,230,225,.6) 68%,transparent 74%);
+  filter:blur(6px);transition:opacity 1.8s ease, transform 1.8s ease;animation:breath 7s ease-in-out infinite}
+.cloud.gone{opacity:0;transform:translate(-50%,-50%) scale(1.35)}
+@keyframes breath{0%,100%{filter:blur(6px)}50%{filter:blur(9px)}}
+/* puntos de cada lugar */
+.spot{position:absolute;transform:translate(-50%,-50%);border:0;background:transparent;padding:0}
+.spot .pin{display:block;width:16px;height:16px;margin:0 auto;background:var(--perg);border:2px solid var(--verde);transform:rotate(45deg);
+  box-shadow:0 0 0 3px rgba(233,223,201,.6),0 2px 6px rgba(0,0,0,.4);transition:.2s}
+.spot .lbl{display:block;margin-top:8px;white-space:nowrap;font-family:var(--rotulo);font-size:12px;letter-spacing:1px;
+  background:rgba(233,223,201,.92);color:var(--verde);padding:2px 8px;border:1px solid var(--sepia)}
+.spot:hover .pin,.spot.sel .pin{background:var(--oro);transform:rotate(45deg) scale(1.2)}
+.spot.sel .lbl{background:var(--verde);color:var(--perg)}
+.spot.locked .pin{background:var(--lluvia);border-color:#6d7c7d}
+.spot.hidden .pin{background:var(--vino);border-color:#3f2624}
+.spot.hidden .lbl{background:rgba(113,77,74,.9);color:var(--perg);font-style:italic}
+.spot.locked .lbl{font-style:italic;color:#6d7c7d;background:rgba(240,243,238,.85)}
+.spot .who{display:flex;gap:3px;justify-content:center;margin-top:4px}
+.spot .who i{width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,.35);display:block}
+.cart{position:absolute;left:3.6%;bottom:4.8%;width:27.4%;height:11.5%;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.cart b{font-family:var(--titulo);font-weight:600;letter-spacing:4px;text-indent:4px;text-transform:uppercase;color:var(--verde);font-size:clamp(11px,1.45vw,19px);line-height:1.1}
+.cart span{font-family:var(--rotulo);letter-spacing:2px;color:var(--sepia);font-size:clamp(9px,.9vw,12px)}
+/* panel lateral del lugar */
+.place{background:rgba(255,255,255,.25);border:3px double rgba(103,86,74,.55);padding:18px}
+.place h3{margin:0;font-family:var(--titulo);font-weight:500;font-size:28px;color:var(--verde)}
+.place .state{font-family:var(--rotulo);font-size:12px;letter-spacing:2px;color:var(--vino);margin-bottom:10px}
+.place p{margin:6px 0 12px;font-size:16px;line-height:1.45;text-align:justify}
+.place .lab{font-family:var(--rotulo);font-size:12px;letter-spacing:2px;color:var(--musgo);margin-top:14px;border-bottom:1px dotted rgba(103,86,74,.5);padding-bottom:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:14px;padding:2px 10px;border-radius:12px;background:rgba(36,53,46,.08);border:1px solid rgba(36,53,46,.25)}
+.chip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.clue{font-size:15px;padding:6px 0;border-bottom:1px dotted rgba(103,86,74,.35)}
+.clue small{font-family:var(--rotulo);color:var(--sepia);letter-spacing:1px}
+.legend{margin-top:16px;font-size:14px;color:var(--sepia);font-style:italic}
+
+/* ---------- personajes: pantalla de personaje ---------- */
+.charscreen{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:start}
+/* galería de cartas */
+.roster{display:flex;flex-direction:column;gap:12px}
+.card{position:relative;display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;text-align:left;
+  padding:8px 10px 8px 8px;background:linear-gradient(160deg,#2b3f36,#1c2a24);border:1px solid rgba(179,154,112,.45);
+  color:var(--perg);transition:transform .25s ease, box-shadow .25s ease, border-color .25s}
+.card:hover{transform:translateX(4px);box-shadow:0 6px 16px rgba(0,0,0,.35);border-color:var(--oro)}
+.card.on{border-color:var(--oro);box-shadow:0 0 0 1px var(--oro),0 0 18px rgba(179,154,112,.45);transform:translateX(8px)}
+.card.on:after{content:"";position:absolute;right:-9px;top:50%;width:14px;height:14px;margin-top:-7px;background:var(--oro);transform:rotate(45deg)}
+.card .mini{width:56px;height:56px;border-radius:50%;border:2px solid var(--c);box-shadow:0 0 0 2px rgba(179,154,112,.6);
+  display:flex;align-items:center;justify-content:center;font-family:var(--titulo);font-size:26px;background:#E9DFC9 center/cover;color:var(--c)}
+.card .cn{font-family:var(--titulo);font-weight:600;font-size:17px;line-height:1.1}
+.card .cg{font-family:var(--rotulo);font-size:9px;letter-spacing:1px;color:var(--oro)}
+.card .cbar{height:4px;background:rgba(233,223,201,.18);margin-top:6px;position:relative}
+.card .cbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--musgo),#8fae84)}
+.card .cbar.danger i{background:linear-gradient(90deg,var(--vino),#b07a75)}
+
+/* ficha grande */
+.sheetpj{position:relative;background:linear-gradient(170deg,#24352E,#1a2721);color:var(--perg);
+  border:1px solid rgba(179,154,112,.7);outline:1px solid rgba(179,154,112,.35);outline-offset:-7px;padding:26px 28px 24px;
+  box-shadow:0 10px 30px rgba(0,0,0,.45);overflow:hidden;animation:sheetIn .45s ease}
+@keyframes sheetIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sheetpj:before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 40% at 85% 0%,rgba(179,154,112,.10),transparent 70%),
+             radial-gradient(ellipse 50% 30% at 10% 100%,rgba(135,153,154,.10),transparent 70%)}
+.sheetpj .corner{position:absolute;width:26px;height:26px;border:2px solid var(--oro);opacity:.8}
+.sheetpj .c1{top:12px;left:12px;border-right:0;border-bottom:0}.sheetpj .c2{top:12px;right:12px;border-left:0;border-bottom:0}
+.sheetpj .c3{bottom:12px;left:12px;border-right:0;border-top:0}.sheetpj .c4{bottom:12px;right:12px;border-left:0;border-top:0}
+.hero{display:grid;grid-template-columns:170px 1fr 190px;gap:24px;align-items:center;position:relative}
+/* retrato ovalado */
+.portrait{position:relative;width:160px;height:200px;margin:0 auto}
+.portrait .oval{position:absolute;inset:0;border-radius:50%;border:3px solid var(--oro);
+  box-shadow:0 0 0 6px rgba(36,53,46,1),0 0 0 7px rgba(179,154,112,.6),0 8px 20px rgba(0,0,0,.5);
+  background:radial-gradient(ellipse at 50% 35%,#efe6cf,#cdbd98) center/cover;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;font-family:var(--titulo);font-size:72px;color:var(--c)}
+.portrait .oval.img{filter:sepia(.35) contrast(.95)}
+.portrait .ribbon{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);white-space:nowrap;
+  background:var(--c);color:#fff;font-family:var(--rotulo);font-size:10px;letter-spacing:2px;padding:3px 12px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.who-name h3{margin:0;font-family:var(--titulo);font-weight:500;font-size:40px;line-height:1;color:var(--perg);letter-spacing:1px}
+.who-name .epit{font-family:var(--mano);font-size:20px;color:var(--oro);margin-top:6px;min-height:1.4em}
+.statusline{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.badge{font-family:var(--rotulo);font-size:10px;letter-spacing:2px;padding:3px 10px;border:1px solid rgba(179,154,112,.6);color:var(--oro)}
+.badge.vino{background:var(--vino);border-color:var(--vino);color:var(--perg)}
+.badge.musgo{background:rgba(83,100,84,.6);border-color:var(--musgo);color:var(--perg)}
+/* aquí, con mini mapa */
+.here{display:block;width:100%;background:none;border:0;padding:0;color:var(--perg);text-align:left}
+.here .thumb{height:110px;border:1px solid var(--oro);background:url('img/mapa-1924.jpg') no-repeat;background-size:500%;position:relative;
+  box-shadow:inset 0 0 25px rgba(0,0,0,.45);transition:background-size .4s ease}
+.here:hover .thumb{background-size:420%}
+.here .thumb:after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;background:var(--oro);border:2px solid var(--verde);transform:rotate(45deg);
+  box-shadow:0 0 0 6px rgba(179,154,112,.25);animation:ping 2s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(179,154,112,.6)}100%{box-shadow:0 0 0 16px rgba(179,154,112,0)}}
+.here .k{font-family:var(--rotulo);font-size:10px;letter-spacing:2px;color:var(--oro);margin-top:6px}
+.here .v{font-family:var(--titulo);font-size:19px}
+.here .go{font-family:var(--rotulo);font-size:10px;letter-spacing:1px;color:var(--lluvia)}
+/* fila de medidores */
+.gauges{display:grid;grid-template-columns:190px 1fr;gap:26px;margin-top:30px;align-items:center}
+.ring{position:relative;width:180px;height:180px;margin:0 auto}
+.ring svg{position:absolute;inset:0;width:100%;height:100%}
+.ring svg.rot{transform:rotate(-90deg)}
+.ring .track{fill:none;stroke:rgba(233,223,201,.12);stroke-width:12}
+.ring .fill{fill:none;stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset 1s ease}
+.ring .tick{stroke:var(--vino);stroke-width:3}
+.ring .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring .mid b{font-family:var(--titulo);font-weight:500;font-size:56px;line-height:.9;color:var(--perg)}
+.ring .mid small{font-family:var(--rotulo);font-size:10px;letter-spacing:2px;color:var(--oro)}
+.ring .mid em{font-family:var(--mano);font-style:normal;font-size:15px;color:#a9c3a2;margin-top:4px}
+.ring.danger .mid em{color:#d6a39e}
+.meters{display:grid;gap:14px}
+.meter .top{display:flex;justify-content:space-between;align-items:baseline}
+.meter .k{font-family:var(--rotulo);font-size:11px;letter-spacing:2px;color:var(--oro)}
+.meter .v{font-family:var(--maquina);font-size:13px;color:var(--perg)}
+.pbar{height:12px;margin-top:5px;background:rgba(0,0,0,.35);border:1px solid rgba(179,154,112,.5);position:relative;overflow:hidden;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.pbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#8a6f45,var(--oro),#e2cc9a);transition:width 1s ease}
+.pbar i:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 55%)}
+.icons{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.icons svg{width:22px;height:22px;transition:transform .2s}
+.icons svg:hover{transform:scale(1.2) rotate(-6deg)}
+.duo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+/* pestañas internas */
+.subtabs{display:flex;gap:4px;margin-top:26px;border-bottom:1px solid rgba(179,154,112,.45)}
+.subtabs button{background:transparent;border:0;color:var(--lluvia);font-family:var(--rotulo);font-size:13px;letter-spacing:3px;padding:8px 16px;position:relative}
+.subtabs button.on{color:var(--perg)}
+.subtabs button.on:after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--oro)}
+.subtabs button:hover{color:var(--perg)}
+.subtabs button .n{font-family:var(--maquina);font-size:11px;color:var(--oro);margin-left:6px}
+.subpanel{padding-top:18px;min-height:190px;animation:sheetIn .35s ease}
+/* inventario por casillas */
+.slots{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.slot{aspect-ratio:1;position:relative;border:1px solid rgba(179,154,112,.45);background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;
+  transition:transform .2s, box-shadow .2s, border-color .2s;cursor:default}
+.slot.empty{opacity:.35;border-style:dashed}
+.slot svg{width:52%;height:52%}
+.slot:not(.empty):hover{transform:translateY(-3px);border-color:var(--oro);box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.slot.ancla{border-color:var(--oro);box-shadow:inset 0 0 18px rgba(179,154,112,.35);animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:inset 0 0 12px rgba(179,154,112,.25)}50%{box-shadow:inset 0 0 22px rgba(179,154,112,.55),0 0 10px rgba(179,154,112,.35)}}
+.slot .tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(4px);width:190px;opacity:0;pointer-events:none;transition:.2s;z-index:5;
+  background:var(--perg);color:var(--tinta);border:1px solid var(--sepia);padding:8px 10px;font-size:14px;line-height:1.3;text-align:left;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.slot .tip b{display:block;font-family:var(--titulo);font-size:17px;color:var(--verde)}
+.slot .tip .t2{font-family:var(--rotulo);font-size:10px;letter-spacing:1px;color:var(--oro)}
+.slot:hover .tip{opacity:1;transform:translateX(-50%)}
+.slot .pic{position:absolute;inset:8%;background:center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+body.is-master .slot{cursor:pointer}
+body.is-master .slot.empty{opacity:.6}
+body.is-master .slot.empty:after{content:"+";font-family:var(--titulo);font-size:28px;color:var(--oro)}
+.slot.editing{border-color:var(--vino)!important;box-shadow:0 0 0 2px var(--vino)!important}
+.itemedit{margin-top:16px;border:1px solid var(--vino);background:rgba(113,77,74,.14);padding:14px 16px;display:grid;grid-template-columns:90px 1fr;gap:14px;animation:sheetIn .3s ease}
+.itemedit .prev{width:90px;height:90px;border:1px solid rgba(179,154,112,.5);background:rgba(0,0,0,.25) center/contain no-repeat;display:flex;align-items:center;justify-content:center}
+.itemedit .prev svg{width:50%;height:50%}
+.itemedit h5{margin:0 0 8px;font-family:var(--rotulo);font-weight:400;letter-spacing:2px;font-size:12px;color:#e7c9c4}
+.itemedit label{display:block;font-family:var(--rotulo);font-size:10px;letter-spacing:1px;color:var(--oro);margin-top:8px}
+.itemedit input[type=text],.itemedit textarea{width:100%;background:var(--perg);border:1px solid var(--sepia);color:var(--tinta);font:15px var(--serif);padding:4px 8px}
+.itemedit textarea{height:52px;resize:vertical}
+.itemedit .row2{display:flex;gap:16px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.itemedit .row2 label{margin:0;display:flex;gap:6px;align-items:center}
+.itemedit button{background:var(--verde);color:var(--perg);border:1px solid var(--oro);padding:5px 14px;font-family:var(--rotulo);letter-spacing:2px;font-size:11px}
+.itemedit button.del{background:var(--vino)}
+.itemedit .small{font-size:13px;font-style:italic;color:#d9cdb5;margin-top:6px}
+.itemname{font-size:13px;color:var(--lluvia);text-align:center;margin-top:6px;line-height:1.2}
+.slotwrap{display:flex;flex-direction:column}
+/* diario de encargos */
+.quest{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px dotted rgba(179,154,112,.35)}
+.quest .q{width:22px;height:22px;border:1.5px solid var(--oro);transform:rotate(45deg);display:flex;align-items:center;justify-content:center}
+.quest .q{background:var(--oro)}.quest.done .q{background:transparent;opacity:.55}
+.quest .qt{font-size:17px}
+.quest .qf{font-family:var(--rotulo);font-size:10px;letter-spacing:1px;color:var(--lluvia)}
+.reward{font-family:var(--maquina);font-size:12px;padding:3px 10px;border:1px solid var(--oro);color:var(--oro);white-space:nowrap}
+.reward.used{border-color:rgba(135,153,154,.5);color:var(--lluvia);text-decoration:line-through}
+/* memoria */
+.mem{position:relative;padding:10px 4px 10px 26px;border-bottom:1px dotted rgba(179,154,112,.35);font-size:17px;line-height:1.4}
+.mem:before{content:"";position:absolute;left:6px;top:17px;width:7px;height:7px;background:var(--oro);transform:rotate(45deg)}
+.mem .src{display:block;font-family:var(--rotulo);font-size:10px;letter-spacing:1px;color:var(--lluvia);margin-top:3px}
+.mem.forgot{color:rgba(233,223,201,.45);filter:blur(1.6px);transition:filter .3s}
+.mem.forgot:before{background:var(--vino)}
+.mem.forgot:hover{filter:blur(.3px)}
+.mem.forgot:after{content:"OLVIDADA";position:absolute;right:4px;top:12px;font-family:var(--rotulo);font-size:9px;letter-spacing:2px;color:#d6a39e;filter:none}
+.navhint{font-family:var(--rotulo);font-size:10px;letter-spacing:2px;color:var(--lluvia);text-align:right;margin-top:14px}
+/* fichas en el mapa: retratos en vez de puntitos */
+.spot .who i{width:18px!important;height:18px!important;border:2px solid #fff!important;box-shadow:0 1px 3px rgba(0,0,0,.5);font-style:normal;font-family:var(--titulo);font-size:11px;line-height:14px;text-align:center;color:#fff;cursor:pointer}
+.chip.pjlink{cursor:pointer}.chip.pjlink:hover{background:rgba(179,154,112,.25)}
+@media (max-width:1000px){.charscreen{grid-template-columns:1fr}.roster{flex-direction:row;overflow-x:auto}.card{min-width:190px}.hero{grid-template-columns:1fr}.gauges{grid-template-columns:1fr}.slots{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- cuaderno ---------- */
+.twocol{display:grid;grid-template-columns:1.2fr 1fr;gap:26px}
+.note{border-bottom:1px dotted rgba(103,86,74,.45);padding:10px 0}
+.note .n{font-family:var(--rotulo);color:var(--vino);font-size:13px;letter-spacing:1px;margin-right:8px}
+.note .t{font-size:17px}
+.note .meta{font-family:var(--maquina);font-size:12px;color:var(--sepia);margin-top:3px}
+.note .who{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.note .who span{font-size:13px;padding:1px 8px;border-radius:10px;border:1px solid var(--c);color:var(--c)}
+.note .who span.off{opacity:.45;text-decoration:line-through;filter:blur(.4px)}
+.vec{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px dotted rgba(103,86,74,.45)}
+.vec .nm{font-family:var(--titulo);font-size:21px;font-weight:600;color:var(--verde)}
+.vec .rl{font-size:14px;font-style:italic;color:var(--sepia);grid-column:1/3}
+.steps{display:flex;gap:4px}
+.steps span{font-family:var(--rotulo);font-size:10px;letter-spacing:1px;padding:2px 6px;border:1px solid rgba(103,86,74,.4);color:var(--sepia)}
+.steps span.on{background:var(--musgo);color:var(--perg);border-color:var(--musgo)}
+.feather{display:inline-block;width:12px;height:30px;vertical-align:middle;margin-left:6px;transform:rotate(18deg);
+  background:linear-gradient(90deg,transparent 5px,#24352E 5px,#24352E 6px,transparent 6px),linear-gradient(180deg,#3d6b4a,#24352E);border-radius:50% 50% 50% 50%/70% 70% 30% 30%}
+
+/* ---------- registro ---------- */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-family:var(--rotulo);font-weight:400;letter-spacing:2px;font-size:12px;color:var(--musgo);text-align:left;border-bottom:1px solid var(--sepia);padding:6px 8px}
+td{padding:7px 8px;border-bottom:1px dotted rgba(103,86,74,.4);vertical-align:top}
+td.calc{font-family:var(--maquina);font-size:13px;white-space:nowrap}
+.res{font-family:var(--rotulo);font-size:12px;letter-spacing:1px;padding:2px 8px;white-space:nowrap}
+.res.ok{background:rgba(83,100,84,.18);color:var(--verde)}
+.res.ko{background:rgba(113,77,74,.15);color:var(--vino)}
+.turnhead{font-family:var(--titulo);font-style:italic;font-size:22px;color:var(--verde);margin:18px 0 6px}
+
+/* ---------- máster ---------- */
+.masterbar{display:none;margin-top:18px;border:1px solid var(--vino);background:rgba(113,77,74,.12);padding:16px 18px;color:var(--perg)}
+body.is-master .masterbar{display:block}
+.masterbar h4{margin:0 0 10px;font-family:var(--rotulo);font-weight:400;letter-spacing:3px;color:#e7c9c4}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 22px;align-items:end}
+.mgrid label{font-family:var(--rotulo);font-size:12px;letter-spacing:1px;color:var(--oro);display:block}
+.mgrid input[type=range]{width:100%}
+.mgrid select{width:100%;background:var(--perg);border:1px solid var(--sepia);font:15px var(--serif);padding:3px}
+.mval{font-family:var(--maquina);font-size:14px;color:var(--perg)}
+.mbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.mbtns button{background:var(--verde);color:var(--perg);border:1px solid var(--oro);padding:7px 16px;font-family:var(--rotulo);letter-spacing:2px;font-size:13px}
+.mbtns button.vino{background:var(--vino)}
+.mnote{font-size:14px;font-style:italic;color:#d9cdb5;margin-top:10px}
+body.is-master .spot{cursor:pointer}
+.fogpanel{margin-top:16px;border-top:1px solid rgba(179,154,112,.4);padding-top:12px}
+.fogpanel .row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:5px 0;border-bottom:1px dotted rgba(179,154,112,.25)}
+.fogpanel .nm{font-size:16px;color:var(--perg)}
+.seg{display:inline-flex;border:1px solid var(--oro)}
+.seg button{background:transparent;border:0;color:var(--oro);font-family:var(--rotulo);font-size:11px;letter-spacing:1px;padding:4px 10px}
+.seg button.on{background:var(--oro);color:var(--verde)}
+.seg button.on.o{background:var(--vino);color:var(--perg)}
+.seg button.on.n{background:var(--lluvia);color:var(--verde)}
+.fogcols{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+.secretflag{display:none;font-family:var(--rotulo);font-size:10px;letter-spacing:1px;color:var(--perg);background:var(--vino);padding:1px 6px;margin-left:6px}
+body.is-master .secretflag{display:inline}
+
+/* ---------- medianoche ---------- */
+.midnight{position:fixed;inset:0;background:radial-gradient(circle,rgba(20,26,22,.92),#05070a);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 1.2s ease;z-index:50;text-align:center}
+.midnight.on{opacity:1;pointer-events:auto}
+.midnight .big{font-family:var(--titulo);font-style:italic;font-size:54px;color:var(--perg)}
+.midnight .sm{font-family:var(--rotulo);letter-spacing:4px;color:var(--oro);margin-top:12px}
+.midnight .bells{font-family:var(--maquina);color:var(--lluvia);margin-top:22px;letter-spacing:6px;min-height:1.4em}
+
+footer{text-align:center;font-family:var(--rotulo);font-size:11px;letter-spacing:4px;color:var(--oro);margin-top:22px}
+@media (max-width:900px){.mapgrid,.twocol{grid-template-columns:1fr}.mgrid{grid-template-columns:1fr 1fr}header{grid-template-columns:auto 1fr}.clock{grid-column:1/3;text-align:left}}
+
+/* ---------- fase 2: retrato con marco de glicinas ---------- */
+.portrait{position:relative;width:170px;height:auto;aspect-ratio:2/3;margin:0 auto}
+.portrait .oval{position:absolute;left:15%;right:15%;top:12%;bottom:12%;inset:12% 15%;border-radius:50%;border:0;
+  box-shadow:inset 0 0 22px rgba(0,0,0,.35);background:radial-gradient(ellipse at 50% 35%,#efe6cf,#cdbd98) center/cover no-repeat;
+  display:flex;align-items:center;justify-content:center;font-family:var(--titulo);font-size:64px;color:var(--c)}
+.portrait .marco{position:absolute;inset:0;background:url('../creacion/img/marco.png') center/100% 100% no-repeat;pointer-events:none;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
+.portrait .ribbon{bottom:2%;z-index:2}
+
+/* ---------- fase 2: panel y editores de máster ---------- */
+.mhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.nube{font-family:var(--maquina);font-size:12px;color:#a9c3a2}
+.nube.mal{color:#e7a7a0}
+.mgrid .wide,.mnote.wide{grid-column:span 2}
+.mgrid + .mgrid{margin-top:12px}
+.stepper{display:inline-flex;align-items:center;gap:10px}
+.stepper button{background:var(--verde);color:var(--perg);border:1px solid var(--oro);width:28px;height:26px;padding:0;font-family:var(--titulo);font-size:18px;line-height:1}
+.mbtns button.ghost,.itemedit button.ghost,.medit button.ghost{background:transparent}
+.imp{margin-top:12px;border:1px solid rgba(179,154,112,.5);padding:12px 14px;background:rgba(0,0,0,.15)}
+.imp textarea{width:100%;height:110px;background:var(--perg);color:var(--tinta);border:1px solid var(--sepia);font:13px var(--maquina);padding:6px 8px;margin-top:8px}
+.itemedit.one{grid-template-columns:1fr}
+.lnk{background:none;border:0;padding:0;font-family:var(--rotulo);font-size:11px;letter-spacing:1px;color:var(--vino);text-decoration:underline;cursor:pointer}
+/* editores sobre el pergamino (cuaderno, registro, lugar) */
+.medit{border:1px solid var(--vino);background:rgba(113,77,74,.07);padding:12px 14px;margin:6px 0 16px}
+.medit.flat{margin-top:8px}
+.medit h5{margin:0 0 8px;font-family:var(--rotulo);font-weight:400;letter-spacing:2px;font-size:12px;color:var(--vino)}
+.medit label{font-family:var(--rotulo);font-size:11px;letter-spacing:1px;color:var(--musgo)}
+.medit input[type=text],.medit input[type=number],.medit textarea,.medit select{width:100%;background:#f6f0e1;border:1px solid rgba(103,86,74,.6);color:var(--tinta);font:15px var(--serif);padding:3px 7px}
+.medit textarea{height:62px;resize:vertical;margin-top:2px}
+.medit .row2{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.medit .row2 label{display:flex;gap:6px;align-items:center}
+.medit .row2 input[type=number]{width:70px}
+.medit .row2 select{width:auto}
+.medit button{background:var(--verde);color:var(--perg);border:1px solid var(--oro);padding:5px 14px;font-family:var(--rotulo);letter-spacing:2px;font-size:11px}
+.medit button.del{background:var(--vino)}
+.medit button.ghost{color:var(--verde)}
+.medit .small{font-size:13px;font-style:italic;color:var(--sepia);margin-top:6px}
+.rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 12px}
+.rgrid label{display:flex;flex-direction:column;gap:2px}
+.rgrid .w2{grid-column:span 2}
+.note .secretflag,.vec .secretflag,.clue .secretflag,.res + .secretflag{display:inline}
+/* ficha del PJ: edición de máster */
+.pjedit{margin-top:22px;border:1px solid var(--vino);background:rgba(113,77,74,.14);padding:14px 16px;animation:sheetIn .3s ease}
+.pjedit h5{margin:0 0 10px;font-family:var(--rotulo);font-weight:400;letter-spacing:2px;font-size:12px;color:#e7c9c4}
+.pjgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 14px}
+.pjgrid label,.pjnums label{display:flex;flex-direction:column;gap:3px;font-family:var(--rotulo);font-size:10px;letter-spacing:1px;color:var(--oro)}
+.pjedit input[type=text],.pjedit textarea,.pjedit select,.pjedit input[type=number]{background:var(--perg);border:1px solid var(--sepia);color:var(--tinta);font:15px var(--serif);padding:3px 7px;width:100%}
+.pjedit textarea{height:56px;resize:vertical}
+.pjnums{display:grid;grid-template-columns:repeat(6,1fr);gap:8px 14px;margin-top:12px}
+.pjnums .nf>span{display:block;font-family:var(--rotulo);font-size:10px;letter-spacing:1px;color:var(--oro);margin-bottom:3px;white-space:nowrap}
+.pjnums .nf>div{display:flex;align-items:center;gap:5px}
+.pjnums .nf input{width:54px!important}
+.pjnums .nf i{font-style:normal;color:var(--lluvia)}
+.pjedit .row2{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:15px}
+.pjedit .row2 label{display:flex;gap:6px;align-items:center}
+.pjedit .row2 label.pend{color:#e7c9c4}
+.pjedit button{background:var(--verde);color:var(--perg);border:1px solid var(--oro);padding:5px 14px;font-family:var(--rotulo);letter-spacing:2px;font-size:11px}
+.pjedit button.del{background:var(--vino)}
+.quest{grid-template-columns:28px 1fr auto auto}
+.qm{display:flex;gap:8px;align-items:center;font-family:var(--rotulo);font-size:10px;letter-spacing:1px;color:var(--lluvia)}
+.qm label{display:flex;gap:4px;align-items:center}
+.qm .x{background:var(--vino);color:var(--perg);border:0;width:22px;height:22px;padding:0;font-family:var(--rotulo)}
+.mem .mm{display:flex;gap:14px;margin-top:4px;font-family:var(--rotulo);font-size:10px;letter-spacing:1px;color:var(--oro)}
+.mem .mm label{display:flex;gap:4px;align-items:center;filter:none}
+.mem.ausente{opacity:.5}
+.mem.forgot .mm{filter:blur(0)}
+.card.nuevo{border-style:dashed;opacity:.8}
+.card.nuevo .mini{background:transparent;color:var(--oro);border-color:var(--oro)}
+/* registro */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tscroll table{min-width:620px}
+tr.revisar td{background:rgba(218,165,21,.12)}
+.res.rev{background:rgba(218,165,21,.2);color:#7a5a0c}
+td a{color:var(--vino);font-family:var(--rotulo);font-size:11px}
+/* inicio de sesión */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(5,8,7,.72);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .4s}
+.modal.on{opacity:1;pointer-events:auto}
+.mbox{width:min(380px,100%);background:linear-gradient(170deg,#24352E,#1a2721);border:1px solid rgba(179,154,112,.7);outline:1px solid rgba(179,154,112,.35);outline-offset:-7px;padding:26px 26px 20px;color:var(--perg);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.mbox h4{margin:0 0 6px;font-family:var(--rotulo);font-weight:400;letter-spacing:3px;color:#e7c9c4}
+.mbox p{margin:0 0 12px;font-style:italic;color:#d9cdb5;font-size:15px}
+.mbox label{display:block;font-family:var(--rotulo);font-size:11px;letter-spacing:1px;color:var(--oro);margin-top:10px}
+.mbox input{width:100%;background:var(--perg);border:1px solid var(--sepia);color:var(--tinta);font:16px var(--serif);padding:6px 8px;margin-top:3px}
+.lgerr{min-height:1.3em;margin-top:10px;font-size:14px;color:#e7a7a0}
+/* móvil */
+.slot:focus .tip{opacity:1;transform:translateX(-50%)}
+@media (max-width:1000px){.pjgrid{grid-template-columns:1fr 1fr}.pjnums{grid-template-columns:repeat(3,1fr)}.charscreen{grid-template-columns:minmax(0,1fr)}.roster{min-width:0;padding:2px 2px 8px}.card.on{transform:none}.card.on:after{display:none}.card:hover{transform:none}}
+@media (max-width:640px){
+  .wrap{padding:12px 12px 40px}
+  header{padding:12px 14px;gap:12px}
+  .bird{width:56px;height:52px}
+  .brand h1{font-size:30px;letter-spacing:6px}
+  .clock .date{font-size:18px}
+  .franjas span{padding:3px 7px;font-size:10px;letter-spacing:1px}
+  nav{padding-left:0;gap:4px}
+  nav button{padding:6px 10px 5px 8px;font-size:12px;letter-spacing:2px}
+  nav button b{margin-right:5px}
+  nav .spacer{display:none}
+  nav button.master{width:100%;margin-top:4px}
+  .sheet{padding:14px}
+  .spot .lbl{font-size:9px;padding:1px 4px;margin-top:4px}
+  .spot .pin{width:11px;height:11px}
+  .spot .who i{width:14px!important;height:14px!important;font-size:9px;line-height:10px}
+  .sheetpj{padding:18px 14px}
+  .who-name h3{font-size:30px}
+  .slots{grid-template-columns:repeat(3,1fr)}
+  .slot .tip{width:150px}
+  .itemedit{grid-template-columns:1fr}
+  .quest{grid-template-columns:24px 1fr}
+  .quest .reward,.quest .qm{grid-column:2}
+  .mgrid,.rgrid,.pjgrid,.twocol,.mapgrid{grid-template-columns:minmax(0,1fr)}
+  .medit .row2 select{max-width:100%}
+  .vec{grid-template-columns:minmax(0,1fr)}
+  .vec .rl{grid-column:auto}
+  .steps{flex-wrap:wrap}
+  .mgrid .wide,.mnote.wide,.rgrid .w2{grid-column:auto}
+  .pjnums{grid-template-columns:1fr 1fr}
+  .fogcols{grid-template-columns:1fr}
+  .fogpanel .row{grid-template-columns:1fr}
+  .masterbar{padding:12px}
+  .midnight .big{font-size:38px}
+}
 </style>
 </head>
 <body>
-<div class="fog" aria-hidden="true"></div><div class="fog b" aria-hidden="true"></div>
-<main>
-  <div class="bird" aria-hidden="true"></div>
-  <div class="k">LINDENMERE · 1924</div>
-  <h1>Todavía no estás en Lindenmere</h1>
-  <div class="rule"></div>
-  <p>Más allá de las colinas, la niebla no se levanta. El camino hacia el pueblo todavía no aparece en ningún mapa.</p>
-  <p>Vuelve cuando el augurey cante.</p>
-  <div class="mano">Mientras tanto, prepara tu mochila.</div>
-  <nav>
-    <a href="../creacion/">Creación de personaje</a>
-    <a href="../">Volver</a>
+<div class="wrap">
+  <header>
+    <div class="bird" aria-hidden="true"></div>
+    <div class="brand">
+      <div class="kicker">ACONTECIMIENTO · TRACKER</div>
+      <h1>Lindenmere</h1>
+      <div class="sub">1924</div>
+    </div>
+    <div class="clock">
+      <div class="date">Sábado, 14 de junio de 1924</div>
+      <div class="rep" id="rep"></div>
+      <div class="franjas" id="franjas"><span>MAÑANA</span><span>TARDE</span><span class="noche">MEDIANOCHE</span></div>
+    </div>
+  </header>
+
+  <nav id="nav">
+    <button data-tab="mapa" class="on"><b>I</b>Mapa</button>
+    <button data-tab="pjs"><b>II</b>Personajes</button>
+    <button data-tab="cuaderno"><b>III</b>Cuaderno</button>
+    <button data-tab="registro"><b>IV</b>Registro</button>
+    <span class="spacer"></span>
+    <button class="master" id="masterBtn">Vista de máster</button>
   </nav>
-</main>
+
+  <div class="sheet">
+    <!-- MAPA -->
+    <section class="tab on" id="tab-mapa">
+      <h2 class="sec">Mapa de Lindenmere</h2>
+      <div class="mapgrid">
+        <div>
+          <div class="map" id="map">
+            <img src="img/mapa-ruinas.jpg" class="ruins" alt="">
+            <img src="img/mapa-1924.jpg" class="base" alt="Mapa de Lindenmere" id="baseimg">
+            <div class="drift" id="drift"></div>
+            <div id="clouds"></div>
+            <div class="edgefog" id="edgefog"></div>
+            <div class="cart"><b>Lindenmere</b><span id="cartFranja"></span></div>
+            <div id="spots"></div>
+          </div>
+          <div class="legend">Los lugares cubiertos de niebla todavía no se exploraron. Toca un lugar para ver qué se sabe de él.</div>
+        </div>
+        <aside class="place" id="place"></aside>
+      </div>
+    </section>
+
+    <!-- PERSONAJES -->
+    <section class="tab" id="tab-pjs">
+      <h2 class="sec">Personajes</h2>
+      <div class="charscreen"><div class="roster" id="roster"></div><div id="charsheet"></div></div>
+      <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="vineGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#536454"/><stop offset="1" stop-color="#9fbf92"/></linearGradient><linearGradient id="vineGradD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#714D4A"/><stop offset="1" stop-color="#c58f88"/></linearGradient></defs></svg>
+    </section>
+
+    <!-- CUADERNO -->
+    <section class="tab" id="tab-cuaderno">
+      <div class="twocol">
+        <div>
+          <h2 class="sec">Pistas descubiertas</h2>
+          <div class="hint">Cada personaje recuerda distinto. Las pistas tachadas son las que alguien olvidó a medianoche.</div>
+          <div id="notes"></div>
+        </div>
+        <div>
+          <h2 class="sec">Vecinos conocidos</h2>
+          <div class="hint">Una pluma marca a quienes ya recuerdan entre un día y otro.</div>
+          <div id="vecinos"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTRO -->
+    <section class="tab" id="tab-registro">
+      <h2 class="sec">Registro de tiradas</h2>
+      <div class="hint">Cada tirada: 1d10 + Atributo + Habilidad + modificadores, contra la dificultad.</div>
+      <div id="registro"></div>
+    </section>
+  </div>
+
+
+  <!-- PANEL DE MÁSTER: solo aparece con sesión de máster. Todo lo de la trama llega desde Firebase, nunca desde este archivo. -->
+  <div class="masterbar" id="masterbar">
+    <div class="mhead"><h4>VISTA DE MÁSTER · SOLO TÚ VES ESTO</h4><span class="nube" id="nube"></span></div>
+    <div class="mgrid">
+      <div><label>Desgaste: <span class="mval" id="dsgVal"></span></label><input type="range" min="0" max="20" id="dsg"></div>
+      <div><label>Repetición</label><div class="stepper"><button data-rep="-1" aria-label="Restar">-</button><span class="mval" id="repVal"></span><button data-rep="1" aria-label="Sumar">+</button></div></div>
+      <div class="wide"><label>Finales disponibles</label><div class="mval" id="finales"></div></div>
+    </div>
+    <div class="mgrid" id="indic"></div>
+    <div class="mnote" id="tnotas"></div>
+    <div class="mbtns">
+      <button id="btnNoon">Avanzar franja</button>
+      <button class="vino" id="btnMid">Medianoche</button>
+      <button id="btnFogAll">Cubrir todo de niebla</button>
+      <button id="btnClearAll">Despejar todo</button>
+      <button id="btnReveal">Revelación</button>
+    </div>
+    <div class="mnote">Medianoche: +1 Arraigo a todos, +2 Desgaste, repetición +1, vuelve a Mañana y deja pendiente la tirada de medianoche de cada personaje. Quien esté inconsciente despierta curado y con +2 Arraigo.</div>
+    <div class="fogpanel"><h4>NIEBLA DE CADA LUGAR</h4><div class="fogcols" id="fogpanel"></div>
+    <div class="mnote">Oculto: el lugar no aparece para los jugadores (ni punto ni nombre, solo niebla). Con niebla: se ve el punto, pero dice "Envuelto en niebla". Despejado: se ve todo.</div></div>
+    <div class="fogpanel"><h4>EXCURSIONISTAS Y COPIA DE SEGURIDAD</h4>
+      <div class="mbtns">
+        <button id="btnImpPJ">Importar excursionista</button>
+        <button id="btnForo">Pegar del foro</button>
+        <button id="btnExp">Exportar JSON</button>
+        <button id="btnImp">Importar JSON</button>
+        <input type="file" id="fileImp" accept="application/json,.json" hidden>
+        <button class="vino" id="btnSalir">Cerrar sesión</button>
+      </div>
+      <div id="impBox"></div>
+    </div>
+  </div>
+
+  <footer>LINDENMERE, 1924 · <span id="pie">CARGANDO</span></footer>
+</div>
+
+<div class="midnight" id="midnight">
+  <div class="big">Medianoche</div>
+  <div class="sm">EL GRAMÓFONO DE LA PLAZA EMPIEZA A GIRAR</div>
+  <div class="bells" id="bells"></div>
+</div>
+
+<div class="modal" id="login" aria-hidden="true">
+  <form class="mbox" id="loginForm">
+    <h4>VISTA DE MÁSTER</h4>
+    <p>Entra con la cuenta de máster. Los jugadores ven el tracker sin entrar.</p>
+    <label for="lgMail">CORREO</label><input type="email" id="lgMail" autocomplete="username" required>
+    <label for="lgPass">CONTRASEÑA</label><input type="password" id="lgPass" autocomplete="current-password" required>
+    <div class="lgerr" id="lgErr"></div>
+    <div class="mbtns"><button type="submit" id="lgOk">Entrar</button><button type="button" class="ghost" id="lgCancel">Cancelar</button></div>
+  </form>
+</div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
+import { getFirestore, doc, onSnapshot, writeBatch, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
+
+/* =========================================================
+   NUBE
+   lindenmere/publico  → lo lee cualquiera; solo escribe la máster.
+   lindenmere/privado  → solo la máster lo lee y lo escribe.
+   Este archivo no trae datos de la trama: todo llega de Firebase
+   (o del JSON privado que la máster importa).
+   ========================================================= */
+const FB = { apiKey:"AIzaSyCK40yLbR9jEi4LSb3UNipmuD-ExXKfPwI", authDomain:"appsavada.firebaseapp.com", projectId:"appsavada" };
+const app = initializeApp(FB), db = getFirestore(app), auth = getAuth(app);
+const D_PUB = doc(db,'lindenmere','publico'), D_PRIV = doc(db,'lindenmere','privado');
+
+/* ---------- datos fijos (sin trama) ---------- */
+const GRUPOS = [['Gryffindor','#A3000D'],['Hufflepuff','#DAA515'],['Ravenclaw','#316996'],['Slytherin','#005C1F'],
+  ['Ex-Gryffindor','#803E3A'],['Ex-Hufflepuff','#d1cb9e'],['Ex-Ravenclaw','#769aaf'],['Ex-Slytherin','#4ca07d'],['Otros Adultos','#ae7952']];
+// Solo posiciones en el mapa. Nombres y descripciones viven en los datos privados.
+const LUGARES_BASE = [
+  {id:'l1',x:48,y:47,r:22},{id:'l2',x:75,y:24,r:18},{id:'l3',x:22,y:43,r:18},{id:'l4',x:44,y:68,r:20},{id:'l5',x:73,y:46,r:15},
+  {id:'l6',x:25,y:21,r:17},{id:'l7',x:26,y:63,r:12},{id:'l8',x:60,y:9,r:14},{id:'l9',x:84,y:70,r:17}];
+const FRANJAS = ['Mañana','Tarde','Medianoche'];
+const DIFS = [[25,'Imposible'],[21,'Épica'],[18,'Heroica'],[15,'Difícil'],[12,'Complicada'],[9,'Moderada'],[7,'Fácil'],[5,'Rutinaria']];
+const NIVELES = [5,7,9,12,15,18,21,25];
+const PASOS = ['DÉJÀ VU','CONFIANZA','RECUERDA'];
+
+/* ---------- utilidades ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url = s => { s = String(s || '').trim(); return /^https?:\/\/[^\s]+$/i.test(s) ? s.replace(/['"()\\<>]/g, c => '%' + c.charCodeAt(0).toString(16)) : ''; };
+const color = c => /^#[0-9a-f]{3,8}$/i.test(String(c || '')) ? c : '#536454';
+const colorDe = g => (GRUPOS.find(x => x[0] === g) || GRUPOS[8])[1];
+const num = (v, d = 0) => { const n = Number(v); return Number.isFinite(n) ? n : d; };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const nid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+const copia = o => JSON.parse(JSON.stringify(o));
+const hora = () => new Date().toLocaleTimeString('es', {hour:'2-digit', minute:'2-digit'});
+
+function blank(){
+  return { v:1,
+    estado:{repeticion:1, franja:0, desgaste:0, revelacion:false},
+    lugares: LUGARES_BASE.map(l => ({...l, nombre:'', desc:'', estado:'niebla'})),
+    pjs:[], pistas:{}, vecinos:[], registro:[],
+    trama:{indicadores:[], finales:[], memoria:null, notas:''} };
+}
+function normPJ(p){
+  const d = {nombre:'Sin nombre', lema:'', retrato:'', grupo:'Otros Adultos', color:'#ae7952', ficha:'', lugar:'l1', arraigo:0,
+    pa:[20,20], heridas:[0,3], pd:[0,1], pociones:[0,0], rituales:[0,0], inventario:[], encargos:[], pistas:[], olvidadas:[],
+    privado:{}, memoriaPendiente:false};
+  for (const k in d) if (p[k] == null) p[k] = copia(d[k]);
+  p.color = color(p.color);
+  return p;
+}
+function normalizar(o){
+  const b = blank(); o = Object.assign(b, o || {});
+  o.estado = Object.assign(blank().estado, o.estado);
+  o.trama = Object.assign(blank().trama, o.trama);
+  LUGARES_BASE.forEach(lb => { if (!o.lugares.find(l => l.id === lb.id)) o.lugares.push({...lb, nombre:'', desc:'', estado:'niebla'}); });
+  o.pjs.forEach(normPJ);
+  o.vecinos.forEach(v => { v.id = v.id || nid('v'); if (v.visible == null) v.visible = true; v.paso = num(v.paso); });
+  o.registro.forEach(t => { t.tiradas = t.tiradas || []; });
+  return o;
+}
+
+/* Lo que ven los jugadores: solo lo revelado. Se guarda en lindenmere/publico. */
+function publicar(S){
+  const vis = new Set(Object.entries(S.pistas).filter(([, v]) => v.revelada).map(([k]) => k));
+  const lugares = S.lugares.filter(l => l.estado !== 'oculto').map(l => l.estado === 'despejado'
+    ? {id:l.id, x:l.x, y:l.y, r:l.r, estado:'despejado', nombre:l.nombre, desc:l.desc}
+    : {id:l.id, x:l.x, y:l.y, r:l.r, estado:'niebla'});
+  const nubes = S.lugares.filter(l => l.estado === 'oculto').map(l => ({x:l.x, y:l.y, r:l.r}));
+  const pistas = {}; vis.forEach(k => { const v = S.pistas[k]; pistas[k] = {t:v.t, lugar:v.lugar, dia:v.dia}; });
+  const pjs = S.pjs.map(p => { const {privado, memoriaPendiente, ...r} = p; const c = copia(r);
+    c.pistas = p.pistas.filter(k => vis.has(k)); c.olvidadas = (p.olvidadas || []).filter(k => vis.has(k)); return c; });
+  const vecinos = S.vecinos.filter(v => v.visible).map(v => ({id:v.id, nombre:v.nombre, rol:v.rol, paso:v.paso}));
+  const registro = S.registro.map(t => ({turno:t.turno, tiradas:t.tiradas.filter(x => !x.privada && !x.revisar).map(({privada, ...x}) => x)})).filter(t => t.tiradas.length);
+  const e = S.estado;
+  return {v:1, estado:{repeticion:e.repeticion, franja:e.franja, revelacion:!!e.revelacion, velo:Math.min(4, Math.floor(e.desgaste / 5))},
+    lugares, nubes, pjs, pistas, vecinos, registro};
+}
+
+/* ---------- estado de la página ---------- */
+const PRUEBA = new URLSearchParams(location.search).has('prueba'); // ?prueba: carga datos.ejemplo.json y no guarda nada
+let S = null;            // todo (solo con sesión de máster)
+let PUB = null;          // lo que llega de lindenmere/publico
+let ES_MASTER = false, VISTA_M = false, abrirAlEntrar = false;
+let ESTADO, LUGARES = [], NUBES = [], PJS = [], PISTAS = {}, VECINOS = [], REGISTRO = [];
+let sel = 'l1', pjSel = null, pjTab = 'inv', editSlot = null, edPista = null, edVec = null, edTir = null;
+
+function vista(){
+  let V;
+  if (S && VISTA_M) V = S;
+  else if (S) V = publicar(S);
+  else V = PUB || publicar(blank());
+  ESTADO = V.estado; LUGARES = V.lugares || []; NUBES = V.nubes || []; PJS = (V.pjs || []).map(normPJ);
+  PISTAS = V.pistas || {}; VECINOS = V.vecinos || []; REGISTRO = V.registro || [];
+  if (!VISTA_M) ESTADO = {...ESTADO, desgaste:[0,6,11,16,19][ESTADO.velo || 0]};
+  if (!LUGARES.find(l => l.id === sel)) sel = (LUGARES[0] || {}).id;
+  if (!PJS.find(p => p.id === pjSel)) pjSel = (PJS[0] || {}).id || null;
+}
+const pjById = id => PJS.find(p => p.id === id);
+const lugarDe = id => LUGARES.find(l => l.id === id);
+const nombreLugar = id => { const l = lugarDe(id); return l && l.nombre ? l.nombre : 'Lugar sin explorar'; };
+const opcLugares = sid => (S ? S.lugares : LUGARES).map(l => `<option value="${l.id}" ${l.id === sid ? 'selected' : ''}>${esc(l.nombre || 'Sin nombre (' + l.id + ')')}</option>`).join('');
+
+/* ---------- guardado ---------- */
+let tSave = null, sucio = false, ultimo = '';
+function nube(t, mal){ const el = $('#nube'); if (el){ el.textContent = t; el.classList.toggle('mal', !!mal); } }
+function cambio(){ if (PRUEBA) { nube('Modo prueba: los cambios no se guardan'); return; } if (!S || !ES_MASTER) return; sucio = true; nube('Guardando...'); clearTimeout(tSave); tSave = setTimeout(guardar, 900); }
+async function guardar(){
+  if (!S || !ES_MASTER) return;
+  const txt = JSON.stringify(S), pub = JSON.stringify(publicar(S));
+  ultimo = txt;
+  try {
+    const b = writeBatch(db);
+    b.set(D_PRIV, {d:txt, at:serverTimestamp()});
+    b.set(D_PUB, {d:pub, at:serverTimestamp()});
+    await b.commit();
+    if (JSON.stringify(S) === txt) sucio = false;
+    nube('Guardado en la nube · ' + hora());
+  } catch (e) {
+    nube(e.code === 'permission-denied' ? 'Firebase rechazó el guardado: revisa las reglas.' : 'No se pudo guardar (' + (e.code || e.message) + '). Exporta una copia por las dudas.', true);
+  }
+}
+
+/* ---------- lectura en tiempo real ---------- */
+let repVista = null;
+onSnapshot(D_PUB, snap => {
+  PUB = snap.exists() ? JSON.parse(snap.data().d) : null;
+  const r = PUB ? PUB.estado.repeticion : null;
+  if (!S && repVista != null && r > repVista) campanas(() => {});
+  if (!S) { repVista = r; renderAll(); }
+}, e => { console.warn('Lindenmere: no pude leer el estado público', e); $('#pie').textContent = 'SIN CONEXIÓN CON LA NUBE'; });
+
+let unsubPriv = null;
+function escucharPrivado(){
+  unsubPriv = onSnapshot(D_PRIV, snap => {
+    ES_MASTER = true;
+    if (snap.metadata.hasPendingWrites) return;
+    if (!snap.exists()) {
+      if (!S) S = normalizar(null);
+      nube('Todavía no hay datos privados en la nube: usa «Importar JSON» con tu archivo privado.', true);
+    } else {
+      const txt = snap.data().d;
+      if (txt !== ultimo && !sucio) { S = normalizar(JSON.parse(txt)); ultimo = txt; nube('Sincronizado · ' + hora()); }
+    }
+    if (abrirAlEntrar) { abrirAlEntrar = false; ponerVista(true); return; }
+    renderAll();
+  }, e => {
+    ES_MASTER = false; S = null; if (unsubPriv) { unsubPriv(); unsubPriv = null; }
+    abrirLogin(e.code === 'permission-denied' ? 'Esta cuenta no tiene permiso de máster.' : 'No pude leer los datos privados (' + (e.code || e.message) + ').');
+    signOut(auth);
+  });
+}
+onAuthStateChanged(auth, u => {
+  if (u) { if (!unsubPriv) escucharPrivado(); }
+  else if (!PRUEBA) { if (unsubPriv) { unsubPriv(); unsubPriv = null; } S = null; ES_MASTER = false; ultimo = ''; sucio = false; ponerVista(false); }
+});
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+function renderClock(){
+  $('#rep').textContent = 'REPETICIÓN N.º ' + ESTADO.repeticion;
+  [...$('#franjas').children].forEach((s, i) => s.classList.toggle('on', i === ESTADO.franja));
+  $('#cartFranja').textContent = FRANJAS[ESTADO.franja].toUpperCase() + ' · DÍA ' + ESTADO.repeticion;
+}
+
+function renderMap(){
+  const map = $('#map'), master = VISTA_M;
+  map.classList.toggle('reveal', !!ESTADO.revelacion);
+  const d = ESTADO.desgaste / 20;
+  $('#edgefog').style.boxShadow = `inset 0 0 ${30 + d * 160}px ${10 + d * 90}px rgba(232,236,230,${.35 + d * .6})`;
+  $('#drift').style.opacity = Math.max(0, (ESTADO.desgaste - 4) / 16).toFixed(2);
+  const clouds = $('#clouds'), spots = $('#spots');
+  clouds.innerHTML = ''; spots.innerHTML = '';
+  const nube1 = (l, gone) => { const c = document.createElement('div'); c.className = 'cloud' + (gone ? ' gone' : '');
+    c.style.cssText = `left:${l.x}%;top:${l.y}%;width:${l.r * 1.9}%;height:${l.r * 1.6}%`; clouds.appendChild(c); };
+  NUBES.forEach(n => nube1(n, false));
+  LUGARES.forEach(l => {
+    const abierto = l.estado === 'despejado';
+    nube1(l, abierto);
+    if (l.estado === 'oculto' && !master) return;
+    const b = document.createElement('button');
+    b.className = 'spot' + (abierto ? '' : ' locked') + (l.estado === 'oculto' ? ' hidden' : '') + (sel === l.id ? ' sel' : '');
+    b.style.left = l.x + '%'; b.style.top = l.y + '%';
+    const aqui = PJS.filter(p => p.lugar === l.id), nm = l.nombre || 'Sin nombre';
+    const etiqueta = abierto ? nm : (l.estado === 'oculto' ? nm + ' (oculto)' : (master ? nm + ' (niebla)' : 'Envuelto en niebla'));
+    b.innerHTML = `<span class="pin"></span><span class="lbl">${esc(etiqueta)}</span>` +
+      ((abierto || master) && aqui.length ? `<span class="who">${aqui.map(p => `<i style="background:${color(p.color)}" title="${esc(p.nombre)}" data-pj="${p.id}">${esc(p.nombre[0])}</i>`).join('')}</span>` : '');
+    b.onclick = ev => { const t = ev.target.closest('[data-pj]'); if (t) { openPJ(t.dataset.pj); return; } sel = l.id; renderMap(); };
+    spots.appendChild(b);
+  });
+  if (!PUB && !S) $('#place').innerHTML = `<h3>Lindenmere</h3><div class="state">TODAVÍA EN SILENCIO</div><p class="hint">El tracker se abrirá cuando empiece el Acontecimiento.</p>`;
+  else renderPlace();
+}
+
+function renderPlace(){
+  const l = lugarDe(sel), box = $('#place'), master = VISTA_M;
+  if (!l) { box.innerHTML = ''; return; }
+  if (l.estado !== 'despejado' && !master) {
+    box.innerHTML = `<h3>Envuelto en niebla</h3><div class="state">SIN EXPLORAR</div><p class="hint">Desde aquí no se distingue nada. Habrá que acercarse para saber qué hay.</p>`;
+    return;
+  }
+  const aqui = PJS.filter(p => p.lugar === l.id);
+  const pistas = Object.entries(PISTAS).filter(([, v]) => v.lugar === l.id);
+  box.innerHTML = `<h3>${esc(l.nombre || 'Sin nombre')}</h3>
+    <div class="state">${l.estado === 'despejado' ? 'EXPLORADO' : (l.estado === 'oculto' ? 'OCULTO · LOS JUGADORES NO LO VEN' : 'CON NIEBLA · SOLO TÚ VES ESTO')}</div>
+    <p>${esc(l.desc)}</p>
+    <div class="lab">AQUÍ ESTÁN AHORA</div>
+    <div class="chips">${aqui.length ? aqui.map(p => `<span class="chip pjlink" data-pj="${p.id}"><i style="background:${color(p.color)}"></i>${esc(p.nombre)}</span>`).join('') : '<span class="hint">Nadie en esta franja.</span>'}</div>
+    <div class="lab">LO QUE SE DESCUBRIÓ AQUÍ</div>
+    ${pistas.length ? pistas.map(([, v]) => `<div class="clue">${esc(v.t)}${master && !v.revelada ? '<span class="secretflag">SIN REVELAR</span>' : ''}<br><small>DÍA ${esc(v.dia)}</small></div>`).join('') : '<div class="hint" style="margin-top:6px">Todavía nada.</div>'}
+    ${master ? `<div class="lab">EDITAR LUGAR</div><div class="medit flat">
+      <label>NOMBRE</label><input type="text" data-l="nombre" value="${esc(l.nombre)}">
+      <label>DESCRIPCIÓN</label><textarea data-l="desc">${esc(l.desc)}</textarea></div>` : ''}`;
+  box.querySelectorAll('[data-pj]').forEach(c => c.onclick = () => openPJ(c.dataset.pj));
+  box.querySelectorAll('[data-l]').forEach(el => el.onchange = () => { l[el.dataset.l] = el.value; cambio(); renderAll(); });
+}
+
+/* ---------- iconos ---------- */
+const ICON = {
+ reloj:'<circle cx="12" cy="13" r="7"/><path d="M12 9v4l3 2M10 3h4M12 3v3"/>',
+ camara:'<rect x="3" y="8" width="18" height="12" rx="1"/><circle cx="12" cy="14" r="3.5"/><path d="M8 8l2-3h4l2 3"/>',
+ foto:'<rect x="4" y="3" width="16" height="18"/><rect x="6" y="5" width="12" height="10"/><path d="M7 14l3-4 3 3 2-2 2 3"/>',
+ libreta:'<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M9 8h6M9 11h6M9 14h4"/>',
+ prismaticos:'<circle cx="7" cy="15" r="4"/><circle cx="17" cy="15" r="4"/><path d="M7 11V6h3v5M17 11V6h-3v5M10 9h4"/>',
+ varita:'<path d="M4 20L18 6"/><path d="M18 6l2-2M16 4l1 1M20 8l-1-1"/>',
+ bolsa:'<path d="M6 9h12l-1 11H7z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/>',
+ billete:'<rect x="3" y="7" width="18" height="10"/><path d="M15 7v10" stroke-dasharray="1.5 1.5"/><path d="M6 10h6M6 13h4"/>',
+ caja:'<rect x="4" y="7" width="16" height="11" rx="1"/><path d="M4 10h16"/>',
+ otro:'<path d="M12 3l8 9-8 9-8-9z"/>'
+};
+const ico = (k, c = '#B39A70') => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICON[k] || ICON.otro}</svg>`;
+const FEATHER = on => `<svg viewBox="0 0 24 24"><path d="M12 2c5 5 6 12 1 20-5-8-6-15-1-20z" fill="${on ? '#B39A70' : 'none'}" stroke="${on ? '#B39A70' : '#87999A'}" stroke-width="1.3" opacity="${on ? 1 : .6}"/><path d="M12.5 4v18" stroke="${on ? '#24352E' : '#87999A'}" stroke-width="1"/></svg>`;
+const WOUND = on => `<svg viewBox="0 0 24 24"><path d="M12 3l8 9-8 9-8-9z" fill="${on ? '#714D4A' : 'none'}" stroke="#a56f69" stroke-width="1.5"/></svg>`;
+const VIAL = (on, c) => `<svg viewBox="0 0 24 24"><path d="M10 3h4M10.5 3v5L6 18a2 2 0 0 0 2 3h8a2 2 0 0 0 2-3l-4.5-10V3" fill="none" stroke="${on ? c : '#5d6b62'}" stroke-width="1.4"/>${on ? `<path d="M7.2 15h9.6l1 3a1.5 1.5 0 0 1-1.4 2H7.6a1.5 1.5 0 0 1-1.4-2z" fill="${c}" opacity=".8"/>` : ''}</svg>`;
+const RUNE = on => `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="${on ? '#9fbf92' : '#5d6b62'}" stroke-width="1.4"/><path d="M12 6v12M8 9l8 6M16 9l-8 6" stroke="${on ? '#9fbf92' : '#5d6b62'}" stroke-width="1.2"/></svg>`;
+const rep = (n, f) => [...Array(clamp(num(n), 0, 30))].map((_, i) => f(i)).join('');
+
+/* ---------- personajes ---------- */
+function arraigoText(a){ return a >= 9 ? 'Anclado' : a >= 6 ? 'Se siente de aquí' : a >= 3 ? 'Se acostumbra' : 'Todavía de paso'; }
+function openPJ(id){ pjSel = id; editSlot = null; showTab('pjs'); renderPJs(); }
+const setPath = (o, path, v) => { const k = path.split('.'); let t = o; while (k.length > 1) { const x = k.shift(); t = t[x] = t[x] ?? {}; } t[k[0]] = v; };
+const getPath = (o, path) => path.split('.').reduce((t, k) => t == null ? t : t[k], o);
+
+function renderPJs(){
+  const master = VISTA_M;
+  $('#roster').innerHTML = PJS.map(p => `<button class="card ${p.id === pjSel ? 'on' : ''}" style="--c:${color(p.color)}" data-id="${p.id}">
+     <span class="mini" ${url(p.retrato) ? `style="background-image:url('${url(p.retrato)}')"` : ''}>${url(p.retrato) ? '' : esc(p.nombre[0])}</span>
+     <span><span class="cn">${esc(p.nombre)}</span><br><span class="cg">${esc(p.grupo).toUpperCase()}</span>
+     <span class="cbar ${p.arraigo >= 6 ? 'danger' : ''}"><i style="width:${clamp(p.arraigo, 0, 10) * 10}%"></i></span></span></button>`).join('')
+     + (master ? `<button class="card nuevo" id="pjNew"><span class="mini">+</span><span><span class="cn">Nuevo personaje</span><br><span class="cg">A MANO</span></span></button>` : '');
+  $('#roster').querySelectorAll('.card[data-id]').forEach(b => b.onclick = () => { pjSel = b.dataset.id; editSlot = null; renderPJs(); });
+  if ($('#pjNew')) $('#pjNew').onclick = () => {
+    if (S.pjs.length >= 9 && !confirm('Ya hay 9 excursionistas. ¿Agregar otro igual?')) return;
+    const p = normPJ({id:nid('pj'), nombre:'Nuevo personaje'}); S.pjs.push(p); pjSel = p.id; cambio(); renderAll();
+  };
+
+  const p = pjById(pjSel);
+  if (!p) { $('#charsheet').innerHTML = `<div class="hint" style="padding:20px 0">Todavía no llegó ningún excursionista.${master ? ' Usa «Importar excursionista» en el panel de máster o «Nuevo personaje».' : ''}</div>`; return; }
+  const lug = lugarDe(p.lugar), olv = p.olvidadas || [];
+  const C = 2 * Math.PI * 80, frac = clamp(p.arraigo, 0, 10) / 10, danger = p.arraigo >= 6;
+  const ticks = [3,6,9].map(n => { const t = n / 10 * 2 * Math.PI; const s = Math.sin(t), c = Math.cos(t);
+     const x1 = 90 + 70 * s, y1 = 90 - 70 * c, x2 = 90 + 92 * s, y2 = 90 - 92 * c, xl = 90 + 102 * s, yl = 90 - 102 * c + 3;
+     return `<line class="tick" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><text x="${xl}" y="${yl}" text-anchor="middle" font-size="10" fill="#d6a39e" font-family="IM Fell English SC">${n}</text>`; }).join('');
+  const slots = [...Array(6)].map((_, i) => { const o = p.inventario[i];
+     if (!o) return `<div class="slotwrap"><div class="slot empty ${editSlot === i ? 'editing' : ''}" data-i="${i}"></div><div class="itemname">&nbsp;</div></div>`;
+     const im = url(o.img);
+     return `<div class="slotwrap"><div class="slot ${o.ancla ? 'ancla' : ''} ${editSlot === i ? 'editing' : ''}" data-i="${i}" tabindex="0">${im ? `<span class="pic" style="background-image:url('${im}')"></span>` : ico(o.i, o.ancla ? '#e2cc9a' : '#B39A70')}
+       <div class="tip"><b>${esc(o.t)}</b>${o.ancla ? '<span class="t2">OBJETO ANCLA · 2034</span>' : ''}<div>${esc(o.d)}</div></div></div><div class="itemname">${esc(o.t)}</div></div>`; }).join('');
+
+  const quests = (p.encargos.length ? p.encargos.map((e, i) => `<div class="quest ${e.usado ? 'done' : ''}"><span class="q"></span>
+     <div><div class="qt">${esc(e.t)}</div><div class="qf">${e.usado ? 'RECOMPENSA USADA' : 'RECOMPENSA DISPONIBLE'}</div></div><span class="reward ${e.usado ? 'used' : ''}">${esc(e.r)}</span>
+     ${master ? `<span class="qm"><label><input type="checkbox" data-enc="${i}" ${e.usado ? 'checked' : ''}> Usada</label><button class="x" data-encx="${i}" title="Quitar encargo">x</button></span>` : ''}</div>`).join('')
+     : '<div class="hint" style="color:var(--lluvia)">Todavía no aceptó ningún encargo.</div>')
+     + (master ? `<div class="itemedit one"><div><h5>NUEVO ENCARGO</h5><label>ENCARGO</label><input type="text" id="enT"><label>RECOMPENSA</label><input type="text" id="enR" placeholder="+2 a Empatía">
+        <div class="row2"><label><input type="checkbox" id="enA" checked> Sumar +1 Arraigo (encargo aceptado)</label><button id="enS">AGREGAR</button></div></div></div>` : '');
+
+  const mems = master
+    ? Object.entries(S.pistas).map(([k, v]) => `<div class="mem ${olv.includes(k) ? 'forgot' : ''} ${p.pistas.includes(k) ? '' : 'ausente'}">${esc(v.t)}<span class="src">${esc(nombreLugar(v.lugar)).toUpperCase()} · DÍA ${esc(v.dia)}${v.revelada ? '' : ' · SIN REVELAR'}</span>
+        <span class="mm"><label><input type="checkbox" data-mem="${k}" ${p.pistas.includes(k) ? 'checked' : ''}> La conoce</label><label><input type="checkbox" data-olv="${k}" ${olv.includes(k) ? 'checked' : ''}> La olvidó</label></span></div>`).join('') || '<div class="hint" style="color:var(--lluvia)">No hay pistas cargadas. Agrégalas en el Cuaderno.</div>'
+    : (p.pistas.map(k => { const v = PISTAS[k]; if (!v) return '';
+        return `<div class="mem ${olv.includes(k) ? 'forgot' : ''}">${esc(v.t)}<span class="src">${esc(nombreLugar(v.lugar)).toUpperCase()} · DÍA ${esc(v.dia)}</span></div>`; }).join('') || '<div class="hint" style="color:var(--lluvia)">Todavía no recuerda ninguna pista.</div>');
+
+  let editor = '';
+  if (master && pjTab === 'inv' && editSlot !== null) {
+    const o = p.inventario[editSlot] || {t:'', d:'', img:'', ancla:false, i:'otro'};
+    editor = `<div class="itemedit"><div class="prev" id="ePrev" style="${url(o.img) ? `background-image:url('${url(o.img)}')` : ''}">${url(o.img) ? '' : ico(o.i || 'otro')}</div>
+      <div><h5>EDITAR OBJETO · CASILLA ${editSlot + 1}</h5>
+      <label>NOMBRE</label><input type="text" id="eT" value="${esc(o.t)}">
+      <label>DESCRIPCIÓN</label><textarea id="eD">${esc(o.d)}</textarea>
+      <label>IMAGEN (ENLACE DE IMGUR, TERMINADO EN .PNG O .JPG)</label><input type="text" id="eI" placeholder="https://i.imgur.com/xxxxxxx.png" value="${esc(o.img)}">
+      <div class="row2"><label><input type="checkbox" id="eA" ${o.ancla ? 'checked' : ''}> Objeto ancla de 2034</label>
+        <button id="eSave">GUARDAR</button>${p.inventario[editSlot] ? '<button class="del" id="eDel">QUITAR OBJETO</button>' : ''}<button id="eCancel" class="ghost">CANCELAR</button></div>
+      <div class="small">Usa el enlace directo de la imagen (el de i.imgur.com). Un PNG con fondo transparente queda mejor en la casilla.</div></div></div>`;
+  }
+  const panel = pjTab === 'inv' ? `<div class="slots">${slots}</div>${editor}<div class="navhint" style="text-align:left">${master ? 'Vista de máster: haz clic en una casilla para editar el objeto o agregar uno nuevo.' : 'Pasa el cursor (o toca) un objeto para ver su descripción. El objeto ancla brilla.'}</div>`
+              : pjTab === 'enc' ? quests : mems;
+  const pots = rep(p.pociones[1], i => VIAL(i < p.pociones[0], '#9b7fb8'));
+  const rits = rep(p.rituales[1], i => RUNE(i < p.rituales[0]));
+  const ret = url(p.retrato), conocidas = p.pistas.filter(k => master ? S.pistas[k] : PISTAS[k]);
+
+  let ficha = '';
+  if (master) {
+    const n = (k, mn = 0, mx = 99) => `<input type="number" data-k="${k}" value="${esc(getPath(p, k))}" min="${mn}" max="${mx}">`;
+    const t = (k, lbl, ph = '') => `<label>${lbl}<input type="text" data-k="${k}" value="${esc(getPath(p, k))}" placeholder="${ph}"></label>`;
+    const ta = (k, lbl) => `<label>${lbl}<textarea data-k="${k}">${esc(getPath(p, k))}</textarea></label>`;
+    const mem = S.trama.memoria;
+    const memDif = mem && mem.base != null ? ` · ${esc(mem.texto || 'Tirada')} contra ${num(mem.base) + num(p.arraigo)}` : '';
+    ficha = `<div class="pjedit"><h5>FICHA DE ${esc(p.nombre).toUpperCase()} · SOLO MÁSTER</h5>
+      <div class="pjgrid">${t('nombre', 'NOMBRE')}${t('lema', 'LEMA')}${t('retrato', 'RETRATO (ENLACE)', 'https://i.imgur.com/...')}${t('ficha', 'FICHA DEL FORO', 'https://hp-avada-kedavra.foroactivo.com/...')}
+        <label>GRUPO<select data-k="grupo">${GRUPOS.map(([g]) => `<option ${g === p.grupo ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
+        <label>UBICACIÓN<select data-k="lugar">${opcLugares(p.lugar)}</select></label></div>
+      <div class="pjnums">
+        <div class="nf"><span>ARRAIGO</span><div>${n('arraigo', 0, 10)}</div></div>
+        <div class="nf"><span>PA</span><div>${n('pa.0')}<i>/</i>${n('pa.1')}</div></div>
+        <div class="nf"><span>HERIDAS</span><div>${n('heridas.0')}<i>/</i>${n('heridas.1')}</div></div>
+        <div class="nf"><span>DESTINO USADOS</span><div>${n('pd.0')}<i>/</i>${n('pd.1')}</div></div>
+        <div class="nf"><span>POCIONES</span><div>${n('pociones.0')}<i>/</i>${n('pociones.1')}</div></div>
+        <div class="nf"><span>RITUALES</span><div>${n('rituales.0')}<i>/</i>${n('rituales.1')}</div></div></div>
+      <div class="row2"><label class="${p.memoriaPendiente ? 'pend' : ''}"><input type="checkbox" data-k="memoriaPendiente" ${p.memoriaPendiente ? 'checked' : ''}> Tirada de medianoche pendiente${memDif}</label>
+        <button id="pjKO">Cae inconsciente</button><button class="del" id="pjDel">Quitar personaje</button></div>
+      <h5 style="margin-top:16px">CUADERNO PRIVADO (DE SU FICHA DE EXCURSIONISTA)</h5>
+      <div class="pjgrid">${ta('privado.porque', 'POR QUÉ VIENE')}${ta('privado.recuerdo', 'UN RECUERDO FELIZ')}${ta('privado.miedo', 'UN MIEDO')}
+        ${t('privado.canto', 'EL CANTO ANUNCIA')}${t('privado.aventuras', 'OTRAS AVENTURAS')}${t('privado.fechas', 'FECHAS')}${ta('privado.notas', 'NOTAS DE MÁSTER')}</div></div>`;
+  }
+
+  $('#charsheet').innerHTML = `<div class="sheetpj" style="--c:${color(p.color)}">
+    <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+    <div class="hero">
+      <div class="portrait"><div class="oval ${ret ? 'img' : ''}" ${ret ? `style="background-image:url('${ret}')"` : ''}>${ret ? '' : esc(p.nombre[0])}</div><span class="marco"></span><span class="ribbon">${esc(p.grupo).toUpperCase()}</span></div>
+      <div class="who-name"><h3>${esc(p.nombre)}</h3><div class="epit">${esc(p.lema)}</div>
+        <div class="statusline"><span class="badge ${danger ? 'vino' : 'musgo'}">${arraigoText(p.arraigo).toUpperCase()}</span>
+        ${p.heridas[0] >= p.heridas[1] ? '<span class="badge vino">INCONSCIENTE</span>' : ''}
+        ${olv.length ? `<span class="badge">${olv.length} RECUERDO${olv.length > 1 ? 'S' : ''} PERDIDO${olv.length > 1 ? 'S' : ''}</span>` : ''}
+        ${master && p.memoriaPendiente ? '<span class="badge vino">MEDIANOCHE PENDIENTE</span>' : ''}</div></div>
+      <button class="here" id="hereBtn"><div class="thumb" style="background-position:${lug ? lug.x : 50}% ${lug ? lug.y : 50}%"></div>
+        <div class="k">AHORA EN</div><div class="v">${lug && lug.nombre && (lug.estado === 'despejado' || master) ? esc(lug.nombre) : 'Envuelto en niebla'}</div><div class="go">VER EN EL MAPA</div></button>
+    </div>
+    <div class="gauges">
+      <div class="ring ${danger ? 'danger' : ''}"><svg class="rot" viewBox="0 0 180 180"><circle class="track" cx="90" cy="90" r="80"/>
+        <circle class="fill" cx="90" cy="90" r="80" stroke="url(#${danger ? 'vineGradD' : 'vineGrad'})" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - frac)}"/></svg><svg viewBox="-10 -10 200 200" style="overflow:visible">${ticks}</svg>
+        <div class="mid"><small>ARRAIGO</small><b>${esc(p.arraigo)}</b><small>DE 10</small><em>${arraigoText(p.arraigo)}</em></div></div>
+      <div class="meters">
+        <div class="meter"><div class="top"><span class="k">PUNTOS DE AGUANTE</span><span class="v">${esc(p.pa[0])} / ${esc(p.pa[1])}</span></div><div class="pbar"><i style="width:${p.pa[1] ? clamp(p.pa[0] / p.pa[1] * 100, 0, 100) : 0}%"></i></div></div>
+        <div class="duo">
+          <div class="meter"><div class="top"><span class="k">HERIDAS</span><span class="v">${esc(p.heridas[0])} / ${esc(p.heridas[1])}</span></div><div class="icons">${rep(p.heridas[1], i => WOUND(i < p.heridas[0]))}</div></div>
+          <div class="meter"><div class="top"><span class="k">DESTINO</span><span class="v">${p.pd[1] - p.pd[0]} / ${esc(p.pd[1])}</span></div><div class="icons">${rep(p.pd[1], i => FEATHER(i < p.pd[1] - p.pd[0]))}</div></div>
+          <div class="meter"><div class="top"><span class="k">ENCARGOS</span><span class="v">${p.encargos.filter(e => !e.usado).length} sin cobrar</span></div><div class="icons">${p.encargos.map(e => `<svg viewBox="0 0 24 24"><path d="M12 4l7 8-7 8-7-8z" fill="${e.usado ? 'none' : '#B39A70'}" stroke="#B39A70" stroke-width="1.4"/></svg>`).join('') || '<span class="v" style="color:var(--lluvia)">-</span>'}</div></div>
+        </div>
+        <div class="duo" style="grid-template-columns:1fr 1fr">
+          <div class="meter"><div class="top"><span class="k">POCIONES</span><span class="v">${esc(p.pociones[0])} / ${esc(p.pociones[1])}</span></div><div class="icons">${pots}</div></div>
+          <div class="meter"><div class="top"><span class="k">RITUALES</span><span class="v">${esc(p.rituales[0])} / ${esc(p.rituales[1])}</span></div><div class="icons">${rits}</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="subtabs">
+      <button data-t="inv" class="${pjTab === 'inv' ? 'on' : ''}">Inventario<span class="n">${p.inventario.length}</span></button>
+      <button data-t="enc" class="${pjTab === 'enc' ? 'on' : ''}">Encargos<span class="n">${p.encargos.length}</span></button>
+      <button data-t="mem" class="${pjTab === 'mem' ? 'on' : ''}">Memoria<span class="n">${conocidas.length - olv.filter(k => conocidas.includes(k)).length}/${conocidas.length}</span></button>
+    </div>
+    <div class="subpanel">${panel}</div>
+    <div class="navhint">USA LAS FLECHAS PARA CAMBIAR DE PERSONAJE</div>
+    ${ficha}
+  </div>`;
+
+  const cs = $('#charsheet');
+  cs.querySelectorAll('.subtabs button').forEach(b => b.onclick = () => { pjTab = b.dataset.t; editSlot = null; renderPJs(); });
+  $('#hereBtn').onclick = () => { sel = p.lugar; showTab('mapa'); renderMap(); };
+  if (!master) return;
+
+  // ficha
+  cs.querySelectorAll('.pjedit [data-k]').forEach(el => el.onchange = () => {
+    const k = el.dataset.k;
+    let v = el.type === 'checkbox' ? el.checked : el.type === 'number' ? num(el.value) : el.value;
+    if (k === 'arraigo') v = clamp(v, 0, 10);
+    if (el.type === 'number') v = Math.max(0, v);
+    setPath(p, k, v);
+    if (k === 'grupo') p.color = colorDe(v);
+    cambio(); renderAll();
+  });
+  $('#pjKO').onclick = () => { p.heridas[0] = p.heridas[1]; cambio(); renderAll(); };
+  $('#pjDel').onclick = () => { if (!confirm('¿Quitar a ' + p.nombre + ' del tracker? Se puede recuperar solo desde una copia JSON.')) return;
+    S.pjs = S.pjs.filter(x => x !== p); pjSel = null; cambio(); renderAll(); };
+  // encargos
+  cs.querySelectorAll('[data-enc]').forEach(el => el.onchange = () => { p.encargos[+el.dataset.enc].usado = el.checked; cambio(); renderPJs(); });
+  cs.querySelectorAll('[data-encx]').forEach(el => el.onclick = () => { p.encargos.splice(+el.dataset.encx, 1); cambio(); renderPJs(); });
+  if ($('#enS')) $('#enS').onclick = () => { const t = $('#enT').value.trim(); if (!t) return;
+    p.encargos.push({t, r:$('#enR').value.trim(), usado:false}); if ($('#enA').checked) p.arraigo = clamp(p.arraigo + 1, 0, 10); cambio(); renderAll(); };
+  // memoria
+  cs.querySelectorAll('[data-mem]').forEach(el => el.onchange = () => { const k = el.dataset.mem;
+    p.pistas = el.checked ? [...new Set([...p.pistas, k])] : p.pistas.filter(x => x !== k);
+    if (!el.checked) p.olvidadas = (p.olvidadas || []).filter(x => x !== k); cambio(); renderAll(); });
+  cs.querySelectorAll('[data-olv]').forEach(el => el.onchange = () => { const k = el.dataset.olv;
+    p.olvidadas = el.checked ? [...new Set([...(p.olvidadas || []), k])] : (p.olvidadas || []).filter(x => x !== k);
+    if (el.checked && !p.pistas.includes(k)) p.pistas.push(k); cambio(); renderAll(); });
+  // inventario
+  if (pjTab === 'inv') {
+    cs.querySelectorAll('.slot').forEach(s => s.onclick = () => { editSlot = +s.dataset.i; renderPJs(); });
+    if (editSlot !== null) {
+      $('#eI').oninput = e => { const v = url(e.target.value); const pv = $('#ePrev'); pv.style.backgroundImage = v ? `url('${v}')` : ''; if (v) pv.innerHTML = ''; };
+      $('#eSave').onclick = () => {
+        const old = p.inventario[editSlot] || {i:'otro'};
+        const item = {...old, t:$('#eT').value.trim() || 'Objeto sin nombre', d:$('#eD').value.trim(), img:$('#eI').value.trim(), ancla:$('#eA').checked};
+        if (item.ancla) p.inventario.forEach(x => x.ancla = false);
+        if (p.inventario[editSlot]) p.inventario[editSlot] = item; else p.inventario.push(item);
+        editSlot = null; cambio(); renderPJs();
+      };
+      $('#eCancel').onclick = () => { editSlot = null; renderPJs(); };
+      if ($('#eDel')) $('#eDel').onclick = () => { p.inventario.splice(editSlot, 1); editSlot = null; cambio(); renderPJs(); };
+    }
+  }
+}
+document.addEventListener('keydown', e => {
+  if (!$('#tab-pjs').classList.contains('on') || ['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName) || !PJS.length) return;
+  const i = PJS.findIndex(p => p.id === pjSel);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { pjSel = PJS[(i + 1) % PJS.length].id; editSlot = null; renderPJs(); }
+  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { pjSel = PJS[(i - 1 + PJS.length) % PJS.length].id; editSlot = null; renderPJs(); }
+});
+
+/* ---------- cuaderno ---------- */
+function renderCuaderno(){
+  const master = VISTA_M;
+  let fP = '', fV = '';
+  if (master) {
+    const e = (edPista && S.pistas[edPista]) || {t:'', lugar:'l1', dia:S.estado.repeticion, revelada:false};
+    fP = `<div class="medit"><h5>${edPista ? 'EDITAR PISTA' : 'NUEVA PISTA'}</h5><textarea id="ptT" placeholder="Qué se descubrió">${esc(e.t)}</textarea>
+      <div class="row2"><label>LUGAR <select id="ptL">${opcLugares(e.lugar)}</select></label><label>DÍA <input type="number" id="ptD" value="${esc(e.dia)}" min="1"></label>
+      <label><input type="checkbox" id="ptR" ${e.revelada ? 'checked' : ''}> Revelada a los jugadores</label></div>
+      <div class="row2"><button id="ptS">GUARDAR</button>${edPista ? '<button class="del" id="ptX">BORRAR</button><button class="ghost" id="ptC">CANCELAR</button>' : ''}</div></div>`;
+    const v = (edVec && S.vecinos.find(x => x.id === edVec)) || {nombre:'', rol:'', paso:0, visible:true};
+    fV = `<div class="medit"><h5>${edVec ? 'EDITAR VECINO' : 'NUEVO VECINO'}</h5><label>NOMBRE</label><input type="text" id="vcN" value="${esc(v.nombre)}">
+      <label>LO QUE SE SABE</label><input type="text" id="vcR" value="${esc(v.rol)}">
+      <div class="row2"><label>HILO <select id="vcP">${['Sin avanzar', ...PASOS.map(s => s[0] + s.slice(1).toLowerCase())].map((s, i) => `<option value="${i}" ${i === num(v.paso) ? 'selected' : ''}>${i}. ${s}</option>`).join('')}</select></label>
+      <label><input type="checkbox" id="vcV" ${v.visible ? 'checked' : ''}> Visible para los jugadores</label></div>
+      <div class="row2"><button id="vcS">GUARDAR</button>${edVec ? '<button class="del" id="vcX">BORRAR</button><button class="ghost" id="vcC">CANCELAR</button>' : ''}</div></div>`;
+  }
+  const src = master ? S.pistas : PISTAS, pjs = master ? S.pjs : PJS;
+  const ent = Object.entries(src);
+  $('#notes').innerHTML = fP + (ent.length ? ent.map(([k, v], i) => {
+    const quien = pjs.filter(p => p.pistas.includes(k));
+    return `<div class="note"><span class="n">N.º ${i + 1}</span><span class="t">${esc(v.t)}</span>${master && !v.revelada ? '<span class="secretflag">SIN REVELAR</span>' : ''}
+      <div class="meta">${esc(master ? ((S.lugares.find(l => l.id === v.lugar) || {}).nombre || 'Sin lugar') : nombreLugar(v.lugar))} · día ${esc(v.dia)}${master ? ` · <button class="lnk" data-ep="${k}">editar</button>` : ''}</div>
+      <div class="who">${quien.map(p => `<span style="--c:${color(p.color)}" class="${(p.olvidadas || []).includes(k) ? 'off' : ''}">${esc(p.nombre)}</span>`).join('')}</div></div>`;
+  }).join('') : '<div class="hint" style="margin-top:10px">Todavía no se descubrió nada.</div>');
+  const vecs = master ? S.vecinos : VECINOS;
+  $('#vecinos').innerHTML = fV + (vecs.length ? vecs.map(v => `<div class="vec"><div class="nm">${esc(v.nombre)}${v.paso >= 3 ? '<span class="feather" title="Recuerda entre días"></span>' : ''}${master && !v.visible ? '<span class="secretflag">OCULTO</span>' : ''}</div>
+    <div class="steps">${PASOS.map((s, i) => `<span class="${i < v.paso ? 'on' : ''}">${s}</span>`).join('')}</div>
+    <div class="rl">${esc(v.rol)}${master ? ` · <button class="lnk" data-ev="${v.id}">editar</button>` : ''}</div></div>`).join('') : '<div class="hint" style="margin-top:10px">Todavía no conocen a nadie del pueblo.</div>');
+  if (!master) return;
+  document.querySelectorAll('[data-ep]').forEach(b => b.onclick = () => { edPista = b.dataset.ep; renderCuaderno(); $('#ptT').focus(); });
+  document.querySelectorAll('[data-ev]').forEach(b => b.onclick = () => { edVec = b.dataset.ev; renderCuaderno(); $('#vcN').focus(); });
+  $('#ptS').onclick = () => { const t = $('#ptT').value.trim(); if (!t) return; const k = edPista || nid('k');
+    S.pistas[k] = {t, lugar:$('#ptL').value, dia:num($('#ptD').value, 1), revelada:$('#ptR').checked}; edPista = null; cambio(); renderAll(); };
+  if ($('#ptX')) $('#ptX').onclick = () => { if (!confirm('¿Borrar esta pista? También se quita de la memoria de cada personaje.')) return;
+    delete S.pistas[edPista]; S.pjs.forEach(p => { p.pistas = p.pistas.filter(x => x !== edPista); p.olvidadas = (p.olvidadas || []).filter(x => x !== edPista); }); edPista = null; cambio(); renderAll(); };
+  if ($('#ptC')) $('#ptC').onclick = () => { edPista = null; renderCuaderno(); };
+  $('#vcS').onclick = () => { const nombre = $('#vcN').value.trim(); if (!nombre) return;
+    const d = {nombre, rol:$('#vcR').value.trim(), paso:num($('#vcP').value), visible:$('#vcV').checked};
+    const v = edVec && S.vecinos.find(x => x.id === edVec); if (v) Object.assign(v, d); else S.vecinos.push({id:nid('v'), ...d});
+    edVec = null; cambio(); renderAll(); };
+  if ($('#vcX')) $('#vcX').onclick = () => { if (!confirm('¿Borrar este vecino?')) return; S.vecinos = S.vecinos.filter(x => x.id !== edVec); edVec = null; cambio(); renderAll(); };
+  if ($('#vcC')) $('#vcC').onclick = () => { edVec = null; renderCuaderno(); };
+}
+
+/* ---------- registro ---------- */
+const parteN = x => typeof x === 'object' && x ? x : {n:String(x || ''), v:num((String(x || '').match(/[+-]?\d+/) || [0])[0])};
+function resultado(x){
+  const a = parteN(x.atr).v, h = parteN(x.hab).v, tot = num(x.d) + a + h + num(x.mod), dif = num(x.dif);
+  if (!dif || x.d === '' || x.d == null) return {tot, txt:'Falta completar', cls:'rev'};
+  const ok = tot >= dif; let g = 0;
+  if (ok) NIVELES.forEach(L => { if (L > dif && tot >= L) g++; }); else NIVELES.forEach(L => { if (L < dif && tot < L) g++; });
+  return {tot, ok, cls:ok ? 'ok' : 'ko', txt:ok ? `Éxito${g ? ` · ${g} grado${g > 1 ? 's' : ''}` : ''}` : `Fallo${g ? ` · ${g} grado${g > 1 ? 's' : ''} de fracaso` : ''}`};
+}
+function renderRegistro(){
+  const master = VISTA_M, reg = master ? S.registro : REGISTRO, pjs = master ? S.pjs : PJS;
+  let form = '';
+  if (master) {
+    const [ti, xi] = edTir || [];
+    const x = edTir ? S.registro[ti].tiradas[xi] : {pj:(pjs[0] || {}).id, acc:'', atr:{n:'', v:0}, hab:{n:'', v:0}, mod:0, d:'', dif:9, privada:false};
+    const turno = edTir ? S.registro[ti].turno : ((S.registro[S.registro.length - 1] || {}).turno || `Día ${S.estado.repeticion}, ${FRANJAS[S.estado.franja].toLowerCase()}`);
+    const A = parteN(x.atr), H = parteN(x.hab);
+    form = `<div class="medit"><h5>${edTir ? 'EDITAR TIRADA' : 'NUEVA TIRADA'}</h5>
+      <div class="rgrid">
+        <label class="w2">TURNO<input type="text" id="rgT" list="rgTurnos" value="${esc(turno)}"><datalist id="rgTurnos">${S.registro.map(t => `<option value="${esc(t.turno)}">`).join('')}</datalist></label>
+        <label>PERSONAJE<select id="rgP">${pjs.map(p => `<option value="${p.id}" ${p.id === x.pj ? 'selected' : ''}>${esc(p.nombre)}</option>`).join('')}</select></label>
+        <label class="w2">ACCIÓN<input type="text" id="rgA" value="${esc(x.acc)}"></label>
+        <label>ATRIBUTO<input type="text" id="rgAn" value="${esc(A.n)}" placeholder="Inteligencia"></label><label>VALOR<input type="number" id="rgAv" value="${A.v}"></label>
+        <label>HABILIDAD<input type="text" id="rgHn" value="${esc(H.n)}" placeholder="Investigación"></label><label>VALOR<input type="number" id="rgHv" value="${H.v}"></label>
+        <label>MODIF.<input type="number" id="rgM" value="${num(x.mod)}"></label><label>DADO<input type="number" id="rgD" min="1" max="10" value="${esc(x.d)}"></label>
+        <label>DIFICULTAD<select id="rgF">${[...DIFS].reverse().map(([n, t]) => `<option value="${n}" ${n === num(x.dif) ? 'selected' : ''}>${n} ${t}</option>`).join('')}</select></label>
+      </div>
+      <div class="row2"><label><input type="checkbox" id="rgX" ${x.privada ? 'checked' : ''}> Solo máster (los jugadores no la ven)</label>
+        <button id="rgS">GUARDAR</button>${edTir ? '<button class="del" id="rgB">BORRAR</button><button class="ghost" id="rgC">CANCELAR</button>' : ''}</div>
+      <div class="small">Modificadores externos: tope +7. Acción grupal: +1 por apoyo, máximo +3.</div></div>`;
+  }
+  $('#registro').innerHTML = form + (reg.length ? [...reg].map((t, ti) => ({t, ti})).reverse().map(({t, ti}) => `<div class="turnhead">${esc(t.turno)}</div>
+    <div class="tscroll"><table><tr><th>PERSONAJE</th><th>ACCIÓN</th><th>TIRADA</th><th>DIFICULTAD</th><th>RESULTADO</th>${master ? '<th></th>' : ''}</tr>
+    ${t.tiradas.map((x, xi) => {
+      const p = pjs.find(q => q.id === x.pj) || {nombre:x.autor || 'Sin personaje', color:'#67564A'}, r = resultado(x), A = parteN(x.atr), H = parteN(x.hab);
+      const difName = (DIFS.find(d => d[0] === num(x.dif)) || [0, ''])[1];
+      return `<tr class="${x.revisar ? 'revisar' : ''}"><td style="color:${color(p.color)};font-weight:600">${esc(p.nombre)}</td><td>${esc(x.acc)}${x.url && master ? ` <a href="${url(x.url)}" target="_blank" rel="noopener">post</a>` : ''}</td>
+        <td class="calc">${esc(x.d)} + ${A.v} + ${H.v}${num(x.mod) ? ` + ${num(x.mod)}` : ''} = <b>${r.tot}</b><br><small>${esc(A.n)} ${A.v} · ${esc(H.n)} ${H.v >= 0 ? '+' : ''}${H.v}</small></td>
+        <td class="calc">${num(x.dif) ? num(x.dif) + ' ' + difName : '-'}</td><td><span class="res ${r.cls}">${r.txt}</span>${master && x.privada ? '<span class="secretflag">PRIVADA</span>' : ''}</td>
+        ${master ? `<td><button class="lnk" data-et="${ti}.${xi}">editar</button></td>` : ''}</tr>`;
+    }).join('')}</table></div>`).join('') : '<div class="hint" style="margin-top:10px">Todavía no hay tiradas.</div>');
+  if (!master) return;
+  document.querySelectorAll('[data-et]').forEach(b => b.onclick = () => { edTir = b.dataset.et.split('.').map(Number); renderRegistro(); $('#rgA').focus(); });
+  $('#rgS').onclick = () => {
+    if (!$('#rgP').value) { alert('Primero agrega personajes.'); return; }
+    const turno = $('#rgT').value.trim() || 'Sin turno';
+    const x = {pj:$('#rgP').value, acc:$('#rgA').value.trim(), atr:{n:$('#rgAn').value.trim(), v:num($('#rgAv').value)}, hab:{n:$('#rgHn').value.trim(), v:num($('#rgHv').value)},
+      mod:num($('#rgM').value), d:$('#rgD').value === '' ? '' : clamp(num($('#rgD').value), 1, 10), dif:num($('#rgF').value), privada:$('#rgX').checked};
+    if (edTir) { const [ti, xi] = edTir; const old = S.registro[ti].tiradas[xi]; S.registro[ti].tiradas.splice(xi, 1);
+      if (old.pid) x.pid = old.pid; if (old.url) x.url = old.url; if (!S.registro[ti].tiradas.length && S.registro[ti].turno !== turno) S.registro.splice(ti, 1); }
+    let t = S.registro.find(r => r.turno === turno); if (!t) { t = {turno, tiradas:[]}; S.registro.push(t); }
+    t.tiradas.push(x); edTir = null; cambio(); renderAll();
+  };
+  if ($('#rgB')) $('#rgB').onclick = () => { const [ti, xi] = edTir; S.registro[ti].tiradas.splice(xi, 1); if (!S.registro[ti].tiradas.length) S.registro.splice(ti, 1); edTir = null; cambio(); renderAll(); };
+  if ($('#rgC')) $('#rgC').onclick = () => { edTir = null; renderRegistro(); };
+}
+
+/* ---------- panel de máster ---------- */
+function renderMaster(){
+  if (!VISTA_M || !S) return;
+  const e = S.estado, T = S.trama;
+  $('#dsg').value = e.desgaste; $('#dsgVal').textContent = e.desgaste + ' / 20'; $('#repVal').textContent = e.repeticion;
+  $('#indic').innerHTML = T.indicadores.length ? T.indicadores.map((x, i) => `<div><label>${esc(x.nombre)}</label><select data-ind="${i}">${(x.opciones || []).map((o, j) => `<option value="${j}" ${j === num(x.valor) ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></div>`).join('')
+    : '<div class="mnote wide">No hay indicadores de trama todavía: se cargan desde tu JSON privado («Importar JSON»).</div>';
+  $('#indic').querySelectorAll('[data-ind]').forEach(s => s.onchange = () => { T.indicadores[+s.dataset.ind].valor = +s.value; cambio(); renderMaster(); });
+  const desp = S.vecinos.filter(v => v.paso >= 3).length;
+  const cumple = f => (f.requisitos || []).every(r => r.tipo === 'despiertos' ? desp >= num(r.min)
+    : r.tipo === 'indicador' ? num((T.indicadores.find(i => i.id === r.id) || {}).valor) >= num(r.min) : true);
+  $('#finales').textContent = (T.finales.filter(cumple).map(f => f.nombre).join(' · ') || '-') + `   (vecinos que recuerdan: ${desp})`;
+  $('#tnotas').textContent = T.notas || '';
+}
+function renderFogPanel(){
+  if (!VISTA_M || !S) return;
+  const OPTS = [['oculto','OCULTO','o'],['niebla','CON NIEBLA','n'],['despejado','DESPEJADO','d']];
+  $('#fogpanel').innerHTML = S.lugares.map(l => `<div class="row"><span class="nm">${esc(l.nombre || 'Sin nombre (' + l.id + ')')}</span>
+    <span class="seg">${OPTS.map(([v, t, c]) => `<button class="${c} ${l.estado === v ? 'on' : ''}" data-l="${l.id}" data-v="${v}">${t}</button>`).join('')}</span></div>`).join('');
+  $('#fogpanel').querySelectorAll('button').forEach(b => b.onclick = () => { S.lugares.find(l => l.id === b.dataset.l).estado = b.dataset.v; cambio(); renderAll(); });
+}
+function renderAll(){
+  vista(); renderClock(); renderMap(); renderPJs(); renderCuaderno(); renderRegistro(); renderMaster(); renderFogPanel();
+  $('#pie').textContent = VISTA_M ? 'VISTA DE MÁSTER' : (S ? 'ASÍ LO VEN LOS JUGADORES' : (PUB ? 'EN VIVO' : 'SIN DATOS TODAVÍA'));
+  $('#masterBtn').textContent = VISTA_M ? 'Ver como jugador' : 'Vista de máster';
+}
+
+/* =========================================================
+   INTERACCIÓN
+   ========================================================= */
+function showTab(name){
+  document.querySelectorAll('#nav button[data-tab]').forEach(x => x.classList.toggle('on', x.dataset.tab === name));
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.id === 'tab-' + name));
+}
+document.querySelectorAll('#nav button[data-tab]').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+
+function ponerVista(on){
+  VISTA_M = !!on && ES_MASTER && !!S;
+  document.body.classList.toggle('is-master', VISTA_M); $('#masterBtn').classList.toggle('on', VISTA_M);
+  editSlot = edPista = edVec = edTir = null; renderAll();
+}
+function abrirLogin(msg){ $('#lgErr').textContent = msg || ''; $('#login').classList.add('on'); $('#login').setAttribute('aria-hidden', 'false'); setTimeout(() => $('#lgMail').focus(), 50); }
+function cerrarLogin(){ $('#login').classList.remove('on'); $('#login').setAttribute('aria-hidden', 'true'); $('#lgPass').value = ''; }
+$('#masterBtn').onclick = () => {
+  if (ES_MASTER && S) { ponerVista(!VISTA_M); return; }
+  if (auth.currentUser) { abrirAlEntrar = true; return; }
+  abrirLogin();
+};
+$('#lgCancel').onclick = cerrarLogin;
+$('#login').onclick = e => { if (e.target.id === 'login') cerrarLogin(); };
+$('#loginForm').onsubmit = async e => {
+  e.preventDefault(); $('#lgErr').textContent = 'Entrando...'; $('#lgOk').disabled = true;
+  try { abrirAlEntrar = true; await signInWithEmailAndPassword(auth, $('#lgMail').value.trim(), $('#lgPass').value); cerrarLogin(); }
+  catch (err) { abrirAlEntrar = false;
+    $('#lgErr').textContent = /invalid|wrong|user-not-found/.test(err.code || '') ? 'Correo o contraseña incorrectos.' : err.code === 'auth/too-many-requests' ? 'Demasiados intentos. Espera unos minutos.' : 'No se pudo entrar (' + (err.code || err.message) + ').'; }
+  finally { $('#lgOk').disabled = false; }
+};
+$('#btnSalir').onclick = async () => { if (PRUEBA) { location.href = location.pathname; return; } clearTimeout(tSave); if (sucio) await guardar(); await signOut(auth); };
+
+$('#dsg').oninput = e => { S.estado.desgaste = +e.target.value; $('#dsgVal').textContent = S.estado.desgaste + ' / 20'; renderMap(); cambio(); };
+document.querySelectorAll('[data-rep]').forEach(b => b.onclick = () => { S.estado.repeticion = Math.max(1, S.estado.repeticion + +b.dataset.rep); cambio(); renderAll(); });
+$('#btnNoon').onclick = () => { if (S.estado.franja < 2) { S.estado.franja++; cambio(); renderAll(); } else midnight(); };
+$('#btnMid').onclick = () => { if (confirm('¿Dar la medianoche? Suma Arraigo y Desgaste, y empieza una nueva repetición.')) midnight(); };
+$('#btnFogAll').onclick = () => { S.lugares.forEach(l => { if (l.estado !== 'oculto') l.estado = 'niebla'; }); cambio(); renderAll(); };
+$('#btnClearAll').onclick = () => { S.lugares.forEach(l => l.estado = 'despejado'); cambio(); renderAll(); };
+$('#btnReveal').onclick = () => { S.estado.revelacion = !S.estado.revelacion; cambio(); renderAll(); };
+
+function campanas(fin){
+  const m = $('#midnight'), bells = $('#bells'); m.classList.add('on'); bells.textContent = '';
+  let n = 0; const iv = setInterval(() => { n++; bells.textContent = 'DONG '.repeat(n).trim();
+    if (n >= 12) { clearInterval(iv); setTimeout(() => { fin(); m.classList.remove('on'); }, 900); } }, 230);
+}
+function midnight(){
+  S.estado.franja = 2; renderClock();
+  campanas(() => {
+    const e = S.estado;
+    e.repeticion++; e.franja = 0; e.desgaste = Math.min(20, e.desgaste + 2);
+    S.pjs.forEach(p => {
+      p.arraigo = Math.min(10, p.arraigo + 1);
+      if (p.heridas[0] >= p.heridas[1] && p.heridas[1] > 0) { p.heridas[0] = 0; p.pa[0] = p.pa[1]; p.arraigo = Math.min(10, p.arraigo + 2); } // regla del amanecer
+      p.memoriaPendiente = true;
+    });
+    cambio(); renderAll();
+  });
+}
+
+/* ---------- copia de seguridad ---------- */
+$('#btnExp').onclick = () => {
+  const blob = new Blob([JSON.stringify(S, null, 2)], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'lindenmere-copia-' + new Date().toISOString().slice(0, 10) + '.privado.json';
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+};
+$('#btnImp').onclick = () => $('#fileImp').click();
+$('#fileImp').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  let o; try { o = JSON.parse(await f.text()); } catch (err) { alert('Ese archivo no es un JSON válido.'); return; }
+  if (!o || typeof o !== 'object' || !o.estado) { alert('El JSON no tiene la forma esperada (falta «estado»). Mira datos.ejemplo.json.'); return; }
+  if (!confirm('Esto reemplaza TODO el estado del tracker (también lo que ven los jugadores) por el del archivo. ¿Seguir?')) return;
+  S = normalizar(o); cambio(); renderAll(); nube('Importado. Guardando...');
+};
+
+/* ---------- importar excursionista ---------- */
+function leerFichas(txt){
+  const out = [], re = /class=["']?lf-data["']?[^>]*>([\s\S]*?)<\/span>/gi; let m;
+  while ((m = re.exec(txt))) {
+    let s = m[1];
+    for (let i = 0; i < 4; i++) { try { out.push(JSON.parse(s)); break; } catch (e) { const t = document.createElement('textarea'); t.innerHTML = s; if (t.value === s) break; s = t.value; } }
+  }
+  if (!out.length) { try { const o = JSON.parse(txt); if (o && o.nombre) out.push(o); } catch (e) {} }
+  return out;
+}
+function importarFicha(d){
+  const nombre = String(d.nombre || '').trim(); if (!nombre) return 'Una ficha no tiene nombre: no se importó.';
+  let p = S.pjs.find(x => x.nombre.trim().toLowerCase() === nombre.toLowerCase()); const nuevo = !p;
+  if (nuevo) { if (S.pjs.length >= 9) return `Ya hay 9 excursionistas: ${nombre} no se agregó.`; p = normPJ({id:nid('pj'), nombre}); S.pjs.push(p); }
+  p.nombre = nombre;
+  p.grupo = GRUPOS.find(g => g[0] === d.grupo) ? d.grupo : 'Otros Adultos'; p.color = colorDe(p.grupo);
+  p.retrato = url(d.avatar) || p.retrato; p.lema = d.frase || p.lema; p.ficha = url(d.ficha) || p.ficha;
+  const items = (d.items || []).map((it, i) => ({...(it || {}), _i:i})).filter(it => it.t || it.img);
+  if (items.length) { const prev = p.inventario;
+    p.inventario = items.slice(0, 6).map(it => { const o = prev.find(x => x.t === it.t) || {};
+      return {t:it.t || 'Objeto sin nombre', d:it.d || o.d || '', img:url(it.img) || o.img || '', i:o.i || 'otro', ancla:it._i === 0}; }); }
+  if (d.pd != null) { const t = Math.max(0, num(d.pd)); p.pd = [Math.min(p.pd[0], t), t]; }
+  p.privado = Object.assign(p.privado || {}, {porque:d.porque || '', recuerdo:d.recuerdo || '', miedo:d.miedo || '',
+    canto:d.canto === 'muerte' ? 'La muerte' : d.canto === 'lluvia' ? 'La lluvia' : (d.canto || ''), aventuras:d.aventuras || '', fechas:d.fechas || ''});
+  return (nuevo ? 'Nuevo: ' : 'Actualizado: ') + nombre;
+}
+function cajaImport(titulo, ayuda, ph, alAceptar){
+  $('#impBox').innerHTML = `<div class="imp"><h4>${titulo}</h4><div class="mnote">${ayuda}</div><textarea id="impT" placeholder="${ph}"></textarea>
+    <div class="mbtns"><button id="impOk">Importar</button><button class="ghost" id="impNo">Cerrar</button></div><div class="mnote" id="impMsg"></div></div>`;
+  $('#impNo').onclick = () => $('#impBox').innerHTML = '';
+  $('#impOk').onclick = async () => { const msg = await alAceptar($('#impT').value.trim()); $('#impMsg').innerHTML = msg; };
+  $('#impT').focus();
+}
+$('#btnImpPJ').onclick = () => cajaImport('IMPORTAR EXCURSIONISTA',
+  'Pega el código de la ficha de excursionista (el que genera Creación de personaje) o el código de varias fichas juntas. Si el personaje ya existe (mismo nombre), se actualiza: retrato, lema, grupo, inventario y cuaderno privado.',
+  '<style>...</style><center><div class="lf">...',
+  async txt => {
+    if (/^https?:\/\//i.test(txt)) {
+      try { const r = await fetch(txt); txt = await r.text(); }
+      catch (e) { return 'El foro no deja leer el post desde aquí. Abre el post, copia el código de la ficha (citar o editar) y pégalo.'; }
+    }
+    const fichas = leerFichas(txt);
+    if (!fichas.length) return 'No encontré ninguna ficha de excursionista en el texto.';
+    const res = fichas.map(importarFicha); cambio(); renderAll();
+    return res.map(esc).join('<br>');
+  });
+$('#btnForo').onclick = () => cajaImport('PEGAR DEL FORO',
+  'Pega lo que copió el userscript en el foro («Copiar para el tracker»). Trae fichas de excursionista y dados del tema. Las tiradas nuevas quedan marcadas para revisar en el Registro.',
+  '{"tipo":"lindenmere-foro", ...}',
+  async txt => {
+    let o; try { o = JSON.parse(txt); } catch (e) { return 'Eso no parece venir del userscript (no es JSON).'; }
+    if (!o || o.tipo !== 'lindenmere-foro') return 'Eso no parece venir del userscript.';
+    const res = (o.fichas || []).map(importarFicha);
+    let n = 0, sin = 0; const turno = String(o.turno || `Día ${S.estado.repeticion}, ${FRANJAS[S.estado.franja].toLowerCase()}`);
+    (o.tiradas || []).forEach(x => {
+      const p = S.pjs.find(q => q.nombre.trim().toLowerCase() === String(x.autor || '').trim().toLowerCase());
+      if (!p) { sin++; return; }
+      const ya = S.registro.some(t => t.tiradas.some(y => y.pid && y.pid === x.pid && num(y.d) === num(x.d) && num(y.i) === num(x.i)));
+      if (ya) return;
+      let t = S.registro.find(r => r.turno === turno); if (!t) { t = {turno, tiradas:[]}; S.registro.push(t); }
+      t.tiradas.push({pj:p.id, acc:x.acc || '', atr:{n:'', v:0}, hab:{n:'', v:0}, mod:0, d:num(x.d), dif:0, privada:false, revisar:true, pid:x.pid || null, i:num(x.i), url:x.url || ''});
+      n++;
+    });
+    cambio(); renderAll();
+    return [...res.map(esc), `${n} tirada${n === 1 ? '' : 's'} nueva${n === 1 ? '' : 's'} en «${esc(turno)}»`, sin ? `${sin} dado${sin === 1 ? '' : 's'} de alguien que no está en el tracker` : ''].filter(Boolean).join('<br>');
+  });
+
+renderAll();
+if (PRUEBA) fetch('../datos.ejemplo.json', {cache:'no-store'}).then(r => r.json()).then(o => {
+  S = normalizar(o); ES_MASTER = true; ponerVista(true); nube('Modo prueba: datos de ejemplo, no se guarda nada');
+}).catch(e => alert('No pude cargar datos.ejemplo.json: ' + e.message));
+</script>
 </body>
 </html>
