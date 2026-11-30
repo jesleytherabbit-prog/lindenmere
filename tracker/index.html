@@ -449,6 +449,61 @@ td a{color:var(--vino);font-family:var(--rotulo);font-size:11px}
   .masterbar{padding:12px}
   .midnight .big{font-size:38px}
 }
+/* ---------- la trastienda del pub ---------- */
+.tbtn{display:block;width:100%;margin-top:16px;padding:10px 14px;background:linear-gradient(180deg,#4a3a2e,#2e231b);color:var(--perg);border:1px solid var(--oro);outline:1px solid rgba(179,154,112,.4);outline-offset:3px;font-family:var(--rotulo);letter-spacing:3px;font-size:14px;transition:.25s}
+.tbtn:hover{background:linear-gradient(180deg,#5a4738,#3a2c22)}
+.ringcol{display:flex;flex-direction:column;align-items:center}
+.lindline{margin-top:8px;font-family:var(--maquina);font-size:13px;letter-spacing:1px;color:#c48a84;color:var(--vino);background:rgba(233,223,201,.86);padding:2px 10px}
+.coin{display:inline-block;width:24px;height:24px;background:url('img/tienda/chelin.png') center/contain no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5));vertical-align:middle}
+.rewards{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.reward.coin{width:auto;height:auto;background:none;filter:none;border-color:#c9ad7c;color:#e2cc9a}
+.mini-b{background:var(--verde)!important;padding:3px 7px!important;font-size:11px!important;letter-spacing:0!important}
+.aviso{color:#e7a7a0!important;font-style:italic}
+.medit .aviso,.tdesg .aviso{color:var(--vino)!important}
+.tdesg{border:1px dashed rgba(179,154,112,.45);padding:8px 10px;background:rgba(0,0,0,.18)}
+.trow{display:grid;grid-template-columns:1fr auto 40px;gap:10px;padding:4px 0;border-bottom:1px dotted rgba(179,154,112,.25);font-size:14px}
+.trow span:nth-child(2){font-family:var(--rotulo);font-size:10px;letter-spacing:1px;color:var(--lluvia);align-self:center}
+.trow b{font-family:var(--maquina);font-weight:400;color:#e7a7a0;text-align:right}
+.trow.tot{border-bottom:0;font-family:var(--rotulo);letter-spacing:1px;font-size:12px;color:var(--oro)}
+.lindtag{font-family:var(--rotulo);font-size:10px;letter-spacing:1px;color:var(--vino)}
+.modal.tienda,.modal#tienda{align-items:flex-start;overflow-y:auto}
+.shop{position:relative;width:min(900px,100%);margin:20px auto;padding:26px 24px 20px;color:var(--perg);
+  background:repeating-linear-gradient(92deg,rgba(0,0,0,.06) 0 3px,transparent 3px 11px),linear-gradient(180deg,#3d2e24,#2a1f18 60%,#21180f);
+  border:1px solid rgba(179,154,112,.6);outline:1px solid rgba(179,154,112,.3);outline-offset:-7px;box-shadow:0 16px 40px rgba(0,0,0,.6);animation:sheetIn .4s ease}
+.shop-x{position:absolute;top:12px;right:14px;width:32px;height:32px;background:transparent;border:1px solid rgba(179,154,112,.6);color:var(--oro);font-family:var(--rotulo);font-size:15px}
+.shop-head{text-align:center}
+.shop-k{font-family:var(--rotulo);font-size:11px;letter-spacing:3px;color:var(--oro)}
+.shop-head h3{margin:6px 0 2px;font-family:var(--titulo);font-weight:500;font-style:italic;font-size:36px}
+.shop-line{font-family:var(--mano);font-size:20px;color:#d9c49a}
+.shop-who{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:center;margin:16px 0 4px;font-family:var(--rotulo);font-size:12px;letter-spacing:2px;color:var(--oro)}
+.shop-who select{margin-left:6px;background:var(--perg);border:1px solid var(--sepia);color:var(--tinta);font:15px var(--serif);padding:3px 6px}
+.saldo{display:inline-flex;align-items:center;gap:6px;font-family:var(--maquina);font-size:14px;letter-spacing:0;color:var(--perg)}
+.shop-note{flex-basis:100%;text-align:center;font-family:var(--mano);font-size:18px;letter-spacing:0;color:#e7a7a0}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px 16px;margin-top:10px;padding:0 4px}
+.tag{position:relative;padding-top:24px;display:flex;justify-content:center}
+.tag:before{content:"";position:absolute;top:0;left:-9px;right:-9px;height:10px;background:linear-gradient(180deg,#6a5140,#3a2b20);box-shadow:0 3px 6px rgba(0,0,0,.45)}
+.tag .cord{position:absolute;top:8px;left:50%;width:1px;height:26px;background:#c9ad7c}
+.tag .paper{position:relative;width:100%;max-width:200px;padding:20px 14px 14px;text-align:center;color:var(--tinta);
+  background:radial-gradient(ellipse at center,#efe6d0 40%,#d9c9a6 100%);box-shadow:0 6px 14px rgba(0,0,0,.45);
+  clip-path:polygon(18% 0,82% 0,100% 9%,100% 100%,0 100%,0 9%);transform-origin:50% 0;animation:sway 7s ease-in-out infinite}
+.tag.a .paper{transform:rotate(-1.5deg)}.tag.b .paper{transform:rotate(1.5deg);animation-delay:-3s}
+@keyframes sway{0%,100%{rotate:-.6deg}50%{rotate:.6deg}}
+.tag .hole{position:absolute;top:7px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#2a1f18;box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
+.tag .pic{display:block;height:92px;margin:4px 0 6px;background:center/contain no-repeat;filter:drop-shadow(0 3px 4px rgba(60,40,20,.35))}
+.tag .nm{display:block;font-family:var(--mano);font-size:19px;line-height:1.15;color:var(--verde)}
+.tag .pr{display:inline-block;margin:6px 0 4px;padding:1px 8px;border:1px solid var(--sepia);font-family:var(--maquina);font-size:13px;color:var(--sepia)}
+.tag .ds{display:block;font-style:italic;font-size:13px;line-height:1.3;color:var(--sepia)}
+.tag .bn{display:block;margin-top:6px;font-size:14px;line-height:1.3;color:var(--tinta)}
+.tag .tp{display:block;margin-top:6px;font-family:var(--rotulo);font-size:10px;letter-spacing:2px;color:var(--musgo)}
+.tag .pen{display:block;margin-top:6px;font-size:13px;font-style:italic;color:var(--vino)}
+.tag button{margin-top:10px;width:100%;background:var(--verde);color:var(--perg);border:1px solid var(--oro);padding:6px 8px;font-family:var(--rotulo);letter-spacing:2px;font-size:12px}
+.tag button:disabled{opacity:.5;cursor:not-allowed}
+.shop-foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:18px;padding-top:12px;border-top:1px solid rgba(179,154,112,.35);font-size:14px;font-style:italic;color:#d9cdb5}
+.shop-foot button{background:var(--verde);color:var(--perg);border:1px solid var(--oro);padding:6px 14px;font-family:var(--rotulo);letter-spacing:2px;font-size:12px;font-style:normal}
+.toast{position:fixed;left:50%;bottom:24px;z-index:80;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.35s;
+  background:var(--perg);color:var(--verde);border:1px solid var(--oro);padding:8px 16px;font-family:var(--rotulo);letter-spacing:2px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:640px){.shop{padding:22px 12px 16px;margin:8px auto}.shop-head h3{font-size:28px}.shop-head{padding:0 30px}.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.tag:before{left:-6px;right:-6px}.tag .pic{height:70px}.trow{grid-template-columns:1fr 40px}.trow span:nth-child(2){display:none}}
 </style>
 </head>
 <body>
@@ -571,6 +626,18 @@ td a{color:var(--vino);font-family:var(--rotulo);font-size:11px}
   <div class="bells" id="bells"></div>
 </div>
 
+<div class="modal" id="tienda" aria-hidden="true">
+  <div class="shop" role="dialog" aria-label="La trastienda del pub">
+    <button class="shop-x" id="tdX" aria-label="Cerrar">x</button>
+    <div class="shop-head"><span class="shop-k">EL PUB · DETRÁS DE LA CORTINA</span><h3>La trastienda del pub</h3><div class="shop-line">La dueña sonríe. Nunca anota nada.</div></div>
+    <div class="shop-who" id="tdWho"></div>
+    <div class="shelf" id="tdShelf"></div>
+    <div class="shop-foot" id="tdFoot"></div>
+    <input type="file" id="filePen" accept="application/json,.json" hidden>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
 <div class="modal" id="login" aria-hidden="true">
   <form class="mbox" id="loginForm">
     <h4>VISTA DE MÁSTER</h4>
@@ -610,6 +677,22 @@ const DIFS = [[25,'Imposible'],[21,'Épica'],[18,'Heroica'],[15,'Difícil'],[12,
 const NIVELES = [5,7,9,12,15,18,21,25];
 const PASOS = ['DÉJÀ VU','CONFIANZA','RECUERDA'];
 
+/* ---------- La trastienda del pub ----------
+   Catálogo público. Los penalizadores NO están aquí: viven solo en los datos privados de la máster
+   (S.tienda.penal, en lindenmere/privado), y se cargan desde tienda.privado.json. */
+const TIENDA_LUGAR = 'l4';
+const TIENDA = [
+  {id:'cerveza', nombre:'Cerveza de saúco de la casa', desc:'Espumosa y dulce, en jarra de peltre.', precio:1, bono:'+2 a tiradas sociales con vecinos durante esta franja.', tipo:'consumible'},
+  {id:'pastel', nombre:'Pastel de ruibarbo', desc:'Recién salido del horno. La receta no se la dan a nadie.', precio:1, bono:'Recupera 1 Herida.', tipo:'consumible'},
+  {id:'te', nombre:'Té de tilo con miel', desc:'Tibio, con una cucharada de miel del valle.', precio:1, bono:'+2 a la próxima tirada de Voluntad que no sea de Memoria.', tipo:'consumible'},
+  {id:'glicina', nombre:'Flor de glicina para el ojal', desc:'Una ramita prendida con alfiler. Huele a junio.', precio:2, bono:'+1 a Persuasión dentro del pueblo mientras la lleves.', tipo:'persistente'},
+  {id:'verbena', nombre:'Entrada para el baile de la verbena', desc:'Papel grueso, bordes dorados. Válida solo por hoy.', precio:2, bono:'Acceso a la verbena y +2 a una tirada allí.', tipo:'consumible'},
+  {id:'foto', nombre:'Fotografía de estudio', desc:'«Como un vecino más», dice el fotógrafo.', precio:3, bono:'1 Punto de Destino de un solo uso dentro del pueblo.', tipo:'persistente'},
+  {id:'llave', nombre:'Llave de una habitación en la posada', desc:'Una cama, una ventana al valle y nadie que pregunte.', precio:3, bono:'Empiezas la mañana sin Desgaste visual.', tipo:'persistente'}];
+const TIENDA_IMG = id => 'img/tienda/' + id + '.png';
+const chel = n => `${n} ${Math.abs(n) === 1 ? 'chelín' : 'chelines'}`;
+const NO_ES_DE_AQUI = 'Eso no es de aquí.';
+
 /* ---------- utilidades ---------- */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -627,12 +710,13 @@ function blank(){
     estado:{repeticion:1, franja:0, desgaste:0, revelacion:false},
     lugares: LUGARES_BASE.map(l => ({...l, nombre:'', desc:'', estado:'niebla'})),
     pjs:[], pistas:{}, vecinos:[], registro:[],
-    trama:{indicadores:[], finales:[], memoria:null, notas:''} };
+    trama:{indicadores:[], finales:[], memoria:null, notas:''},
+    tienda:{penal:{}, activos:[], compras:{}} };
 }
 function normPJ(p){
   const d = {nombre:'Sin nombre', lema:'', retrato:'', grupo:'Otros Adultos', color:'#ae7952', ficha:'', lugar:'l1', arraigo:0,
     pa:[20,20], heridas:[0,3], pd:[0,1], pociones:[0,0], rituales:[0,0], inventario:[], encargos:[], pistas:[], olvidadas:[],
-    privado:{}, memoriaPendiente:false};
+    privado:{}, memoriaPendiente:false, chelines:0, lindenmere:0};
   for (const k in d) if (p[k] == null) p[k] = copia(d[k]);
   p.color = color(p.color);
   return p;
@@ -641,6 +725,7 @@ function normalizar(o){
   const b = blank(); o = Object.assign(b, o || {});
   o.estado = Object.assign(blank().estado, o.estado);
   o.trama = Object.assign(blank().trama, o.trama);
+  o.tienda = Object.assign(blank().tienda, o.tienda); o.tienda.activos = o.tienda.activos || []; o.tienda.penal = o.tienda.penal || {}; o.tienda.compras = o.tienda.compras || {};
   LUGARES_BASE.forEach(lb => { if (!o.lugares.find(l => l.id === lb.id)) o.lugares.push({...lb, nombre:'', desc:'', estado:'niebla'}); });
   o.pjs.forEach(normPJ);
   o.vecinos.forEach(v => { v.id = v.id || nid('v'); if (v.visible == null) v.visible = true; v.paso = num(v.paso); });
@@ -648,7 +733,8 @@ function normalizar(o){
   return o;
 }
 
-/* Lo que ven los jugadores: solo lo revelado. Se guarda en lindenmere/publico. */
+/* Lo que ven los jugadores: solo lo revelado. Se guarda en lindenmere/publico.
+   S.tienda (penalizadores, compras) nunca entra aquí. */
 function publicar(S){
   const vis = new Set(Object.entries(S.pistas).filter(([, v]) => v.revelada).map(([k]) => k));
   const lugares = S.lugares.filter(l => l.estado !== 'oculto').map(l => l.estado === 'despejado'
@@ -797,11 +883,13 @@ function renderPlace(){
     <div class="chips">${aqui.length ? aqui.map(p => `<span class="chip pjlink" data-pj="${p.id}"><i style="background:${color(p.color)}"></i>${esc(p.nombre)}</span>`).join('') : '<span class="hint">Nadie en esta franja.</span>'}</div>
     <div class="lab">LO QUE SE DESCUBRIÓ AQUÍ</div>
     ${pistas.length ? pistas.map(([, v]) => `<div class="clue">${esc(v.t)}${master && !v.revelada ? '<span class="secretflag">SIN REVELAR</span>' : ''}<br><small>DÍA ${esc(v.dia)}</small></div>`).join('') : '<div class="hint" style="margin-top:6px">Todavía nada.</div>'}
+    ${l.id === TIENDA_LUGAR ? (l.estado === 'despejado' ? `<button class="tbtn" id="abrirTienda">La trastienda del pub</button>` : (master ? '<div class="hint" style="margin-top:10px">La trastienda se abre cuando el lugar esté despejado.</div>' : '')) : ''}
     ${master ? `<div class="lab">EDITAR LUGAR</div><div class="medit flat">
       <label>NOMBRE</label><input type="text" data-l="nombre" value="${esc(l.nombre)}">
       <label>DESCRIPCIÓN</label><textarea data-l="desc">${esc(l.desc)}</textarea></div>` : ''}`;
   box.querySelectorAll('[data-pj]').forEach(c => c.onclick = () => openPJ(c.dataset.pj));
   box.querySelectorAll('[data-l]').forEach(el => el.onchange = () => { l[el.dataset.l] = el.value; cambio(); renderAll(); });
+  if ($('#abrirTienda')) $('#abrirTienda').onclick = abrirTienda;
 }
 
 /* ---------- iconos ---------- */
@@ -852,15 +940,15 @@ function renderPJs(){
      return `<line class="tick" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><text x="${xl}" y="${yl}" text-anchor="middle" font-size="10" fill="#d6a39e" font-family="IM Fell English SC">${n}</text>`; }).join('');
   const slots = [...Array(6)].map((_, i) => { const o = p.inventario[i];
      if (!o) return `<div class="slotwrap"><div class="slot empty ${editSlot === i ? 'editing' : ''}" data-i="${i}"></div><div class="itemname">&nbsp;</div></div>`;
-     const im = url(o.img);
+     const im = o.tienda ? TIENDA_IMG(o.tienda) : url(o.img);
      return `<div class="slotwrap"><div class="slot ${o.ancla ? 'ancla' : ''} ${editSlot === i ? 'editing' : ''}" data-i="${i}" tabindex="0">${im ? `<span class="pic" style="background-image:url('${im}')"></span>` : ico(o.i, o.ancla ? '#e2cc9a' : '#B39A70')}
-       <div class="tip"><b>${esc(o.t)}</b>${o.ancla ? '<span class="t2">OBJETO ANCLA · 2034</span>' : ''}<div>${esc(o.d)}</div></div></div><div class="itemname">${esc(o.t)}</div></div>`; }).join('');
+       <div class="tip"><b>${esc(o.t)}</b>${o.ancla ? '<span class="t2">OBJETO ANCLA · 2034</span>' : ''}${o.tienda ? '<span class="t2">DE LA TRASTIENDA</span>' : ''}<div>${esc(o.d)}</div></div></div><div class="itemname">${esc(o.t)}</div></div>`; }).join('');
 
   const quests = (p.encargos.length ? p.encargos.map((e, i) => `<div class="quest ${e.usado ? 'done' : ''}"><span class="q"></span>
-     <div><div class="qt">${esc(e.t)}</div><div class="qf">${e.usado ? 'RECOMPENSA USADA' : 'RECOMPENSA DISPONIBLE'}</div></div><span class="reward ${e.usado ? 'used' : ''}">${esc(e.r)}</span>
-     ${master ? `<span class="qm"><label><input type="checkbox" data-enc="${i}" ${e.usado ? 'checked' : ''}> Usada</label><button class="x" data-encx="${i}" title="Quitar encargo">x</button></span>` : ''}</div>`).join('')
+     <div><div class="qt">${esc(e.t)}</div><div class="qf">${e.usado ? 'RECOMPENSA USADA' : 'RECOMPENSA DISPONIBLE'}</div></div><span class="rewards">${e.r ? `<span class="reward ${e.usado ? 'used' : ''}">${esc(e.r)}</span>` : ''}${num(e.ch) ? `<span class="reward coin ${e.cumplido ? 'used' : ''}">${chel(num(e.ch))}</span>` : ''}</span>
+     ${master ? `<span class="qm">${num(e.ch) ? `<label><input type="checkbox" data-encc="${i}" ${e.cumplido ? 'checked' : ''}> Cumplido</label>` : ''}<label><input type="checkbox" data-enc="${i}" ${e.usado ? 'checked' : ''}> Usada</label><button class="x" data-encx="${i}" title="Quitar encargo">x</button></span>` : ''}</div>`).join('')
      : '<div class="hint" style="color:var(--lluvia)">Todavía no aceptó ningún encargo.</div>')
-     + (master ? `<div class="itemedit one"><div><h5>NUEVO ENCARGO</h5><label>ENCARGO</label><input type="text" id="enT"><label>RECOMPENSA</label><input type="text" id="enR" placeholder="+2 a Empatía">
+     + (master ? `<div class="itemedit one"><div><h5>NUEVO ENCARGO</h5><label>ENCARGO</label><input type="text" id="enT"><label>RECOMPENSA</label><input type="text" id="enR" placeholder="+2 a Empatía"><label>CHELINES AL CUMPLIRLO</label><input type="number" id="enC" min="0" value="0">
         <div class="row2"><label><input type="checkbox" id="enA" checked> Sumar +1 Arraigo (encargo aceptado)</label><button id="enS">AGREGAR</button></div></div></div>` : '');
 
   const mems = master
@@ -878,7 +966,8 @@ function renderPJs(){
       <label>DESCRIPCIÓN</label><textarea id="eD">${esc(o.d)}</textarea>
       <label>IMAGEN (ENLACE DE IMGUR, TERMINADO EN .PNG O .JPG)</label><input type="text" id="eI" placeholder="https://i.imgur.com/xxxxxxx.png" value="${esc(o.img)}">
       <div class="row2"><label><input type="checkbox" id="eA" ${o.ancla ? 'checked' : ''}> Objeto ancla de 2034</label>
-        <button id="eSave">GUARDAR</button>${p.inventario[editSlot] ? '<button class="del" id="eDel">QUITAR OBJETO</button>' : ''}<button id="eCancel" class="ghost">CANCELAR</button></div>
+        <button id="eSave">GUARDAR</button>${p.inventario[editSlot] ? '<button class="del" id="eDel">QUITAR OBJETO</button>' : ''}${o.tienda || o.ancla ? '<button class="del" id="eTira">DESHACERSE</button>' : ''}<button id="eCancel" class="ghost">CANCELAR</button></div>
+      <div class="small aviso" id="eMsg">${o.tienda ? 'Objeto de la trastienda. «Deshacerse» lo quita junto con lo que arrastra.' : ''}</div>
       <div class="small">Usa el enlace directo de la imagen (el de i.imgur.com). Un PNG con fondo transparente queda mejor en la casilla.</div></div></div>`;
   }
   const panel = pjTab === 'inv' ? `<div class="slots">${slots}</div>${editor}<div class="navhint" style="text-align:left">${master ? 'Vista de máster: haz clic en una casilla para editar el objeto o agregar uno nuevo.' : 'Pasa el cursor (o toca) un objeto para ver su descripción. El objeto ancla brilla.'}</div>`
@@ -904,7 +993,9 @@ function renderPJs(){
         <div class="nf"><span>HERIDAS</span><div>${n('heridas.0')}<i>/</i>${n('heridas.1')}</div></div>
         <div class="nf"><span>DESTINO USADOS</span><div>${n('pd.0')}<i>/</i>${n('pd.1')}</div></div>
         <div class="nf"><span>POCIONES</span><div>${n('pociones.0')}<i>/</i>${n('pociones.1')}</div></div>
-        <div class="nf"><span>RITUALES</span><div>${n('rituales.0')}<i>/</i>${n('rituales.1')}</div></div></div>
+        <div class="nf"><span>RITUALES</span><div>${n('rituales.0')}<i>/</i>${n('rituales.1')}</div></div>
+        <div class="nf"><span>CHELINES</span><div><button class="mini-b" data-ch="-1">-1</button>${n('chelines')}<button class="mini-b" data-ch="1">+1</button></div></div></div>
+      ${desgloseTienda(p)}
       <div class="row2"><label class="${p.memoriaPendiente ? 'pend' : ''}"><input type="checkbox" data-k="memoriaPendiente" ${p.memoriaPendiente ? 'checked' : ''}> Tirada de medianoche pendiente${memDif}</label>
         <button id="pjKO">Cae inconsciente</button><button class="del" id="pjDel">Quitar personaje</button></div>
       <h5 style="margin-top:16px">CUADERNO PRIVADO (DE SU FICHA DE EXCURSIONISTA)</h5>
@@ -925,9 +1016,10 @@ function renderPJs(){
         <div class="k">AHORA EN</div><div class="v">${lug && lug.nombre && (lug.estado === 'despejado' || master) ? esc(lug.nombre) : 'Envuelto en niebla'}</div><div class="go">VER EN EL MAPA</div></button>
     </div>
     <div class="gauges">
-      <div class="ring ${danger ? 'danger' : ''}"><svg class="rot" viewBox="0 0 180 180"><circle class="track" cx="90" cy="90" r="80"/>
+      <div class="ringcol"><div class="ring ${danger ? 'danger' : ''}"><svg class="rot" viewBox="0 0 180 180"><circle class="track" cx="90" cy="90" r="80"/>
         <circle class="fill" cx="90" cy="90" r="80" stroke="url(#${danger ? 'vineGradD' : 'vineGrad'})" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - frac)}"/></svg><svg viewBox="-10 -10 200 200" style="overflow:visible">${ticks}</svg>
         <div class="mid"><small>ARRAIGO</small><b>${esc(p.arraigo)}</b><small>DE 10</small><em>${arraigoText(p.arraigo)}</em></div></div>
+        ${num(p.lindenmere) ? `<div class="lindline">Lindenmere: ${num(p.lindenmere)}</div>` : ''}</div>
       <div class="meters">
         <div class="meter"><div class="top"><span class="k">PUNTOS DE AGUANTE</span><span class="v">${esc(p.pa[0])} / ${esc(p.pa[1])}</span></div><div class="pbar"><i style="width:${p.pa[1] ? clamp(p.pa[0] / p.pa[1] * 100, 0, 100) : 0}%"></i></div></div>
         <div class="duo">
@@ -935,7 +1027,8 @@ function renderPJs(){
           <div class="meter"><div class="top"><span class="k">DESTINO</span><span class="v">${p.pd[1] - p.pd[0]} / ${esc(p.pd[1])}</span></div><div class="icons">${rep(p.pd[1], i => FEATHER(i < p.pd[1] - p.pd[0]))}</div></div>
           <div class="meter"><div class="top"><span class="k">ENCARGOS</span><span class="v">${p.encargos.filter(e => !e.usado).length} sin cobrar</span></div><div class="icons">${p.encargos.map(e => `<svg viewBox="0 0 24 24"><path d="M12 4l7 8-7 8-7-8z" fill="${e.usado ? 'none' : '#B39A70'}" stroke="#B39A70" stroke-width="1.4"/></svg>`).join('') || '<span class="v" style="color:var(--lluvia)">-</span>'}</div></div>
         </div>
-        <div class="duo" style="grid-template-columns:1fr 1fr">
+        <div class="duo">
+          <div class="meter"><div class="top"><span class="k">CHELINES</span><span class="v">${num(p.chelines)}</span></div><div class="icons"><span class="coin" title="${chel(num(p.chelines))}"></span></div></div>
           <div class="meter"><div class="top"><span class="k">POCIONES</span><span class="v">${esc(p.pociones[0])} / ${esc(p.pociones[1])}</span></div><div class="icons">${pots}</div></div>
           <div class="meter"><div class="top"><span class="k">RITUALES</span><span class="v">${esc(p.rituales[0])} / ${esc(p.rituales[1])}</span></div><div class="icons">${rits}</div></div>
         </div>
@@ -966,14 +1059,19 @@ function renderPJs(){
     if (k === 'grupo') p.color = colorDe(v);
     cambio(); renderAll();
   });
+  cs.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { p.chelines = Math.max(0, num(p.chelines) + num(b.dataset.ch)); cambio(); renderAll(); });
   $('#pjKO').onclick = () => { p.heridas[0] = p.heridas[1]; cambio(); renderAll(); };
   $('#pjDel').onclick = () => { if (!confirm('¿Quitar a ' + p.nombre + ' del tracker? Se puede recuperar solo desde una copia JSON.')) return;
     S.pjs = S.pjs.filter(x => x !== p); pjSel = null; cambio(); renderAll(); };
   // encargos
   cs.querySelectorAll('[data-enc]').forEach(el => el.onchange = () => { p.encargos[+el.dataset.enc].usado = el.checked; cambio(); renderPJs(); });
+  cs.querySelectorAll('[data-encc]').forEach(el => el.onchange = () => { const e = p.encargos[+el.dataset.encc];
+    if (el.checked && !e.cumplido) { e.cumplido = true; p.chelines = num(p.chelines) + num(e.ch); }
+    else if (!el.checked && e.cumplido) { e.cumplido = false; p.chelines = Math.max(0, num(p.chelines) - num(e.ch)); }
+    cambio(); renderAll(); });
   cs.querySelectorAll('[data-encx]').forEach(el => el.onclick = () => { p.encargos.splice(+el.dataset.encx, 1); cambio(); renderPJs(); });
   if ($('#enS')) $('#enS').onclick = () => { const t = $('#enT').value.trim(); if (!t) return;
-    p.encargos.push({t, r:$('#enR').value.trim(), usado:false}); if ($('#enA').checked) p.arraigo = clamp(p.arraigo + 1, 0, 10); cambio(); renderAll(); };
+    p.encargos.push({t, r:$('#enR').value.trim(), ch:Math.max(0, num($('#enC').value)), cumplido:false, usado:false}); if ($('#enA').checked) p.arraigo = clamp(p.arraigo + 1, 0, 10); cambio(); renderAll(); };
   // memoria
   cs.querySelectorAll('[data-mem]').forEach(el => el.onchange = () => { const k = el.dataset.mem;
     p.pistas = el.checked ? [...new Set([...p.pistas, k])] : p.pistas.filter(x => x !== k);
@@ -989,12 +1087,16 @@ function renderPJs(){
       $('#eSave').onclick = () => {
         const old = p.inventario[editSlot] || {i:'otro'};
         const item = {...old, t:$('#eT').value.trim() || 'Objeto sin nombre', d:$('#eD').value.trim(), img:$('#eI').value.trim(), ancla:$('#eA').checked};
+        if (item.ancla && item.tienda) { $('#eMsg').textContent = NO_ES_DE_AQUI; return; }
         if (item.ancla) p.inventario.forEach(x => x.ancla = false);
         if (p.inventario[editSlot]) p.inventario[editSlot] = item; else p.inventario.push(item);
         editSlot = null; cambio(); renderPJs();
       };
       $('#eCancel').onclick = () => { editSlot = null; renderPJs(); };
-      if ($('#eDel')) $('#eDel').onclick = () => { p.inventario.splice(editSlot, 1); editSlot = null; cambio(); renderPJs(); };
+      if ($('#eDel')) $('#eDel').onclick = () => { const o = p.inventario[editSlot]; if (o && o.uid) quitarPenal(o.uid); p.inventario.splice(editSlot, 1); editSlot = null; cambio(); renderAll(); };
+      if ($('#eTira')) $('#eTira').onclick = () => { const o = p.inventario[editSlot]; if (!o) return;
+        if (o.ancla) { $('#eMsg').textContent = NO_ES_DE_AQUI; return; }
+        quitarPenal(o.uid); p.inventario.splice(editSlot, 1); editSlot = null; cambio(); renderAll(); };
     }
   }
 }
@@ -1053,7 +1155,7 @@ function renderCuaderno(){
 /* ---------- registro ---------- */
 const parteN = x => typeof x === 'object' && x ? x : {n:String(x || ''), v:num((String(x || '').match(/[+-]?\d+/) || [0])[0])};
 function resultado(x){
-  const a = parteN(x.atr).v, h = parteN(x.hab).v, tot = num(x.d) + a + h + num(x.mod), dif = num(x.dif);
+  const a = parteN(x.atr).v, h = parteN(x.hab).v, tot = num(x.d) + a + h + num(x.mod) + num(x.lind), dif = num(x.dif);
   if (!dif || x.d === '' || x.d == null) return {tot, txt:'Falta completar', cls:'rev'};
   const ok = tot >= dif; let g = 0;
   if (ok) NIVELES.forEach(L => { if (L > dif && tot >= L) g++; }); else NIVELES.forEach(L => { if (L < dif && tot < L) g++; });
@@ -1075,9 +1177,11 @@ function renderRegistro(){
         <label>ATRIBUTO<input type="text" id="rgAn" value="${esc(A.n)}" placeholder="Inteligencia"></label><label>VALOR<input type="number" id="rgAv" value="${A.v}"></label>
         <label>HABILIDAD<input type="text" id="rgHn" value="${esc(H.n)}" placeholder="Investigación"></label><label>VALOR<input type="number" id="rgHv" value="${H.v}"></label>
         <label>MODIF.<input type="number" id="rgM" value="${num(x.mod)}"></label><label>DADO<input type="number" id="rgD" min="1" max="10" value="${esc(x.d)}"></label>
-        <label>DIFICULTAD<select id="rgF">${[...DIFS].reverse().map(([n, t]) => `<option value="${n}" ${n === num(x.dif) ? 'selected' : ''}>${n} ${t}</option>`).join('')}</select></label>
+        <label>DIFICULTAD<input type="number" id="rgF" min="1" list="rgDifs" value="${num(x.dif) || 9}"><datalist id="rgDifs">${[...DIFS].reverse().map(([n, t]) => `<option value="${n}">${n} ${t}</option>`).join('')}</datalist></label>
+        <label>LINDENMERE<input type="number" id="rgLv" max="0" value="${num(x.lind)}"></label>
       </div>
-      <div class="row2"><label><input type="checkbox" id="rgX" ${x.privada ? 'checked' : ''}> Solo máster (los jugadores no la ven)</label>
+      <div class="row2"><label><input type="checkbox" id="rgL" ${x.medianoche ? 'checked' : ''}> Tirada de medianoche (aplica Lindenmere)</label>
+        <label><input type="checkbox" id="rgX" ${x.privada ? 'checked' : ''}> Solo máster (los jugadores no la ven)</label>
         <button id="rgS">GUARDAR</button>${edTir ? '<button class="del" id="rgB">BORRAR</button><button class="ghost" id="rgC">CANCELAR</button>' : ''}</div>
       <div class="small">Modificadores externos: tope +7. Acción grupal: +1 por apoyo, máximo +3.</div></div>`;
   }
@@ -1087,7 +1191,7 @@ function renderRegistro(){
       const p = pjs.find(q => q.id === x.pj) || {nombre:x.autor || 'Sin personaje', color:'#67564A'}, r = resultado(x), A = parteN(x.atr), H = parteN(x.hab);
       const difName = (DIFS.find(d => d[0] === num(x.dif)) || [0, ''])[1];
       return `<tr class="${x.revisar ? 'revisar' : ''}"><td style="color:${color(p.color)};font-weight:600">${esc(p.nombre)}</td><td>${esc(x.acc)}${x.url && master ? ` <a href="${url(x.url)}" target="_blank" rel="noopener">post</a>` : ''}</td>
-        <td class="calc">${esc(x.d)} + ${A.v} + ${H.v}${num(x.mod) ? ` + ${num(x.mod)}` : ''} = <b>${r.tot}</b><br><small>${esc(A.n)} ${A.v} · ${esc(H.n)} ${H.v >= 0 ? '+' : ''}${H.v}</small></td>
+        <td class="calc">${esc(x.d)} + ${A.v} + ${H.v}${num(x.mod) ? ` + ${num(x.mod)}` : ''}${num(x.lind) ? ` - ${Math.abs(num(x.lind))} <span class="lindtag">Lindenmere</span>` : ''} = <b>${r.tot}</b><br><small>${esc(A.n)} ${A.v} · ${esc(H.n)} ${H.v >= 0 ? '+' : ''}${H.v}</small></td>
         <td class="calc">${num(x.dif) ? num(x.dif) + ' ' + difName : '-'}</td><td><span class="res ${r.cls}">${r.txt}</span>${master && x.privada ? '<span class="secretflag">PRIVADA</span>' : ''}</td>
         ${master ? `<td><button class="lnk" data-et="${ti}.${xi}">editar</button></td>` : ''}</tr>`;
     }).join('')}</table></div>`).join('') : '<div class="hint" style="margin-top:10px">Todavía no hay tiradas.</div>');
@@ -1097,12 +1201,22 @@ function renderRegistro(){
     if (!$('#rgP').value) { alert('Primero agrega personajes.'); return; }
     const turno = $('#rgT').value.trim() || 'Sin turno';
     const x = {pj:$('#rgP').value, acc:$('#rgA').value.trim(), atr:{n:$('#rgAn').value.trim(), v:num($('#rgAv').value)}, hab:{n:$('#rgHn').value.trim(), v:num($('#rgHv').value)},
-      mod:num($('#rgM').value), d:$('#rgD').value === '' ? '' : clamp(num($('#rgD').value), 1, 10), dif:num($('#rgF').value), privada:$('#rgX').checked};
+      mod:num($('#rgM').value), d:$('#rgD').value === '' ? '' : clamp(num($('#rgD').value), 1, 10), dif:num($('#rgF').value), privada:$('#rgX').checked,
+      medianoche:$('#rgL').checked, lind:Math.min(0, num($('#rgLv').value))};
     if (edTir) { const [ti, xi] = edTir; const old = S.registro[ti].tiradas[xi]; S.registro[ti].tiradas.splice(xi, 1);
       if (old.pid) x.pid = old.pid; if (old.url) x.url = old.url; if (!S.registro[ti].tiradas.length && S.registro[ti].turno !== turno) S.registro.splice(ti, 1); }
     let t = S.registro.find(r => r.turno === turno); if (!t) { t = {turno, tiradas:[]}; S.registro.push(t); }
     t.tiradas.push(x); edTir = null; cambio(); renderAll();
   };
+  const autoMedianoche = () => { if (!$('#rgL').checked) return;
+    const q = S.pjs.find(z => z.id === $('#rgP').value); if (!q) return;
+    $('#rgLv').value = num(q.lindenmere);
+    const m = S.trama.memoria;
+    if (m && m.base != null) $('#rgF').value = num(m.base) + num(q.arraigo);
+    if (m && m.texto && !$('#rgAn').value && !$('#rgHn').value) { const [a1, h1] = String(m.texto).split('+').map(z => z.trim()); $('#rgAn').value = a1 || ''; $('#rgHn').value = h1 || ''; }
+    if (!$('#rgA').value) $('#rgA').value = 'Tirada de medianoche';
+  };
+  $('#rgL').onchange = autoMedianoche; $('#rgP').onchange = autoMedianoche;
   if ($('#rgB')) $('#rgB').onclick = () => { const [ti, xi] = edTir; S.registro[ti].tiradas.splice(xi, 1); if (!S.registro[ti].tiradas.length) S.registro.splice(ti, 1); edTir = null; cambio(); renderAll(); };
   if ($('#rgC')) $('#rgC').onclick = () => { edTir = null; renderRegistro(); };
 }
@@ -1129,7 +1243,7 @@ function renderFogPanel(){
   $('#fogpanel').querySelectorAll('button').forEach(b => b.onclick = () => { S.lugares.find(l => l.id === b.dataset.l).estado = b.dataset.v; cambio(); renderAll(); });
 }
 function renderAll(){
-  vista(); renderClock(); renderMap(); renderPJs(); renderCuaderno(); renderRegistro(); renderMaster(); renderFogPanel();
+  vista(); renderClock(); renderMap(); renderPJs(); renderCuaderno(); renderRegistro(); renderMaster(); renderFogPanel(); renderTienda();
   $('#pie').textContent = VISTA_M ? 'VISTA DE MÁSTER' : (S ? 'ASÍ LO VEN LOS JUGADORES' : (PUB ? 'EN VIVO' : 'SIN DATOS TODAVÍA'));
   $('#masterBtn').textContent = VISTA_M ? 'Ver como jugador' : 'Vista de máster';
 }
@@ -1183,6 +1297,12 @@ function midnight(){
   S.estado.franja = 2; renderClock();
   campanas(() => {
     const e = S.estado;
+    // La trastienda: se revela el total (con tope) y se van los consumibles del día
+    S.pjs.forEach(p => { p.lindenmere = penTotal(p.id); });
+    const cons = S.tienda.activos.filter(a => a.tipo === 'consumible');
+    cons.forEach(a => { const q = S.pjs.find(z => z.id === a.pj); if (q) q.inventario = q.inventario.filter(o => o.uid !== a.item); });
+    S.tienda.activos = S.tienda.activos.filter(a => a.tipo !== 'consumible');
+    S.tienda.compras = {};
     e.repeticion++; e.franja = 0; e.desgaste = Math.min(20, e.desgaste + 2);
     S.pjs.forEach(p => {
       p.arraigo = Math.min(10, p.arraigo + 1);
@@ -1192,6 +1312,98 @@ function midnight(){
     cambio(); renderAll();
   });
 }
+
+/* ---------- la trastienda ---------- */
+const penTotal = pid => Math.max(-3, (S ? S.tienda.activos : []).filter(a => a.pj === pid).reduce((t, a) => t + num(a.valor), 0));
+function quitarPenal(uid){ if (!uid || !S) return; S.tienda.activos = S.tienda.activos.filter(a => a.item !== uid); }
+function desgloseTienda(p){
+  if (!S) return '';
+  const act = S.tienda.activos.filter(a => a.pj === p.id), suma = act.reduce((t, a) => t + num(a.valor), 0), compras = num(S.tienda.compras[p.id]);
+  const filas = act.map(a => { const o = TIENDA.find(x => x.id === a.objetoId) || {nombre:a.objetoId};
+    return `<div class="trow"><span>${esc(o.nombre)}</span><span>${a.tipo === 'consumible' ? 'consumible · hasta medianoche' : 'persistente · mientras lo lleve'}</span><b>${num(a.valor)}${a.sinPen ? ' (sin cargar)' : ''}</b></div>`; }).join('');
+  return `<h5 style="margin-top:16px">LA TRASTIENDA · SOLO MÁSTER</h5>
+    <div class="tdesg">${filas || '<div class="small">No arrastra nada de la trastienda.</div>'}
+    <div class="trow tot"><span>Total con tope (-3)</span><span>${suma < -3 ? 'suma ' + suma : ''}</span><b>${Math.max(-3, suma)}</b></div>
+    <div class="small">Lo que ve el jugador ahora: ${num(p.lindenmere) ? 'Lindenmere: ' + num(p.lindenmere) : 'nada'} (se actualiza en la Medianoche).</div>
+    ${compras >= 3 ? `<div class="small aviso">La dueña empieza a llamar a ${esc(p.nombre)} por otro nombre.</div>` : ''}</div>`;
+}
+let tdPj = null, tdYo = null;
+try { tdYo = localStorage.getItem('lnd-yo'); } catch (e) {}
+function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2600); }
+function abrirTienda(){
+  const pub = lugarDe(TIENDA_LUGAR);
+  if (!pub || pub.estado !== 'despejado') return;
+  $('#tienda').classList.add('on'); $('#tienda').setAttribute('aria-hidden', 'false'); renderTienda();
+}
+function cerrarTienda(){ $('#tienda').classList.remove('on'); $('#tienda').setAttribute('aria-hidden', 'true'); }
+$('#tdX').onclick = cerrarTienda;
+$('#tienda').onclick = e => { if (e.target.id === 'tienda') cerrarTienda(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { cerrarTienda(); } });
+function renderTienda(){
+  if (!$('#tienda').classList.contains('on')) return;
+  const master = VISTA_M, lista = master ? S.pjs : PJS;
+  if (master) { if (!lista.find(p => p.id === tdPj)) tdPj = (lista[0] || {}).id || null; }
+  else if (!lista.find(p => p.id === tdYo)) tdYo = null;
+  const quien = lista.find(p => p.id === (master ? tdPj : tdYo));
+  const opts = sid => lista.map(p => `<option value="${p.id}" ${p.id === sid ? 'selected' : ''}>${esc(p.nombre)}</option>`).join('');
+  $('#tdWho').innerHTML = master
+    ? `<label>PERSONAJE <select id="tdSel">${opts(tdPj)}</select></label>${quien ? `<span class="saldo"><span class="coin"></span>${chel(num(quien.chelines))}</span>` : ''}
+       ${quien && num(S.tienda.compras[quien.id]) >= 3 ? `<div class="shop-note">La dueña empieza a llamar a ${esc(quien.nombre)} por otro nombre.</div>` : ''}`
+    : `<label>COMPRA <select id="tdSel"><option value="">Elige tu personaje</option>${opts(tdYo)}</select></label>${quien ? `<span class="saldo"><span class="coin"></span>${chel(num(quien.chelines))}</span>` : ''}`;
+  $('#tdShelf').innerHTML = TIENDA.map((o, i) => {
+    const falta = master && quien && num(quien.chelines) < o.precio;
+    return `<div class="tag ${i % 2 ? 'b' : 'a'}"><span class="cord"></span><div class="paper">
+      <span class="hole"></span><span class="pic" style="background-image:url('${TIENDA_IMG(o.id)}')"></span>
+      <span class="nm">${esc(o.nombre)}</span><span class="pr">${chel(o.precio)}</span>
+      <span class="ds">${esc(o.desc)}</span><span class="bn">${esc(o.bono)}</span>
+      <span class="tp">${o.tipo === 'consumible' ? 'SE CONSUME' : 'SE LLEVA PUESTO'}</span>
+      <span class="pen">Esto te dará un penalizador.</span>
+      ${master ? `<button data-buy="${o.id}" ${!quien || falta ? 'disabled' : ''}>${falta ? 'No le alcanza' : 'Registrar compra'}</button>` : `<button data-want="${o.id}">Lo quiero</button>`}
+    </div></div>`; }).join('');
+  const nPen = Object.keys(S && master ? S.tienda.penal : {}).length;
+  $('#tdFoot').innerHTML = master
+    ? `<span>${nPen ? `Penalizadores cargados: ${nPen} de ${TIENDA.length}.` : 'Faltan los penalizadores: impórtalos desde tienda.privado.json.'}</span><button id="tdPen">Importar penalizadores</button>`
+    : `<span>Elige qué quieres y pega la línea en tu post. La máster lo registra.</span>`;
+  $('#tdSel').onchange = e => { if (master) tdPj = e.target.value; else { tdYo = e.target.value || null; try { localStorage.setItem('lnd-yo', tdYo || ''); } catch (er) {} } renderTienda(); };
+  document.querySelectorAll('[data-want]').forEach(b => b.onclick = async () => {
+    const o = TIENDA.find(x => x.id === b.dataset.want);
+    if (!quien) { toast('Primero elige tu personaje.'); $('#tdSel').focus(); return; }
+    const linea = `[Trastienda] ${quien.nombre} compra: ${o.nombre} (${chel(o.precio)})`;
+    try { await navigator.clipboard.writeText(linea); toast('Copiado. Pégalo en tu post.'); }
+    catch (e) { prompt('Copia esta línea y pégala en tu post:', linea); }
+  });
+  document.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => registrarCompra(quien, TIENDA.find(x => x.id === b.dataset.buy)));
+  if ($('#tdPen')) $('#tdPen').onclick = () => $('#filePen').click();
+}
+function registrarCompra(p, o){
+  if (!p || !o || !S) return;
+  if (num(p.chelines) < o.precio) { toast(`No le alcanza: tiene ${chel(num(p.chelines))}.`); return; }
+  if (p.inventario.length >= 6) { toast('Su inventario está lleno (6 casillas).'); return; }
+  const pen = S.tienda.penal[o.id];
+  if (pen == null && !confirm('Todavía no cargaste el penalizador de este objeto. ¿Registrar la compra igual? Se actualizará cuando importes los penalizadores.')) return;
+  const uid = nid('t');
+  p.chelines = num(p.chelines) - o.precio;
+  p.inventario.push({t:o.nombre, d:o.bono, img:'', i:'otro', ancla:false, tienda:o.id, uid});
+  S.tienda.activos.push({id:uid, pj:p.id, objetoId:o.id, valor:num(pen), tipo:o.tipo, desde:{repeticion:S.estado.repeticion, franja:S.estado.franja}, item:uid, ...(pen == null ? {sinPen:true} : {})});
+  S.tienda.compras[p.id] = num(S.tienda.compras[p.id]) + 1;
+  cambio(); renderAll(); renderTienda();
+  toast(`${p.nombre} compró ${o.nombre}.`);
+}
+function aplicarPenal(o){
+  const src = o && o.penalizadores ? o.penalizadores : o;
+  if (!src || typeof src !== 'object') throw new Error('formato');
+  const pen = {};
+  Object.entries(src).forEach(([k, v]) => { if (TIENDA.find(x => x.id === k) && Number.isFinite(Number(v))) pen[k] = Math.min(0, Number(v)); });
+  if (!Object.keys(pen).length) throw new Error('vacío');
+  S.tienda.penal = pen;
+  S.tienda.activos.forEach(a => { if (a.sinPen && pen[a.objetoId] != null) { a.valor = pen[a.objetoId]; delete a.sinPen; } });
+  return Object.keys(pen).length;
+}
+$('#filePen').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { const n = aplicarPenal(JSON.parse(await f.text())); cambio(); renderAll(); renderTienda(); toast(`Penalizadores cargados: ${n}.`); }
+  catch (err) { alert('Ese archivo no tiene penalizadores válidos. Mira tienda.privado.json.'); }
+};
 
 /* ---------- copia de seguridad ---------- */
 $('#btnExp').onclick = () => {
@@ -1279,6 +1491,7 @@ $('#btnForo').onclick = () => cajaImport('PEGAR DEL FORO',
 renderAll();
 if (PRUEBA) fetch('../datos.ejemplo.json', {cache:'no-store'}).then(r => r.json()).then(o => {
   S = normalizar(o); ES_MASTER = true; ponerVista(true); nube('Modo prueba: datos de ejemplo, no se guarda nada');
+  window.__lnd = {publicar:() => publicar(S), estado:() => S, aplicarPenal:x => { const n = aplicarPenal(x); renderAll(); return n; }};
 }).catch(e => alert('No pude cargar datos.ejemplo.json: ' + e.message));
 </script>
 </body>
