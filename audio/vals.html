@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El vals</title>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+  .p{display:flex;align-items:center;gap:10px;height:40px;font-family:'Special Elite','Courier New',monospace;color:#E9DFC9}
+  button{flex:0 0 34px;width:34px;height:34px;border-radius:50%;border:1px solid #B39A70;background:#1c2a24;cursor:pointer;position:relative;padding:0}
+  button:hover{background:#2b3f36}
+  button:before{content:"";position:absolute;left:12px;top:9px;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #E9DFC9}
+  button.on:before{left:10px;top:10px;width:4px;height:14px;border:0;border-left:4px solid #E9DFC9;border-right:4px solid #E9DFC9;box-sizing:content-box;width:4px}
+  .r{flex:1;min-width:0}
+  .t{display:block;font-size:10px;letter-spacing:1.5px;color:#87999A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar{display:block;height:3px;margin-top:6px;background:rgba(233,223,201,.2);border-radius:2px;cursor:pointer}
+  .bar i{display:block;height:100%;width:0;background:#B39A70;border-radius:2px}
+</style>
+</head>
+<body>
+<div class="p">
+  <button id="b" aria-label="Reproducir el vals"></button>
+  <span class="r"><span class="t" id="t">TOCA PARA ESCUCHAR</span><span class="bar" id="bar"><i id="f"></i></span></span>
+</div>
+<audio id="a" preload="none" src="the-last-waltz-1921.mp3"></audio>
+<script>
+  var a=document.getElementById('a'),b=document.getElementById('b'),f=document.getElementById('f'),t=document.getElementById('t'),bar=document.getElementById('bar');
+  function mm(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+  b.onclick=function(){ if(a.paused){a.play();}else{a.pause();} };
+  a.onplay=function(){b.classList.add('on');b.setAttribute('aria-label','Pausar el vals')};
+  a.onpause=function(){b.classList.remove('on');b.setAttribute('aria-label','Reproducir el vals')};
+  a.ontimeupdate=function(){ if(a.duration){f.style.width=(a.currentTime/a.duration*100)+'%';t.textContent=mm(a.currentTime)+' / '+mm(a.duration)} };
+  a.onended=function(){t.textContent='TOCA PARA ESCUCHAR';f.style.width='0'};
+  bar.onclick=function(e){ if(a.duration){var r=bar.getBoundingClientRect();a.currentTime=(e.clientX-r.left)/r.width*a.duration} };
+</script>
+</body>
+</html>
