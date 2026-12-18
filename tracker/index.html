@@ -201,7 +201,7 @@ h2.sec:before{content:"";display:inline-block;width:8px;height:8px;background:va
 .icons svg:hover{transform:scale(1.2) rotate(-6deg)}
 .duo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
 /* pestañas internas */
-.subtabs{display:flex;gap:4px;margin-top:26px;border-bottom:1px solid rgba(179,154,112,.45)}
+.subtabs{display:flex;flex-wrap:wrap;gap:4px;margin-top:26px;border-bottom:1px solid rgba(179,154,112,.45)}
 .subtabs button{background:transparent;border:0;color:var(--lluvia);font-family:var(--rotulo);font-size:13px;letter-spacing:3px;padding:8px 16px;position:relative}
 .subtabs button.on{color:var(--perg)}
 .subtabs button.on:after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--oro)}
@@ -222,6 +222,7 @@ h2.sec:before{content:"";display:inline-block;width:8px;height:8px;background:va
 .slot .tip b{display:block;font-family:var(--titulo);font-size:17px;color:var(--verde)}
 .slot .tip .t2{font-family:var(--rotulo);font-size:10px;letter-spacing:1px;color:var(--oro)}
 .slot:hover .tip{opacity:1;transform:translateX(-50%)}
+.slots.fichaobj{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
 .slot .pic{position:absolute;inset:8%;background:center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
 body.is-master .slot{cursor:pointer}
 body.is-master .slot.empty{opacity:.6}
@@ -715,7 +716,7 @@ function blank(){
 }
 function normPJ(p){
   const d = {nombre:'Sin nombre', lema:'', retrato:'', grupo:'Otros Adultos', color:'#ae7952', ficha:'', lugar:'l1', arraigo:0,
-    pa:[20,20], heridas:[0,3], pd:[0,1], pociones:[0,0], rituales:[0,0], inventario:[], encargos:[], pistas:[], olvidadas:[],
+    pa:[20,20], heridas:[0,3], pd:[0,1], pociones:[0,0], rituales:[0,0], inventario:[], objetos:[], encargos:[], pistas:[], olvidadas:[],
     privado:{}, memoriaPendiente:false, chelines:0, lindenmere:0};
   for (const k in d) if (p[k] == null) p[k] = copia(d[k]);
   p.color = color(p.color);
@@ -944,6 +945,13 @@ function renderPJs(){
      return `<div class="slotwrap"><div class="slot ${o.ancla ? 'ancla' : ''} ${editSlot === i ? 'editing' : ''}" data-i="${i}" tabindex="0">${im ? `<span class="pic" style="background-image:url('${im}')"></span>` : ico(o.i, o.ancla ? '#e2cc9a' : '#B39A70')}
        <div class="tip"><b>${esc(o.t)}</b>${o.ancla ? '<span class="t2">OBJETO ANCLA · 2034</span>' : ''}${o.tienda ? '<span class="t2">DE LA TRASTIENDA</span>' : ''}<div>${esc(o.d)}</div></div></div><div class="itemname">${esc(o.t)}</div></div>`; }).join('');
 
+  // objetos de ficha: lo que el personaje tiene en su ficha del foro (no ocupa casillas del inventario)
+  const OB = p.objetos || [];
+  const objs = OB.map((o, i) => { const im = url(o.img);
+     return `<div class="slotwrap"><div class="slot ${editSlot === i ? 'editing' : ''}" data-i="${i}" tabindex="0">${im ? `<span class="pic" style="background-image:url('${im}')"></span>` : ico('otro', '#B39A70')}
+       <div class="tip"><b>${esc(o.t)}</b><span class="t2">OBJETO DE FICHA</span><div>${esc(o.d)}</div></div></div><div class="itemname">${esc(o.t)}</div></div>`; }).join('')
+     + (master ? `<div class="slotwrap"><div class="slot empty ${editSlot === OB.length ? 'editing' : ''}" data-i="${OB.length}"></div><div class="itemname">&nbsp;</div></div>` : '');
+
   const quests = (p.encargos.length ? p.encargos.map((e, i) => `<div class="quest ${e.usado ? 'done' : ''}"><span class="q"></span>
      <div><div class="qt">${esc(e.t)}</div><div class="qf">${e.usado ? 'RECOMPENSA USADA' : 'RECOMPENSA DISPONIBLE'}</div></div><span class="rewards">${e.r ? `<span class="reward ${e.usado ? 'used' : ''}">${esc(e.r)}</span>` : ''}${num(e.ch) ? `<span class="reward coin ${e.cumplido ? 'used' : ''}">${chel(num(e.ch))}</span>` : ''}</span>
      ${master ? `<span class="qm">${num(e.ch) ? `<label><input type="checkbox" data-encc="${i}" ${e.cumplido ? 'checked' : ''}> Cumplido</label>` : ''}<label><input type="checkbox" data-enc="${i}" ${e.usado ? 'checked' : ''}> Usada</label><button class="x" data-encx="${i}" title="Quitar encargo">x</button></span>` : ''}</div>`).join('')
@@ -970,7 +978,18 @@ function renderPJs(){
       <div class="small aviso" id="eMsg">${o.tienda ? 'Objeto de la trastienda. «Deshacerse» lo quita junto con lo que arrastra.' : ''}</div>
       <div class="small">Usa el enlace directo de la imagen (el de i.imgur.com). Un PNG con fondo transparente queda mejor en la casilla.</div></div></div>`;
   }
-  const panel = pjTab === 'inv' ? `<div class="slots">${slots}</div>${editor}<div class="navhint" style="text-align:left">${master ? 'Vista de máster: haz clic en una casilla para editar el objeto o agregar uno nuevo.' : 'Pasa el cursor (o toca) un objeto para ver su descripción. El objeto ancla brilla.'}</div>`
+  if (master && pjTab === 'obj' && editSlot !== null) {
+    const o = OB[editSlot] || {t:'', d:'', img:''};
+    editor = `<div class="itemedit"><div class="prev" id="oPrev" style="${url(o.img) ? `background-image:url('${url(o.img)}')` : ''}">${url(o.img) ? '' : ico('otro')}</div>
+      <div><h5>${OB[editSlot] ? 'EDITAR' : 'NUEVO'} OBJETO DE FICHA</h5>
+      <label>NOMBRE</label><input type="text" id="oT" value="${esc(o.t)}">
+      <label>DESCRIPCIÓN</label><textarea id="oD">${esc(o.d)}</textarea>
+      <label>IMAGEN (ENLACE DIRECTO, TERMINADO EN .PNG O .JPG)</label><input type="text" id="oI" placeholder="https://..." value="${esc(o.img)}">
+      <div class="row2"><button id="oSave">GUARDAR</button>${OB[editSlot] ? '<button class="del" id="oDel">QUITAR OBJETO</button>' : ''}<button id="oCancel" class="ghost">CANCELAR</button></div>
+      <div class="small">Son los objetos de su ficha del foro. No ocupan casillas del inventario.</div></div></div>`;
+  }
+  const panelObj = `<div class="slots fichaobj">${objs}</div>${OB.length || master ? '' : '<div class="hint" style="color:var(--lluvia)">No trae objetos de su ficha.</div>'}${editor}<div class="navhint" style="text-align:left">${master ? 'Vista de máster: haz clic en un objeto para editarlo, o en la casilla con + para agregar uno.' : 'Lo que trae de su ficha. No ocupa lugar en la mochila: pasa el cursor (o toca) un objeto para ver qué hace.'}</div>`;
+  const panel = pjTab === 'obj' ? panelObj : pjTab === 'inv' ? `<div class="slots">${slots}</div>${editor}<div class="navhint" style="text-align:left">${master ? 'Vista de máster: haz clic en una casilla para editar el objeto o agregar uno nuevo.' : 'Pasa el cursor (o toca) un objeto para ver su descripción. El objeto ancla brilla.'}</div>`
               : pjTab === 'enc' ? quests : mems;
   const pots = rep(p.pociones[1], i => VIAL(i < p.pociones[0], '#9b7fb8'));
   const rits = rep(p.rituales[1], i => RUNE(i < p.rituales[0]));
@@ -1036,6 +1055,7 @@ function renderPJs(){
     </div>
     <div class="subtabs">
       <button data-t="inv" class="${pjTab === 'inv' ? 'on' : ''}">Inventario<span class="n">${p.inventario.length}</span></button>
+      <button data-t="obj" class="${pjTab === 'obj' ? 'on' : ''}">Objetos de ficha<span class="n">${OB.length}</span></button>
       <button data-t="enc" class="${pjTab === 'enc' ? 'on' : ''}">Encargos<span class="n">${p.encargos.length}</span></button>
       <button data-t="mem" class="${pjTab === 'mem' ? 'on' : ''}">Memoria<span class="n">${conocidas.length - olv.filter(k => conocidas.includes(k)).length}/${conocidas.length}</span></button>
     </div>
@@ -1079,6 +1099,21 @@ function renderPJs(){
   cs.querySelectorAll('[data-olv]').forEach(el => el.onchange = () => { const k = el.dataset.olv;
     p.olvidadas = el.checked ? [...new Set([...(p.olvidadas || []), k])] : (p.olvidadas || []).filter(x => x !== k);
     if (el.checked && !p.pistas.includes(k)) p.pistas.push(k); cambio(); renderAll(); });
+  // objetos de ficha
+  if (pjTab === 'obj') {
+    cs.querySelectorAll('.slot').forEach(s => s.onclick = () => { editSlot = +s.dataset.i; renderPJs(); });
+    if (editSlot !== null) {
+      $('#oI').oninput = e => { const v = url(e.target.value); const pv = $('#oPrev'); pv.style.backgroundImage = v ? `url('${v}')` : ''; if (v) pv.innerHTML = ''; };
+      $('#oSave').onclick = () => {
+        p.objetos = p.objetos || [];
+        const item = {t:$('#oT').value.trim() || 'Objeto sin nombre', d:$('#oD').value.trim(), img:$('#oI').value.trim()};
+        if (p.objetos[editSlot]) p.objetos[editSlot] = item; else p.objetos.push(item);
+        editSlot = null; cambio(); renderPJs();
+      };
+      $('#oCancel').onclick = () => { editSlot = null; renderPJs(); };
+      if ($('#oDel')) $('#oDel').onclick = () => { p.objetos.splice(editSlot, 1); editSlot = null; cambio(); renderPJs(); };
+    }
+  }
   // inventario
   if (pjTab === 'inv') {
     cs.querySelectorAll('.slot').forEach(s => s.onclick = () => { editSlot = +s.dataset.i; renderPJs(); });
