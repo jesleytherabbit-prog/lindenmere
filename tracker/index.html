@@ -598,7 +598,7 @@ td a{color:var(--vino);font-family:var(--rotulo);font-size:11px}
     <div class="mhead"><h4>VISTA DE MÁSTER · SOLO TÚ VES ESTO</h4><span class="nube" id="nube"></span></div>
     <div class="mgrid">
       <div><label>Desgaste: <span class="mval" id="dsgVal"></span></label><input type="range" min="0" max="20" id="dsg"></div>
-      <div><label>Repetición</label><div class="stepper"><button data-rep="-1" aria-label="Restar">-</button><span class="mval" id="repVal"></span><button data-rep="1" aria-label="Sumar">+</button></div></div>
+      <div><label>Turno</label><div class="stepper"><button data-rep="-1" aria-label="Restar">-</button><span class="mval" id="repVal"></span><button data-rep="1" aria-label="Sumar">+</button></div></div>
       <div class="wide"><label>Finales disponibles</label><div class="mval" id="finales"></div></div>
     </div>
     <div class="mgrid" id="indic"></div>
@@ -610,7 +610,7 @@ td a{color:var(--vino);font-family:var(--rotulo);font-size:11px}
       <button id="btnClearAll">Despejar todo</button>
       <button id="btnReveal">Revelación</button>
     </div>
-    <div class="mnote">Medianoche: +1 Arraigo a todos, +2 Desgaste, repetición +1, vuelve a Mañana y deja pendiente la tirada de medianoche de cada personaje. Quien esté inconsciente despierta curado y con +2 Arraigo.</div>
+    <div class="mnote">Medianoche: +1 Arraigo a todos, +2 Desgaste, turno +1, vuelve a Mañana y deja pendiente la tirada de medianoche de cada personaje. Quien esté inconsciente despierta curado y con +2 Arraigo.</div>
     <div class="fogpanel"><h4>NIEBLA DE CADA LUGAR</h4><div class="fogcols" id="fogpanel"></div>
     <div class="mnote">Oculto: el lugar no aparece para los jugadores (ni punto ni nombre, solo niebla). Con niebla: se ve el punto, pero dice "Envuelto en niebla". Despejado: se ve todo.</div></div>
     <div class="fogpanel"><h4>EXCURSIONISTAS Y COPIA DE SEGURIDAD</h4>
@@ -842,7 +842,7 @@ onAuthStateChanged(auth, u => {
    RENDER
    ========================================================= */
 function renderClock(){
-  $('#rep').textContent = 'REPETICIÓN N.º ' + ESTADO.repeticion;
+  $('#rep').textContent = 'TURNO ' + ESTADO.repeticion;
   [...$('#franjas').children].forEach((s, i) => s.classList.toggle('on', i === ESTADO.franja));
   $('#cartFranja').textContent = FRANJAS[ESTADO.franja].toUpperCase() + ' · DÍA ' + ESTADO.repeticion;
 }
@@ -1329,7 +1329,7 @@ $('#btnSalir').onclick = async () => { if (PRUEBA) { location.href = location.pa
 $('#dsg').oninput = e => { S.estado.desgaste = +e.target.value; $('#dsgVal').textContent = S.estado.desgaste + ' / 20'; renderMap(); cambio(); };
 document.querySelectorAll('[data-rep]').forEach(b => b.onclick = () => { S.estado.repeticion = Math.max(1, S.estado.repeticion + +b.dataset.rep); cambio(); renderAll(); });
 $('#btnNoon').onclick = () => { if (S.estado.franja < 2) { S.estado.franja++; cambio(); renderAll(); } else midnight(); };
-$('#btnMid').onclick = () => { if (confirm('¿Dar la medianoche? Suma Arraigo y Desgaste, y empieza una nueva repetición.')) midnight(); };
+$('#btnMid').onclick = () => { if (confirm('¿Dar la medianoche? Suma Arraigo y Desgaste, y empieza un nuevo turno.')) midnight(); };
 $('#btnFogAll').onclick = () => { S.lugares.forEach(l => { if (l.estado !== 'oculto') l.estado = 'niebla'; }); cambio(); renderAll(); };
 $('#btnClearAll').onclick = () => { S.lugares.forEach(l => l.estado = 'despejado'); cambio(); renderAll(); };
 $('#btnReveal').onclick = () => { S.estado.revelacion = !S.estado.revelacion; cambio(); renderAll(); };
