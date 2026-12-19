@@ -265,7 +265,7 @@ body.is-master .slot.empty:after{content:"+";font-family:var(--titulo);font-size
 .mem.forgot{color:rgba(233,223,201,.45);filter:blur(1.6px);transition:filter .3s}
 .mem.forgot:before{background:var(--vino)}
 .mem.forgot:hover{filter:blur(.3px)}
-.mem.forgot:after{content:"OLVIDADA";position:absolute;right:4px;top:12px;font-family:var(--rotulo);font-size:9px;letter-spacing:2px;color:#d6a39e;filter:none}
+.mem.forgot:after{content:"BORROSA";position:absolute;right:4px;top:12px;font-family:var(--rotulo);font-size:9px;letter-spacing:2px;color:#d6a39e;filter:none}
 .navhint{font-family:var(--rotulo);font-size:10px;letter-spacing:2px;color:var(--lluvia);text-align:right;margin-top:14px}
 /* fichas en el mapa: retratos en vez de puntitos */
 .spot .who i{width:18px!important;height:18px!important;border:2px solid #fff!important;box-shadow:0 1px 3px rgba(0,0,0,.5);font-style:normal;font-family:var(--titulo);font-size:11px;line-height:14px;text-align:center;color:#fff;cursor:pointer}
@@ -573,12 +573,12 @@ td a{color:var(--vino);font-family:var(--rotulo);font-size:11px}
       <div class="twocol">
         <div>
           <h2 class="sec">Pistas descubiertas</h2>
-          <div class="hint">Cada personaje recuerda distinto. Las pistas tachadas son las que alguien olvidó a medianoche.</div>
+          <div class="hint">Lo que cada excursionista fue averiguando en el valle.</div>
           <div id="notes"></div>
         </div>
         <div>
           <h2 class="sec">Vecinos conocidos</h2>
-          <div class="hint">Una pluma marca a quienes ya recuerdan entre un día y otro.</div>
+          <div class="hint">Los vecinos con los que ya se cruzaron.</div>
           <div id="vecinos"></div>
         </div>
       </div>
@@ -684,7 +684,7 @@ const LUGARES_BASE = [
 const FRANJAS = ['Mañana','Tarde','Medianoche'];
 const DIFS = [[25,'Imposible'],[21,'Épica'],[18,'Heroica'],[15,'Difícil'],[12,'Complicada'],[9,'Moderada'],[7,'Fácil'],[5,'Rutinaria']];
 const NIVELES = [5,7,9,12,15,18,21,25];
-const PASOS = ['DÉJÀ VU','CONFIANZA','RECUERDA'];
+const PASOS = ['TRATO','CONFIANZA','ALIADO'];
 
 /* ---------- La trastienda del pub ----------
    Catálogo público. Los penalizadores NO están aquí: viven solo en los datos privados de la máster
@@ -974,7 +974,7 @@ function renderPJs(){
     ? Object.entries(S.pistas).map(([k, v]) => `<div class="mem ${olv.includes(k) ? 'forgot' : ''} ${p.pistas.includes(k) ? '' : 'ausente'}">${esc(v.t)}<span class="src">${esc(nombreLugar(v.lugar)).toUpperCase()} · DÍA ${esc(v.dia)}${v.revelada ? '' : ' · SIN REVELAR'}</span>
         <span class="mm"><label><input type="checkbox" data-mem="${k}" ${p.pistas.includes(k) ? 'checked' : ''}> La conoce</label><label><input type="checkbox" data-olv="${k}" ${olv.includes(k) ? 'checked' : ''}> La olvidó</label></span></div>`).join('') || '<div class="hint" style="color:var(--lluvia)">No hay pistas cargadas. Agrégalas en el Cuaderno.</div>'
     : (p.pistas.map(k => { const v = PISTAS[k]; if (!v) return '';
-        return `<div class="mem ${olv.includes(k) ? 'forgot' : ''}">${esc(v.t)}<span class="src">${esc(nombreLugar(v.lugar)).toUpperCase()} · DÍA ${esc(v.dia)}</span></div>`; }).join('') || '<div class="hint" style="color:var(--lluvia)">Todavía no recuerda ninguna pista.</div>');
+        return `<div class="mem ${olv.includes(k) ? 'forgot' : ''}">${esc(v.t)}<span class="src">${esc(nombreLugar(v.lugar)).toUpperCase()} · DÍA ${esc(v.dia)}</span></div>`; }).join('') || '<div class="hint" style="color:var(--lluvia)">Todavía no encontró ninguna pista.</div>');
 
   let editor = '';
   if (master && pjTab === 'inv' && editSlot !== null) {
@@ -1040,7 +1040,7 @@ function renderPJs(){
       <div class="who-name"><h3>${esc(p.nombre)}</h3><div class="epit">${esc(p.lema)}</div>
         <div class="statusline"><span class="badge ${danger ? 'vino' : 'musgo'}">${arraigoText(p.arraigo).toUpperCase()}</span>
         ${p.heridas[0] >= p.heridas[1] ? '<span class="badge vino">INCONSCIENTE</span>' : ''}
-        ${olv.length ? `<span class="badge">${olv.length} RECUERDO${olv.length > 1 ? 'S' : ''} PERDIDO${olv.length > 1 ? 'S' : ''}</span>` : ''}
+        ${olv.length ? `<span class="badge">${olv.length} PISTA${olv.length > 1 ? 'S' : ''} BORROSA${olv.length > 1 ? 'S' : ''}</span>` : ''}
         ${master && p.memoriaPendiente ? '<span class="badge vino">MEDIANOCHE PENDIENTE</span>' : ''}</div></div>
       <button class="here" id="hereBtn"><div class="thumb" style="background-position:${lug ? lug.x : 50}% ${lug ? lug.y : 50}%"></div>
         <div class="k">AHORA EN</div><div class="v">${lug && lug.nombre && (lug.estado === 'despejado' || master) ? esc(lug.nombre) : 'Envuelto en niebla'}</div><div class="go">VER EN EL MAPA</div></button>
@@ -1068,7 +1068,7 @@ function renderPJs(){
       <button data-t="inv" class="${pjTab === 'inv' ? 'on' : ''}">Inventario<span class="n">${p.inventario.length}</span></button>
       <button data-t="obj" class="${pjTab === 'obj' ? 'on' : ''}">Objetos de ficha<span class="n">${OB.length}</span></button>
       <button data-t="enc" class="${pjTab === 'enc' ? 'on' : ''}">Encargos<span class="n">${p.encargos.length}</span></button>
-      <button data-t="mem" class="${pjTab === 'mem' ? 'on' : ''}">Memoria<span class="n">${conocidas.length - olv.filter(k => conocidas.includes(k)).length}/${conocidas.length}</span></button>
+      <button data-t="mem" class="${pjTab === 'mem' ? 'on' : ''}">Pistas<span class="n">${conocidas.length - olv.filter(k => conocidas.includes(k)).length}/${conocidas.length}</span></button>
     </div>
     <div class="subpanel">${panel}</div>
     <div class="navhint">USA LAS FLECHAS PARA CAMBIAR DE PERSONAJE</div>
@@ -1179,7 +1179,7 @@ function renderCuaderno(){
       <div class="who">${quien.map(p => `<span style="--c:${color(p.color)}" class="${(p.olvidadas || []).includes(k) ? 'off' : ''}">${esc(p.nombre)}</span>`).join('')}</div></div>`;
   }).join('') : '<div class="hint" style="margin-top:10px">Todavía no se descubrió nada.</div>');
   const vecs = master ? S.vecinos : VECINOS;
-  $('#vecinos').innerHTML = fV + (vecs.length ? vecs.map(v => `<div class="vec"><div class="nm">${esc(v.nombre)}${v.paso >= 3 ? '<span class="feather" title="Recuerda entre días"></span>' : ''}${master && !v.visible ? '<span class="secretflag">OCULTO</span>' : ''}</div>
+  $('#vecinos').innerHTML = fV + (vecs.length ? vecs.map(v => `<div class="vec"><div class="nm">${esc(v.nombre)}${v.paso >= 3 ? '<span class="feather" title="Hilo completo"></span>' : ''}${master && !v.visible ? '<span class="secretflag">OCULTO</span>' : ''}</div>
     <div class="steps">${PASOS.map((s, i) => `<span class="${i < v.paso ? 'on' : ''}">${s}</span>`).join('')}</div>
     <div class="rl">${esc(v.rol)}${master ? ` · <button class="lnk" data-ev="${v.id}">editar</button>` : ''}</div></div>`).join('') : '<div class="hint" style="margin-top:10px">Todavía no conocen a nadie del pueblo.</div>');
   if (!master) return;
