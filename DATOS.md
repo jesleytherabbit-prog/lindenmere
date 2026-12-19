@@ -40,11 +40,13 @@ Los archivos con la trama real se nombran `*.privado.json` para que git los igno
 | `arraigo` | 0 a 10, visible para el jugador. |
 | `pa`, `heridas`, `pociones`, `rituales` | `[actual, máximo]`. Inconsciente cuando `heridas[0]` llega a `heridas[1]`. |
 | `pd` | `[usados, total]` de Puntos de Destino. |
-| `inventario[]` | `{t: nombre, d: descripción, img: enlace de Imgur, i: icono, ancla: sí/no}`. Hasta 6. |
-| `encargos[]` | `{t: encargo, r: recompensa, usado: sí/no}`. |
+| `inventario[]` | `{t: nombre, d: descripción, img: enlace de Imgur, i: icono, ancla: sí/no}`. Hasta 6. Los objetos de la trastienda llevan además `tienda` (id del catálogo) y `uid`. |
+| `encargos[]` | `{t: encargo, r: recompensa, usado: sí/no, ch: chelines, cumplido: sí/no}`. Al marcar «Cumplido» se suman los chelines. |
 | `pistas[]`, `olvidadas[]` | Claves de `pistas` que conoce y las que olvidó. |
 | `memoriaPendiente` | Solo máster. Lo marca el botón Medianoche. |
 | `privado` | Solo máster: `porque`, `recuerdo`, `miedo`, `canto`, `aventuras`, `fechas`, `notas`. |
+| `chelines` | Moneda de La trastienda del pub. Público. |
+| `lindenmere` | Penalizador revelado (0 a -3). Se calcula solo al pulsar Medianoche; si es 0 no se muestra. Público. |
 
 Iconos posibles en `i`: `reloj`, `camara`, `foto`, `libreta`, `prismaticos`, `varita`, `bolsa`, `billete`, `caja`, `otro`.
 
@@ -70,3 +72,14 @@ Las que llegan del foro traen además `revisar: true`, `pid`, `url` (no las ven 
 Requisitos posibles:
 - `{"tipo": "indicador", "id": "...", "min": n}`: el indicador tiene que estar en la opción `n` o más.
 - `{"tipo": "despiertos", "min": n}`: al menos `n` vecinos con el hilo en 3.
+
+### `tienda` (solo máster: nunca llega a los jugadores)
+| Campo | Qué es |
+|---|---|
+| `penal` | `{idObjeto: número}`. Los penalizadores secretos. Se cargan desde `tienda.privado.json` («Importar penalizadores» en la trastienda). |
+| `activos[]` | Penalizadores en curso: `{pj, objetoId, valor, tipo, desde: {repeticion, franja}, item}`. Los consumibles se borran en la Medianoche (con su objeto); los persistentes, al «Deshacerse» del objeto. |
+| `compras` | `{idPJ: número}`. Compras seguidas desde la última Medianoche (a la tercera, aviso narrativo para la máster). |
+
+El catálogo de la trastienda (nombre, descripción, precio, bonificador, tipo) está en el código del tracker, sin penalizadores.
+En la Medianoche, el total de cada PJ (con tope de -3) se copia a `pjs[].lindenmere`: es lo único que ven los jugadores.
+En el Registro, una tirada puede llevar `medianoche: true` y `lind` (el penalizador aplicado, negativo), que se suma al total sin cambiar la dificultad.
