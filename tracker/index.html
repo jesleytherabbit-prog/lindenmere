@@ -1327,7 +1327,6 @@ function celda(A, i, pid){
   if (TIPOS_TURNO[t.tipo].falta) return seFue ? 'a' : 'm';
   return t.posts[pid] || (seFue ? 'a' : '');
 }
-const nuevoTurno = () => S.asistencia.turnos.push({tipo:'tirada', posts:{}});
 const posteoPublico = S => S.asistencia.turnos.map((t, i) => Object.fromEntries(S.pjs.map(p => [p.id, celda(S.asistencia, i, p.id)]).filter(x => x[1])));
 function calcMaster(S){
   const A = S.asistencia, n = A.turnos.length, minimo = n <= 25 ? 5 : n <= 50 ? 10 : 15;
@@ -1349,7 +1348,7 @@ function renderAsistencias(){
       ${T.map((t, i) => { const k = t[p.id] || '';
         return `<td>${master && k !== 'm' ? `<select class="pz ${k}" data-post="${i}.${p.id}" aria-label="${esc(p.nombre)}, turno ${i + 1}"><option value="">-</option>${['r', 'n', 'l', 'a'].map(o => `<option value="${o}" ${o === k ? 'selected' : ''}>${POSTEO[o][0]}</option>`).join('')}</select>` : chip(k)}</td>`; }).join('')}</tr>`).join('')}</table></div>`
     : '<div class="hint" style="margin-top:10px">Todavía no hay personajes.</div>')
-    + (master ? '<div class="medit flat"><div class="row2" style="margin-top:0"><button id="asMas">AGREGAR TURNO</button><button class="del" id="asMenos">QUITAR EL ÚLTIMO</button></div><div class="small">Al avanzar la franja o dar la medianoche, el turno nuevo se agrega solo. Usa «Agregar turno» solo para uno extra.</div></div>' : '');
+    + (master ? '<div class="medit flat"><div class="row2" style="margin-top:0"><button id="asMas">AGREGAR TURNO</button><button class="del" id="asMenos">QUITAR EL ÚLTIMO</button></div><div class="small">Agregar un turno cambia el número de la cabecera, pero no la franja. La franja la avanzas tú cuando quieras, desde el panel de máster.</div></div>' : '');
   if ($('#posteo .tscroll')) $('#posteo .tscroll').scrollLeft = x;
   if (!master) { $('#recMaster').innerHTML = ''; return; }
   const A = S.asistencia, c = calcMaster(S);
@@ -1370,7 +1369,7 @@ function renderAsistencias(){
   document.querySelectorAll('[data-tipo]').forEach(e => e.onchange = () => { A.turnos[e.dataset.tipo].tipo = e.value; listo(`[data-tipo="${e.dataset.tipo}"]`); });
   document.querySelectorAll('[data-ido]').forEach(e => e.onchange = () => { if (+e.value) A.idos[e.dataset.ido] = +e.value; else delete A.idos[e.dataset.ido]; listo(`[data-ido="${e.dataset.ido}"]`); });
   $('#asPJ').onchange = e => { A.pjPropio = e.target.checked; listo('#asPJ'); };
-  $('#asMas').onclick = () => { nuevoTurno(); listo('#asMas'); };
+  $('#asMas').onclick = () => { A.turnos.push({tipo:'tirada', posts:{}}); listo('#asMas'); };
   $('#asMenos').disabled = A.turnos.length < 2;
   $('#asMenos').onclick = () => { const n = A.turnos.length; if (n < 2 || !confirm(`¿Quitar el turno ${n} y sus posteos?`)) return;
     A.turnos.pop(); Object.keys(A.idos).forEach(k => { if (A.idos[k] >= n) delete A.idos[k]; }); listo(); };
@@ -1437,7 +1436,7 @@ $('#btnSalir').onclick = async () => { if (PRUEBA) { location.href = location.pa
 
 $('#dsg').oninput = e => { S.estado.desgaste = +e.target.value; $('#dsgVal').textContent = S.estado.desgaste + ' / 20'; renderMap(); cambio(); };
 document.querySelectorAll('[data-rep]').forEach(b => b.onclick = () => { S.estado.repeticion = Math.max(1, S.estado.repeticion + +b.dataset.rep); cambio(); renderAll(); });
-$('#btnNoon').onclick = () => { if (S.estado.franja < 2) { S.estado.franja++; nuevoTurno(); cambio(); renderAll(); } else midnight(); };
+$('#btnNoon').onclick = () => { if (S.estado.franja < 2) { S.estado.franja++; cambio(); renderAll(); } else midnight(); };
 $('#btnMid').onclick = () => { if (confirm('¿Dar la medianoche? Suma Arraigo y Desgaste, y empieza un nuevo día.')) midnight(); };
 $('#btnFogAll').onclick = () => { S.lugares.forEach(l => { if (l.estado !== 'oculto') l.estado = 'niebla'; }); cambio(); renderAll(); };
 $('#btnClearAll').onclick = () => { S.lugares.forEach(l => l.estado = 'despejado'); cambio(); renderAll(); };
@@ -1458,7 +1457,7 @@ function midnight(){
     cons.forEach(a => { const q = S.pjs.find(z => z.id === a.pj); if (q) q.inventario = q.inventario.filter(o => o.uid !== a.item); });
     S.tienda.activos = S.tienda.activos.filter(a => a.tipo !== 'consumible');
     S.tienda.compras = {};
-    e.repeticion++; e.franja = 0; nuevoTurno(); e.desgaste = Math.min(20, e.desgaste + 2);
+    e.repeticion++; e.franja = 0; e.desgaste = Math.min(20, e.desgaste + 2);
     S.pjs.forEach(p => {
       p.arraigo = Math.min(10, p.arraigo + 1);
       if (p.heridas[0] >= p.heridas[1] && p.heridas[1] > 0) { p.heridas[0] = 0; p.pa[0] = p.pa[1]; p.arraigo = Math.min(10, p.arraigo + 2); } // regla del amanecer
