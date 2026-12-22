@@ -516,6 +516,29 @@ td a{color:var(--vino);font-family:var(--rotulo);font-size:11px}
   background:var(--perg);color:var(--verde);border:1px solid var(--oro);padding:8px 16px;font-family:var(--rotulo);letter-spacing:2px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:640px){.shop{padding:22px 12px 16px;margin:8px auto}.shop-head h3{font-size:28px}.shop-head{padding:0 30px}.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.tag:before{left:-6px;right:-6px}.tag .pic{height:70px}.trow{grid-template-columns:1fr 40px}.trow span:nth-child(2){display:none}}
+/* ---------- asistencias ---------- */
+.aleyenda{display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0 10px;font-size:15px}
+.aleyenda span{display:inline-flex;align-items:center;gap:7px}
+.pz{display:inline-block;min-width:34px;padding:3px 6px 2px;text-align:center;font:normal 13px var(--maquina);color:var(--sepia);border:1px solid rgba(103,86,74,.45);background:transparent}
+.pz.r{background:var(--verde);border-color:var(--verde);color:var(--perg)}
+.pz.n{background:#c9cdb4;border-color:var(--musgo);color:var(--verde)}
+.pz.l{background:#e3cd9b;border-color:var(--oro);color:#4a3d2c}
+.pz.a{background:var(--vino);border-color:var(--vino);color:var(--perg)}
+.pz.m{border-style:dashed;border-color:var(--verde);color:var(--verde)}
+select.pz{width:104px;text-align:left;cursor:pointer}
+select.pz option{background:#f6f0e1;color:var(--tinta)}
+.tscroll table.asis{width:auto;min-width:0}
+.asis th,.asis td{white-space:nowrap;vertical-align:middle}
+.asis td:first-child{font-weight:600}
+.asis .tot{font-family:var(--maquina);font-size:17px;color:var(--verde);text-align:center}
+.asres{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 8px}
+.asres div{border:1px solid var(--oro);padding:10px 18px 8px;font-size:15px;color:var(--sepia)}
+.asres b{display:block;font:normal 28px/1.1 var(--maquina);color:var(--verde)}
+.asdet{font-size:15px;margin-bottom:12px}
+.asrow{display:grid;grid-template-columns:70px minmax(0,340px) 50px;gap:12px;align-items:center;margin-bottom:6px;font-size:15px}
+.asrow b{font:normal 15px var(--maquina);color:var(--verde);text-align:right}
+.asidos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px 16px}
+.medit button:disabled{opacity:.45;cursor:default}
 </style>
 </head>
 <body>
@@ -539,6 +562,7 @@ td a{color:var(--vino);font-family:var(--rotulo);font-size:11px}
     <button data-tab="pjs"><b>II</b>Personajes</button>
     <button data-tab="cuaderno"><b>III</b>Cuaderno</button>
     <button data-tab="registro"><b>IV</b>Registro</button>
+    <button data-tab="asistencias"><b>V</b>Asistencias</button>
     <span class="spacer"></span>
     <button class="master" id="masterBtn">Vista de máster</button>
   </nav>
@@ -592,6 +616,15 @@ td a{color:var(--vino);font-family:var(--rotulo);font-size:11px}
       <h2 class="sec">Registro de tiradas</h2>
       <div class="hint">Cada tirada: 1d10 + Atributo + Habilidad + modificadores, contra la dificultad.</div>
       <div id="registro"></div>
+    </section>
+
+    <!-- ASISTENCIAS -->
+    <section class="tab" id="tab-asistencias">
+      <h2 class="sec">Posteo</h2>
+      <div class="hint">Las grageas que lleva ganadas cada excursionista por postear. Se entregan al final del acontecimiento.</div>
+      <div class="aleyenda" id="aleyenda"></div>
+      <div id="posteo"></div>
+      <div id="recMaster"></div>
     </section>
   </div>
 
@@ -705,6 +738,18 @@ const TIENDA_IMG = id => 'img/tienda/' + id + '.png';
 const chel = n => `${n} ${Math.abs(n) === 1 ? 'chelín' : 'chelines'}`;
 const NO_ES_DE_AQUI = 'Eso no es de aquí.';
 
+/* ---------- asistencias ----------
+   Grageas según las normas de Acontecimientos del foro. */
+const POSTEO = {r:['Rápido',25], n:['Normal',20], l:['Lento',15], a:['No posteó',0], m:['Retraso de la máster',20]};
+// cobra: la máster cobra el turno · extra: cobra las 20 por no jugar con un PJ propio · falta: la máster no posteó
+const TIPOS_TURNO = {
+  tirada:{t:'Con tirada', cobra:true, extra:true}, especial:{t:'Sin tirada, pero se cobra (apertura o cierre)', cobra:true, extra:true},
+  sin:{t:'Sin tirada', cobra:false, extra:true}, justif:{t:'No posteé, con aviso', cobra:true, extra:true, falta:true},
+  falta:{t:'No posteé, sin aviso', cobra:false, extra:false, falta:true}};
+const EXTRA_MASTER = 20;
+const porJugadores = n => n < 2 ? 0 : 30 + 10 * Math.floor((n - 2) / 3);      // 2-4: 30, 5-7: 40, 8-10: 50...
+const legendarios = (turnos, cada) => turnos ? cada * (Math.floor(turnos / 15) + 1) : 0;
+
 /* ---------- utilidades ---------- */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -723,7 +768,8 @@ function blank(){
     lugares: LUGARES_BASE.map(l => ({...l, nombre:'', desc:'', estado:'niebla'})),
     pjs:[], pistas:{}, vecinos:[], registro:[],
     trama:{indicadores:[], finales:[], memoria:null, notas:''},
-    tienda:{penal:{}, activos:[], compras:{}} };
+    tienda:{penal:{}, activos:[], compras:{}},
+    asistencia:{turnos:[{tipo:'tirada', posts:{}}], idos:{}, pjPropio:false} };
 }
 function normPJ(p){
   const d = {nombre:'Sin nombre', lema:'', retrato:'', grupo:'Otros Adultos', color:'#ae7952', ficha:'', lugar:'l1', arraigo:0,
@@ -738,6 +784,8 @@ function normalizar(o){
   o.estado = Object.assign(blank().estado, o.estado);
   o.trama = Object.assign(blank().trama, o.trama);
   o.tienda = Object.assign(blank().tienda, o.tienda); o.tienda.activos = o.tienda.activos || []; o.tienda.penal = o.tienda.penal || {}; o.tienda.compras = o.tienda.compras || {};
+  o.asistencia = Object.assign(blank().asistencia, o.asistencia); o.asistencia.idos = o.asistencia.idos || {};
+  o.asistencia.turnos.forEach(t => { t.posts = t.posts || {}; if (!TIPOS_TURNO[t.tipo]) t.tipo = 'tirada'; });
   LUGARES_BASE.forEach(lb => { if (!o.lugares.find(l => l.id === lb.id)) o.lugares.push({...lb, nombre:'', desc:'', estado:'niebla'}); });
   o.pjs.forEach(normPJ);
   o.vecinos.forEach(v => { v.id = v.id || nid('v'); if (v.visible == null) v.visible = true; v.paso = num(v.paso); });
@@ -760,7 +808,7 @@ function publicar(S){
   const registro = S.registro.map(t => ({turno:t.turno, tiradas:t.tiradas.filter(x => !x.privada && !x.revisar).map(({privada, ...x}) => x)})).filter(t => t.tiradas.length);
   const e = S.estado;
   return {v:1, estado:{repeticion:e.repeticion, franja:e.franja, revelacion:!!e.revelacion, velo:Math.min(4, Math.floor(e.desgaste / 5))},
-    lugares, nubes, pjs, pistas, vecinos, registro};
+    lugares, nubes, pjs, pistas, vecinos, registro, asistencia:posteoPublico(S)};
 }
 
 /* ---------- estado de la página ---------- */
@@ -768,7 +816,7 @@ const PRUEBA = new URLSearchParams(location.search).has('prueba'); // ?prueba: c
 let S = null;            // todo (solo con sesión de máster)
 let PUB = null;          // lo que llega de lindenmere/publico
 let ES_MASTER = false, VISTA_M = false, abrirAlEntrar = false;
-let ESTADO, LUGARES = [], NUBES = [], PJS = [], PISTAS = {}, VECINOS = [], REGISTRO = [];
+let ESTADO, LUGARES = [], NUBES = [], PJS = [], PISTAS = {}, VECINOS = [], REGISTRO = [], ASISTENCIA = [];
 let sel = 'l1', pjSel = null, pjTab = 'inv', editSlot = null, edPista = null, edVec = null, edTir = null;
 
 function vista(){
@@ -778,6 +826,7 @@ function vista(){
   else V = PUB || publicar(blank());
   ESTADO = V.estado; LUGARES = V.lugares || []; NUBES = V.nubes || []; PJS = (V.pjs || []).map(normPJ);
   PISTAS = V.pistas || {}; VECINOS = V.vecinos || []; REGISTRO = V.registro || [];
+  ASISTENCIA = VISTA_M ? [] : (V.asistencia || [{}]);
   if (!VISTA_M) ESTADO = {...ESTADO, desgaste:[0,6,11,16,19][ESTADO.velo || 0]};
   if (!LUGARES.find(l => l.id === sel)) sel = (LUGARES[0] || {}).id;
   if (!PJS.find(p => p.id === pjSel)) pjSel = (PJS[0] || {}).id || null;
@@ -1270,6 +1319,61 @@ function renderRegistro(){
   if ($('#rgC')) $('#rgC').onclick = () => { edTir = null; renderRegistro(); };
 }
 
+/* ---------- asistencias ---------- */
+// Código de una celda: r, n, l, a, m (retraso de la máster) o '' si todavía no posteó.
+function celda(A, i, pid){
+  const t = A.turnos[i], ido = num(A.idos[pid]), seFue = ido && i + 1 >= ido;
+  if (TIPOS_TURNO[t.tipo].falta) return seFue ? 'a' : 'm';
+  return t.posts[pid] || (seFue ? 'a' : '');
+}
+const posteoPublico = S => S.asistencia.turnos.map((t, i) => Object.fromEntries(S.pjs.map(p => [p.id, celda(S.asistencia, i, p.id)]).filter(x => x[1])));
+function calcMaster(S){
+  const A = S.asistencia, n = A.turnos.length, minimo = n <= 25 ? 5 : n <= 50 ? 10 : 15;
+  const posteados = p => A.turnos.filter(t => !TIPOS_TURNO[t.tipo].falta && 'rnl'.includes(t.posts[p.id] || '-')).length;
+  const medios = S.pjs.filter(p => num(A.idos[p.id]) && posteados(p) < minimo).length;
+  const jugadores = Math.ceil(S.pjs.length - medios / 2 + (A.pjPropio ? 1 : 0)), base = porJugadores(jugadores);
+  const filas = A.turnos.map(t => { const k = TIPOS_TURNO[t.tipo]; return {base:k.cobra ? base : 0, extra:k.extra && !A.pjPropio ? EXTRA_MASTER : 0}; });
+  const masteados = A.turnos.filter(t => !TIPOS_TURNO[t.tipo].falta).length;
+  return {minimo, medios, jugadores, base, filas, cobrados:filas.filter(f => f.base).length, extras:filas.filter(f => f.extra).length,
+    total:filas.reduce((a, f) => a + f.base + f.extra, 0), pl:legendarios(masteados, 3)};
+}
+function renderAsistencias(){
+  const master = VISTA_M, pjs = master ? S.pjs : PJS, T = master ? posteoPublico(S) : ASISTENCIA;
+  $('#aleyenda').innerHTML = ['r', 'n', 'l', 'a'].map(k => `<span><i class="pz ${k}">${POSTEO[k][1]}</i>${POSTEO[k][0]}${{r:': en las primeras 24 horas', l:': en las últimas 12 horas'}[k] || ''}</span>`).join('');
+  const viejo = $('#posteo .tscroll'), x = viejo ? viejo.scrollLeft : 0;
+  const chip = k => k ? `<i class="pz ${k}" title="${POSTEO[k][0]}">${POSTEO[k][1]}</i>` : '<i class="pz" title="Todavía no posteó">-</i>';
+  $('#posteo').innerHTML = (pjs.length ? `<div class="tscroll"><table class="asis"><tr><th>PERSONAJE</th><th>GRAGEAS</th>${T.map((t, i) => `<th>TURNO ${i + 1}</th>`).join('')}</tr>
+    ${pjs.map(p => `<tr><td style="color:${color(p.color)}">${esc(p.nombre)}</td><td class="tot">${T.reduce((a, t) => a + (POSTEO[t[p.id]] || [0, 0])[1], 0)}</td>
+      ${T.map((t, i) => { const k = t[p.id] || '';
+        return `<td>${master && k !== 'm' ? `<select class="pz ${k}" data-post="${i}.${p.id}" aria-label="${esc(p.nombre)}, turno ${i + 1}"><option value="">-</option>${['r', 'n', 'l', 'a'].map(o => `<option value="${o}" ${o === k ? 'selected' : ''}>${POSTEO[o][0]}</option>`).join('')}</select>` : chip(k)}</td>`; }).join('')}</tr>`).join('')}</table></div>`
+    : '<div class="hint" style="margin-top:10px">Todavía no hay personajes.</div>')
+    + (master ? '<div class="medit flat"><div class="row2" style="margin-top:0"><button id="asMas">AGREGAR TURNO</button><button class="del" id="asMenos">QUITAR EL ÚLTIMO</button></div></div>' : '');
+  if ($('#posteo .tscroll')) $('#posteo .tscroll').scrollLeft = x;
+  if (!master) { $('#recMaster').innerHTML = ''; return; }
+  const A = S.asistencia, c = calcMaster(S);
+  $('#recMaster').innerHTML = `<h2 class="sec" style="margin-top:28px">Mis recompensas de máster</h2>
+    <div class="hint">Solo las ves tú. Se cobran al terminar el acontecimiento.</div>
+    <div class="asres"><div><b>${c.total}</b>grageas hasta ahora</div><div><b>${c.pl}</b>Puntos Legendarios</div><div><b>${c.jugadores}</b>jugadores que cuentan</div></div>
+    <div class="asdet">${c.cobrados} ${c.cobrados === 1 ? 'turno cobrado' : 'turnos cobrados'} x ${c.base} grageas${A.pjPropio ? '' : ` + ${c.extras} ${c.extras === 1 ? 'turno' : 'turnos'} x ${EXTRA_MASTER} por no jugar con un PJ propio`} = ${c.total} grageas</div>
+    <div class="medit"><h5>TURNOS</h5>
+      ${A.turnos.map((t, i) => `<div class="asrow"><span>Turno ${i + 1}</span><select data-tipo="${i}" aria-label="Tipo del turno ${i + 1}">${Object.entries(TIPOS_TURNO).map(([k, v]) => `<option value="${k}" ${k === t.tipo ? 'selected' : ''}>${v.t}</option>`).join('')}</select><b>${c.filas[i].base + c.filas[i].extra}</b></div>`).join('')}
+      <div class="row2"><label><input type="checkbox" id="asPJ" ${A.pjPropio ? 'checked' : ''}> Estoy jugando con un PJ propio</label></div>
+      <div class="small">Si no juegas con un PJ propio, sumas ${EXTRA_MASTER} grageas por turno. Si no posteas un turno, cada jugador recibe 20.</div></div>
+    <div class="medit"><h5>JUGADORES QUE DEJARON LA PARTIDA</h5>
+      <div class="asidos">${S.pjs.map(p => `<label>${esc(p.nombre)}<select data-ido="${p.id}"><option value="0">Sigue jugando</option>${A.turnos.map((t, i) => `<option value="${i + 1}" ${num(A.idos[p.id]) === i + 1 ? 'selected' : ''}>Desde el turno ${i + 1}</option>`).join('')}</select></label>`).join('')}</div>
+      <div class="small">Quien se ausenta con menos de ${c.minimo} turnos posteados cuenta como medio jugador. El total se redondea hacia arriba.</div></div>`;
+  const listo = sel => { cambio(); renderAsistencias(); if (sel && $(sel)) $(sel).focus(); };
+  document.querySelectorAll('[data-post]').forEach(e => e.onchange = () => { const [i, pid] = e.dataset.post.split('.');
+    if (e.value) A.turnos[i].posts[pid] = e.value; else delete A.turnos[i].posts[pid]; listo(`[data-post="${e.dataset.post}"]`); });
+  document.querySelectorAll('[data-tipo]').forEach(e => e.onchange = () => { A.turnos[e.dataset.tipo].tipo = e.value; listo(`[data-tipo="${e.dataset.tipo}"]`); });
+  document.querySelectorAll('[data-ido]').forEach(e => e.onchange = () => { if (+e.value) A.idos[e.dataset.ido] = +e.value; else delete A.idos[e.dataset.ido]; listo(`[data-ido="${e.dataset.ido}"]`); });
+  $('#asPJ').onchange = e => { A.pjPropio = e.target.checked; listo('#asPJ'); };
+  $('#asMas').onclick = () => { A.turnos.push({tipo:'tirada', posts:{}}); listo('#asMas'); };
+  $('#asMenos').disabled = A.turnos.length < 2;
+  $('#asMenos').onclick = () => { const n = A.turnos.length; if (n < 2 || !confirm(`¿Quitar el turno ${n} y sus posteos?`)) return;
+    A.turnos.pop(); Object.keys(A.idos).forEach(k => { if (A.idos[k] >= n) delete A.idos[k]; }); listo(); };
+}
+
 /* ---------- panel de máster ---------- */
 function renderMaster(){
   if (!VISTA_M || !S) return;
@@ -1292,7 +1396,7 @@ function renderFogPanel(){
   $('#fogpanel').querySelectorAll('button').forEach(b => b.onclick = () => { S.lugares.find(l => l.id === b.dataset.l).estado = b.dataset.v; cambio(); renderAll(); });
 }
 function renderAll(){
-  vista(); renderClock(); renderMap(); renderPJs(); renderCuaderno(); renderRegistro(); renderMaster(); renderFogPanel(); renderTienda();
+  vista(); renderClock(); renderMap(); renderPJs(); renderCuaderno(); renderRegistro(); renderAsistencias(); renderMaster(); renderFogPanel(); renderTienda();
   $('#pie').textContent = VISTA_M ? 'VISTA DE MÁSTER' : (S ? 'ASÍ LO VEN LOS JUGADORES' : (PUB ? 'EN VIVO' : 'SIN DATOS TODAVÍA'));
   $('#masterBtn').textContent = VISTA_M ? 'Ver como jugador' : 'Vista de máster';
 }
