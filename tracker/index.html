@@ -634,7 +634,7 @@ select.pz option{background:#f6f0e1;color:var(--tinta)}
     <div class="mhead"><h4>VISTA DE MÁSTER · SOLO TÚ VES ESTO</h4><span class="nube" id="nube"></span></div>
     <div class="mgrid">
       <div><label>Desgaste: <span class="mval" id="dsgVal"></span></label><input type="range" min="0" max="20" id="dsg"></div>
-      <div><label>Turno</label><div class="stepper"><button data-rep="-1" aria-label="Restar">-</button><span class="mval" id="repVal"></span><button data-rep="1" aria-label="Sumar">+</button></div></div>
+      <div><label>Día</label><div class="stepper"><button data-rep="-1" aria-label="Restar">-</button><span class="mval" id="repVal"></span><button data-rep="1" aria-label="Sumar">+</button></div></div>
       <div class="wide"><label>Finales disponibles</label><div class="mval" id="finales"></div></div>
     </div>
     <div class="mgrid" id="indic"></div>
@@ -646,7 +646,7 @@ select.pz option{background:#f6f0e1;color:var(--tinta)}
       <button id="btnClearAll">Despejar todo</button>
       <button id="btnReveal">Revelación</button>
     </div>
-    <div class="mnote">Medianoche: +1 Arraigo a todos, +2 Desgaste, turno +1, vuelve a Mañana y deja pendiente la tirada de medianoche de cada personaje. Quien esté inconsciente despierta curado y con +2 Arraigo.</div>
+    <div class="mnote">Medianoche: +1 Arraigo a todos, +2 Desgaste, día +1, vuelve a Mañana y deja pendiente la tirada de medianoche de cada personaje. Quien esté inconsciente despierta curado y con +2 Arraigo.</div>
     <div class="fogpanel"><h4>NIEBLA DE CADA LUGAR</h4><div class="fogcols" id="fogpanel"></div>
     <div class="mnote">Oculto: el lugar no aparece para los jugadores (ni punto ni nombre, solo niebla). Con niebla: se ve el punto, pero dice "Envuelto en niebla". Despejado: se ve todo.</div></div>
     <div class="fogpanel"><h4>EXCURSIONISTAS Y COPIA DE SEGURIDAD</h4>
@@ -816,7 +816,7 @@ const PRUEBA = new URLSearchParams(location.search).has('prueba'); // ?prueba: c
 let S = null;            // todo (solo con sesión de máster)
 let PUB = null;          // lo que llega de lindenmere/publico
 let ES_MASTER = false, VISTA_M = false, abrirAlEntrar = false;
-let ESTADO, LUGARES = [], NUBES = [], PJS = [], PISTAS = {}, VECINOS = [], REGISTRO = [], ASISTENCIA = [];
+let ESTADO, LUGARES = [], NUBES = [], PJS = [], PISTAS = {}, VECINOS = [], REGISTRO = [], ASISTENCIA = [], TURNO = 1;
 let sel = 'l1', pjSel = null, pjTab = 'inv', editSlot = null, edPista = null, edVec = null, edTir = null;
 
 function vista(){
@@ -827,6 +827,7 @@ function vista(){
   ESTADO = V.estado; LUGARES = V.lugares || []; NUBES = V.nubes || []; PJS = (V.pjs || []).map(normPJ);
   PISTAS = V.pistas || {}; VECINOS = V.vecinos || []; REGISTRO = V.registro || [];
   ASISTENCIA = VISTA_M ? [] : (V.asistencia || [{}]);
+  TURNO = Math.max(1, (VISTA_M ? S.asistencia.turnos : ASISTENCIA).length); // el número de turno sale de Asistencias
   if (!VISTA_M) ESTADO = {...ESTADO, desgaste:[0,6,11,16,19][ESTADO.velo || 0]};
   if (!LUGARES.find(l => l.id === sel)) sel = (LUGARES[0] || {}).id;
   if (!PJS.find(p => p.id === pjSel)) pjSel = (PJS[0] || {}).id || null;
@@ -894,7 +895,7 @@ onAuthStateChanged(auth, u => {
    RENDER
    ========================================================= */
 function renderClock(){
-  $('#rep').textContent = 'TURNO ' + ESTADO.repeticion;
+  $('#rep').textContent = 'TURNO ' + TURNO;
   [...$('#franjas').children].forEach((s, i) => s.classList.toggle('on', i === ESTADO.franja));
   $('#cartFranja').textContent = FRANJAS[ESTADO.franja].toUpperCase() + ' · DÍA ' + ESTADO.repeticion;
 }
@@ -1326,6 +1327,7 @@ function celda(A, i, pid){
   if (TIPOS_TURNO[t.tipo].falta) return seFue ? 'a' : 'm';
   return t.posts[pid] || (seFue ? 'a' : '');
 }
+const nuevoTurno = () => S.asistencia.turnos.push({tipo:'tirada', posts:{}});
 const posteoPublico = S => S.asistencia.turnos.map((t, i) => Object.fromEntries(S.pjs.map(p => [p.id, celda(S.asistencia, i, p.id)]).filter(x => x[1])));
 function calcMaster(S){
   const A = S.asistencia, n = A.turnos.length, minimo = n <= 25 ? 5 : n <= 50 ? 10 : 15;
@@ -1347,7 +1349,7 @@ function renderAsistencias(){
       ${T.map((t, i) => { const k = t[p.id] || '';
         return `<td>${master && k !== 'm' ? `<select class="pz ${k}" data-post="${i}.${p.id}" aria-label="${esc(p.nombre)}, turno ${i + 1}"><option value="">-</option>${['r', 'n', 'l', 'a'].map(o => `<option value="${o}" ${o === k ? 'selected' : ''}>${POSTEO[o][0]}</option>`).join('')}</select>` : chip(k)}</td>`; }).join('')}</tr>`).join('')}</table></div>`
     : '<div class="hint" style="margin-top:10px">Todavía no hay personajes.</div>')
-    + (master ? '<div class="medit flat"><div class="row2" style="margin-top:0"><button id="asMas">AGREGAR TURNO</button><button class="del" id="asMenos">QUITAR EL ÚLTIMO</button></div></div>' : '');
+    + (master ? '<div class="medit flat"><div class="row2" style="margin-top:0"><button id="asMas">AGREGAR TURNO</button><button class="del" id="asMenos">QUITAR EL ÚLTIMO</button></div><div class="small">Al avanzar la franja o dar la medianoche, el turno nuevo se agrega solo. Usa «Agregar turno» solo para uno extra.</div></div>' : '');
   if ($('#posteo .tscroll')) $('#posteo .tscroll').scrollLeft = x;
   if (!master) { $('#recMaster').innerHTML = ''; return; }
   const A = S.asistencia, c = calcMaster(S);
@@ -1362,13 +1364,13 @@ function renderAsistencias(){
     <div class="medit"><h5>JUGADORES QUE DEJARON LA PARTIDA</h5>
       <div class="asidos">${S.pjs.map(p => `<label>${esc(p.nombre)}<select data-ido="${p.id}"><option value="0">Sigue jugando</option>${A.turnos.map((t, i) => `<option value="${i + 1}" ${num(A.idos[p.id]) === i + 1 ? 'selected' : ''}>Desde el turno ${i + 1}</option>`).join('')}</select></label>`).join('')}</div>
       <div class="small">Quien se ausenta con menos de ${c.minimo} turnos posteados cuenta como medio jugador. El total se redondea hacia arriba.</div></div>`;
-  const listo = sel => { cambio(); renderAsistencias(); if (sel && $(sel)) $(sel).focus(); };
+  const listo = sel => { cambio(); renderAll(); if (sel && $(sel)) $(sel).focus(); };
   document.querySelectorAll('[data-post]').forEach(e => e.onchange = () => { const [i, pid] = e.dataset.post.split('.');
     if (e.value) A.turnos[i].posts[pid] = e.value; else delete A.turnos[i].posts[pid]; listo(`[data-post="${e.dataset.post}"]`); });
   document.querySelectorAll('[data-tipo]').forEach(e => e.onchange = () => { A.turnos[e.dataset.tipo].tipo = e.value; listo(`[data-tipo="${e.dataset.tipo}"]`); });
   document.querySelectorAll('[data-ido]').forEach(e => e.onchange = () => { if (+e.value) A.idos[e.dataset.ido] = +e.value; else delete A.idos[e.dataset.ido]; listo(`[data-ido="${e.dataset.ido}"]`); });
   $('#asPJ').onchange = e => { A.pjPropio = e.target.checked; listo('#asPJ'); };
-  $('#asMas').onclick = () => { A.turnos.push({tipo:'tirada', posts:{}}); listo('#asMas'); };
+  $('#asMas').onclick = () => { nuevoTurno(); listo('#asMas'); };
   $('#asMenos').disabled = A.turnos.length < 2;
   $('#asMenos').onclick = () => { const n = A.turnos.length; if (n < 2 || !confirm(`¿Quitar el turno ${n} y sus posteos?`)) return;
     A.turnos.pop(); Object.keys(A.idos).forEach(k => { if (A.idos[k] >= n) delete A.idos[k]; }); listo(); };
@@ -1435,8 +1437,8 @@ $('#btnSalir').onclick = async () => { if (PRUEBA) { location.href = location.pa
 
 $('#dsg').oninput = e => { S.estado.desgaste = +e.target.value; $('#dsgVal').textContent = S.estado.desgaste + ' / 20'; renderMap(); cambio(); };
 document.querySelectorAll('[data-rep]').forEach(b => b.onclick = () => { S.estado.repeticion = Math.max(1, S.estado.repeticion + +b.dataset.rep); cambio(); renderAll(); });
-$('#btnNoon').onclick = () => { if (S.estado.franja < 2) { S.estado.franja++; cambio(); renderAll(); } else midnight(); };
-$('#btnMid').onclick = () => { if (confirm('¿Dar la medianoche? Suma Arraigo y Desgaste, y empieza un nuevo turno.')) midnight(); };
+$('#btnNoon').onclick = () => { if (S.estado.franja < 2) { S.estado.franja++; nuevoTurno(); cambio(); renderAll(); } else midnight(); };
+$('#btnMid').onclick = () => { if (confirm('¿Dar la medianoche? Suma Arraigo y Desgaste, y empieza un nuevo día.')) midnight(); };
 $('#btnFogAll').onclick = () => { S.lugares.forEach(l => { if (l.estado !== 'oculto') l.estado = 'niebla'; }); cambio(); renderAll(); };
 $('#btnClearAll').onclick = () => { S.lugares.forEach(l => l.estado = 'despejado'); cambio(); renderAll(); };
 $('#btnReveal').onclick = () => { S.estado.revelacion = !S.estado.revelacion; cambio(); renderAll(); };
@@ -1456,7 +1458,7 @@ function midnight(){
     cons.forEach(a => { const q = S.pjs.find(z => z.id === a.pj); if (q) q.inventario = q.inventario.filter(o => o.uid !== a.item); });
     S.tienda.activos = S.tienda.activos.filter(a => a.tipo !== 'consumible');
     S.tienda.compras = {};
-    e.repeticion++; e.franja = 0; e.desgaste = Math.min(20, e.desgaste + 2);
+    e.repeticion++; e.franja = 0; nuevoTurno(); e.desgaste = Math.min(20, e.desgaste + 2);
     S.pjs.forEach(p => {
       p.arraigo = Math.min(10, p.arraigo + 1);
       if (p.heridas[0] >= p.heridas[1] && p.heridas[1] > 0) { p.heridas[0] = 0; p.pa[0] = p.pa[1]; p.arraigo = Math.min(10, p.arraigo + 2); } // regla del amanecer
