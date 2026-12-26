@@ -284,6 +284,18 @@ body.is-master .slot.empty:after{content:"+";font-family:var(--titulo);font-size
 .note .who{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
 .note .who span{font-size:13px;padding:1px 8px;border-radius:10px;border:1px solid var(--c);color:var(--c)}
 .note .who span.off{opacity:.45;text-decoration:line-through;filter:blur(.4px)}
+.pjnotes{border:1px solid rgba(103,86,74,.45);border-left:4px solid var(--c);margin-top:8px;background:rgba(255,250,238,.28)}
+.pjnotes summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;cursor:pointer;list-style:none;font-size:18px}
+.pjnotes summary::-webkit-details-marker{display:none}
+.pjnotes summary:hover{background:rgba(179,154,112,.18)}
+.pjnotes summary:focus-visible{outline:2px solid var(--vino);outline-offset:2px}
+.pjnotes summary .c{margin-left:auto;font-family:var(--maquina);font-size:12px;color:var(--sepia);white-space:nowrap}
+.pjnotes summary .c:after{content:"+";display:inline-block;width:14px;margin-left:8px;text-align:center;font-size:16px;color:var(--vino)}
+.pjnotes[open] summary .c:after{content:"-"}
+.pjnotes[open] summary{border-bottom:1px solid rgba(103,86,74,.35)}
+.pjnotes .note{margin:0 12px}
+.pjnotes .note:last-child{border-bottom:0}
+.pjnotes .note.off .t{opacity:.45;filter:blur(.6px)}
 .vec{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px dotted rgba(103,86,74,.45)}
 .vec .nm{font-family:var(--titulo);font-size:21px;font-weight:600;color:var(--verde)}
 .vec .rl{font-size:14px;font-style:italic;color:var(--sepia);grid-column:1/3}
@@ -600,7 +612,7 @@ select.pz option{background:#f6f0e1;color:var(--tinta)}
       <div class="twocol">
         <div>
           <h2 class="sec">Pistas descubiertas</h2>
-          <div class="hint">Lo que cada excursionista fue averiguando en el valle.</div>
+          <div class="hint">Lo que cada excursionista fue averiguando en el valle. Abre solo las de tu personaje.</div>
           <div id="notes"></div>
         </div>
         <div>
@@ -944,7 +956,7 @@ function renderPlace(){
     <div class="lab">AQUÍ ESTÁN AHORA</div>
     <div class="chips">${aqui.length ? aqui.map(p => `<span class="chip pjlink" data-pj="${p.id}"><i style="background:${color(p.color)}"></i>${esc(p.nombre)}</span>`).join('') : '<span class="hint">Nadie en esta franja.</span>'}</div>
     <div class="lab">LO QUE SE DESCUBRIÓ AQUÍ</div>
-    ${pistas.length ? pistas.map(([, v]) => `<div class="clue">${esc(v.t)}${master && !v.revelada ? '<span class="secretflag">SIN REVELAR</span>' : ''}<br><small>DÍA ${esc(v.dia)}</small></div>`).join('') : '<div class="hint" style="margin-top:6px">Todavía nada.</div>'}
+    ${pistas.length && !master ? `<div class="hint" style="margin-top:6px">${pistas.length === 1 ? 'Una pista' : pistas.length + ' pistas'}. Cada quien tiene las suyas en el Cuaderno.</div>` : pistas.length ? pistas.map(([, v]) => `<div class="clue">${esc(v.t)}${master && !v.revelada ? '<span class="secretflag">SIN REVELAR</span>' : ''}<br><small>DÍA ${esc(v.dia)}</small></div>`).join('') : '<div class="hint" style="margin-top:6px">Todavía nada.</div>'}
     ${l.id === TIENDA_LUGAR ? (l.estado === 'despejado' ? `<button class="tbtn" id="abrirTienda">La trastienda del pub</button>` : (master ? '<div class="hint" style="margin-top:10px">La trastienda se abre cuando el lugar esté despejado.</div>' : '')) : ''}
     ${master ? `<div class="lab">EDITAR LUGAR</div><div class="medit flat">
       <label>NOMBRE</label><input type="text" data-l="nombre" value="${esc(l.nombre)}">
@@ -983,7 +995,11 @@ function openPJ(id){ pjSel = id; editSlot = null; showTab('pjs'); renderPJs(); }
 const setPath = (o, path, v) => { const k = path.split('.'); let t = o; while (k.length > 1) { const x = k.shift(); t = t[x] = t[x] ?? {}; } t[k[0]] = v; };
 const getPath = (o, path) => path.split('.').reduce((t, k) => t == null ? t : t[k], o);
 
+let pjVisto = null;
 function renderPJs(){
+  // al pasar a otro personaje, los jugadores no caen directo en sus pistas
+  if (!VISTA_M && pjVisto !== pjSel && pjTab === 'mem') pjTab = 'inv';
+  pjVisto = pjSel;
   const master = VISTA_M;
   $('#roster').innerHTML = PJS.map(p => `<button class="card ${p.id === pjSel ? 'on' : ''}" style="--c:${color(p.color)}" data-id="${p.id}">
      <span class="mini" ${url(p.retrato) ? `style="background-image:url('${url(p.retrato)}')"` : ''}>${url(p.retrato) ? '' : esc(p.nombre[0])}</span>
@@ -1207,6 +1223,19 @@ document.addEventListener('keydown', e => {
 });
 
 /* ---------- cuaderno ---------- */
+let pistasAbiertas = null; // qué desplegable dejó abierto quien mira: no se cierra cuando llegan cambios
+function pintarPistasPorPersona(ent){
+  const nota = ([, v], i, off) => `<div class="note ${off ? 'off' : ''}"><span class="n">N.º ${i + 1}</span><span class="t">${esc(v.t)}</span><div class="meta">${esc(nombreLugar(v.lugar))} · día ${esc(v.dia)}</div></div>`;
+  const caja = (id, nombre, c, lista, olv) => `<details class="pjnotes" data-pn="${esc(id)}" style="--c:${c}" ${pistasAbiertas === id ? 'open' : ''}><summary>${esc(nombre)}<span class="c">${lista.length} ${lista.length === 1 ? 'pista' : 'pistas'}</span></summary>${lista.map((e, i) => nota(e, i, olv.includes(e[0]))).join('')}</details>`;
+  const grupos = PJS.map(p => [p, ent.filter(([k]) => p.pistas.includes(k))]).filter(([, l]) => l.length);
+  const sueltas = ent.filter(([k]) => !PJS.some(p => p.pistas.includes(k)));
+  $('#notes').innerHTML = (grupos.map(([p, l]) => caja(p.id, p.nombre, color(p.color), l, p.olvidadas || [])).join('')
+    + (sueltas.length ? caja('todos', 'Para todo el grupo', 'var(--sepia)', sueltas, []) : ''))
+    || '<div class="hint" style="margin-top:10px">Todavía no se descubrió nada.</div>';
+  const cajas = [...document.querySelectorAll('#notes details')];
+  cajas.forEach(d => d.querySelector('summary').onclick = ev => { ev.preventDefault();
+    pistasAbiertas = d.open ? null : d.dataset.pn; cajas.forEach(x => { x.open = x.dataset.pn === pistasAbiertas; }); });
+}
 function renderCuaderno(){
   const master = VISTA_M;
   let fP = '', fV = '';
@@ -1225,7 +1254,8 @@ function renderCuaderno(){
   }
   const src = master ? S.pistas : PISTAS, pjs = master ? S.pjs : PJS;
   const ent = Object.entries(src);
-  $('#notes').innerHTML = fP + (ent.length ? ent.map(([k, v], i) => {
+  if (!master) pintarPistasPorPersona(ent);
+  else $('#notes').innerHTML = fP + (ent.length ? ent.map(([k, v], i) => {
     const quien = pjs.filter(p => p.pistas.includes(k));
     return `<div class="note"><span class="n">N.º ${i + 1}</span><span class="t">${esc(v.t)}</span>${master && !v.revelada ? '<span class="secretflag">SIN REVELAR</span>' : ''}
       <div class="meta">${esc(master ? ((S.lugares.find(l => l.id === v.lugar) || {}).nombre || 'Sin lugar') : nombreLugar(v.lugar))} · día ${esc(v.dia)}${master ? ` · <button class="lnk" data-ep="${k}">editar</button>` : ''}</div>
