@@ -8,8 +8,8 @@ El tracker guarda **un solo objeto** con todo el estado. Es el mismo formato en 
 
 A partir de ese objeto, el tracker arma solo la versión pública (`lindenmere/publico`), que
 **no** incluye: lugares ocultos, nombre y descripción de lugares con niebla, pistas sin revelar,
-vecinos ocultos, tiradas privadas o sin revisar, `trama`, el Desgaste exacto, `privado` ni
-`memoriaPendiente` de los personajes.
+vecinos ocultos, tiradas privadas o sin revisar, la `nota` de las tiradas, `trama`, el Desgaste exacto,
+los contadores internos (`repeticion`, `dia`), ni `privado` y `memoriaPendiente` de los personajes.
 
 Los archivos con la trama real se nombran `*.privado.json` para que git los ignore.
 
@@ -18,8 +18,9 @@ Los archivos con la trama real se nombran `*.privado.json` para que git los igno
 ### `estado`
 | Campo | Tipo | Qué es |
 |---|---|---|
-| `repeticion` | número ≥ 1 | Número de repetición del día (se ve en la cabecera). |
-| `franja` | 0, 1, 2 | 0 Mañana, 1 Tarde, 2 Medianoche. |
+| `repeticion` | número ≥ 1 | Contador interno. Solo máster. |
+| `aviso` | número ≥ 0 | Sube cuando la máster activa la pantalla de las campanas. Los jugadores la ven si tienen el tracker abierto. |
+| `franja` | 0, 1, 2 | 0 Mañana, 1 Tarde, 2 Noche. Los jugadores ven solo la actual. |
 | `desgaste` | 0 a 20 | Exacto, solo máster. Los jugadores solo ven la niebla del mapa, en 5 niveles. |
 | `revelacion` | sí/no | Muestra, intermitente, el mapa alternativo. |
 
@@ -43,30 +44,38 @@ Los archivos con la trama real se nombran `*.privado.json` para que git los igno
 | `inventario[]` | `{t: nombre, d: descripción, img: enlace de Imgur, i: icono, ancla: sí/no}`. Hasta 6. Los objetos de la trastienda llevan además `tienda` (id del catálogo) y `uid`. |
 | `encargos[]` | `{t: encargo, r: recompensa, usado: sí/no, ch: chelines, cumplido: sí/no}`. Al marcar «Cumplido» se suman los chelines. |
 | `pistas[]`, `olvidadas[]` | Claves de `pistas` que conoce y las que olvidó. |
-| `memoriaPendiente` | Solo máster. Lo marca el botón Medianoche. |
+| `memoriaPendiente` | Solo máster. Marca una tirada pendiente. |
 | `privado` | Solo máster: `porque`, `recuerdo`, `miedo`, `canto`, `aventuras`, `fechas`, `notas`. |
 | `chelines` | Moneda de La trastienda del pub. Público. |
-| `lindenmere` | Penalizador revelado (0 a -3). Se calcula solo al pulsar Medianoche; si es 0 no se muestra. Público. |
+| `lindenmere` | Penalizador revelado (0 a -3). Se calcula solo al cerrar la noche; si es 0 no se muestra. Público. |
 
 Iconos posibles en `i`: `reloj`, `camara`, `foto`, `libreta`, `prismaticos`, `varita`, `bolsa`, `billete`, `caja`, `otro`.
 
 ### `pistas{}`
-Clave → `{t: texto, lugar: id de lugar, dia: número, revelada: sí/no}`. Solo las reveladas llegan a los jugadores.
+Clave → `{t: texto, lugar: id de lugar, dia: número, revelada: sí/no}`. Solo las reveladas llegan a los jugadores, sin `dia` (dato interno).
 
 ### `vecinos[]`
-`{id, nombre, rol, paso: 0 a 3, visible: sí/no}`. `paso` es el hilo: 1 déjà vu, 2 confianza, 3 recuerda.
+`{id, nombre, rol, paso: 0 a 3, visible: sí/no}`. `paso` es el hilo: 1 trato, 2 confianza, 3 aliado.
 
 ### `registro[]`
-`{turno: texto, tiradas: [...]}`. Cada tirada:
-`{pj, acc, atr: {n, v}, hab: {n, v}, mod, d, dif, privada}`. El resultado y los grados se calculan solos.
+`{turno: texto, tiradas: [...]}`. El nombre del turno es «Turno N». Cada tirada:
+`{pj, acc, atr: {n, v}, hab: {n, v}, mod, d, dif, privada, nota}`. El resultado y los grados se calculan solos.
 Las que llegan del foro traen además `revisar: true`, `pid`, `url` (no las ven los jugadores hasta que las guardes).
+
+`nota` es texto libre solo para la máster: por qué esa dificultad y qué información dio. No llega a los jugadores.
+
+«Pegar tiradas» acepta este formato, con `nombre` en vez de `pj`:
+
+```json
+{"tipo":"lindenmere-tiradas","turno":"Turno 1","tiradas":[{"nombre":"Nombre Apellido","acc":"Acción","atr":{"n":"Percepción","v":2},"hab":{"n":"Alerta","v":1},"mod":0,"d":6,"dif":9,"privada":false,"nota":"Texto para la máster"}]}
+```
 
 ### `trama` (solo máster)
 | Campo | Qué es |
 |---|---|
 | `indicadores[]` | `{id, nombre, opciones: [...], valor}`. Aparecen como selectores en el panel de máster. |
 | `finales[]` | `{nombre, requisitos: [...]}`. Un final aparece como disponible si cumple todos sus requisitos. |
-| `memoria` | `{texto, base}`. Si existe, la ficha muestra la dificultad de la tirada de medianoche: `base + Arraigo`. |
+| `memoria` | `{texto, base}`. Si existe, la ficha muestra la dificultad de la tirada pendiente: `base + Arraigo`. |
 | `notas` | Texto libre que se muestra en el panel de máster. |
 
 Requisitos posibles:
@@ -77,9 +86,9 @@ Requisitos posibles:
 | Campo | Qué es |
 |---|---|
 | `penal` | `{idObjeto: número}`. Los penalizadores secretos. Se cargan desde `tienda.privado.json` («Importar penalizadores» en la trastienda). |
-| `activos[]` | Penalizadores en curso: `{pj, objetoId, valor, tipo, desde: {repeticion, franja}, item}`. Los consumibles se borran en la Medianoche (con su objeto); los persistentes, al «Deshacerse» del objeto. |
-| `compras` | `{idPJ: número}`. Compras seguidas desde la última Medianoche (a la tercera, aviso narrativo para la máster). |
+| `activos[]` | Penalizadores en curso: `{pj, objetoId, valor, tipo, desde: {repeticion, franja}, item}`. Los consumibles se borran al cerrar la noche (con su objeto); los persistentes, al «Deshacerse» del objeto. |
+| `compras` | `{idPJ: número}`. Compras seguidas desde el último cierre (a la tercera, aviso narrativo para la máster). |
 
 El catálogo de la trastienda (nombre, descripción, precio, bonificador, tipo) está en el código del tracker, sin penalizadores.
-En la Medianoche, el total de cada PJ (con tope de -3) se copia a `pjs[].lindenmere`: es lo único que ven los jugadores.
-En el Registro, una tirada puede llevar `medianoche: true` y `lind` (el penalizador aplicado, negativo), que se suma al total sin cambiar la dificultad.
+Al cerrar la noche, el total de cada PJ (con tope de -3) se copia a `pjs[].lindenmere`: es lo único que ven los jugadores.
+En el Registro, una tirada puede llevar `medianoche: true` (solo máster) y `lind` (el penalizador aplicado, negativo), que se suma al total sin cambiar la dificultad.

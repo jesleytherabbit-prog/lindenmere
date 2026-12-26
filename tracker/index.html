@@ -424,6 +424,9 @@ footer{text-align:center;font-family:var(--rotulo);font-size:11px;letter-spacing
 .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .tscroll table{min-width:620px}
 tr.revisar td{background:rgba(218,165,21,.12)}
+.rnota{margin-top:5px;padding:3px 0 3px 9px;border-left:2px solid var(--vino);font-size:14px;font-style:italic;color:var(--sepia);white-space:pre-line}
+.regaviso{margin-top:12px;padding:10px 14px;border:1px solid var(--vino);background:rgba(113,77,74,.1);font-size:15px}
+.regaviso ul{margin:4px 0 0;padding-left:20px}
 .res.rev{background:rgba(218,165,21,.2);color:#7a5a0c}
 td a{color:var(--vino);font-family:var(--rotulo);font-size:11px}
 /* inicio de sesión */
@@ -565,7 +568,7 @@ select.pz option{background:#f6f0e1;color:var(--tinta)}
     <div class="clock">
       <div class="date">???</div>
       <div class="rep" id="rep"></div>
-      <div class="franjas" id="franjas"><span>MAÑANA</span><span>TARDE</span><span class="noche">MEDIANOCHE</span></div>
+      <div class="franjas" id="franjas"></div>
     </div>
   </header>
 
@@ -665,6 +668,7 @@ select.pz option{background:#f6f0e1;color:var(--tinta)}
       <div class="mbtns">
         <button id="btnImpPJ">Importar excursionista</button>
         <button id="btnForo">Pegar del foro</button>
+        <button id="btnTir">Pegar tiradas</button>
         <button id="btnExp">Exportar JSON</button>
         <button id="btnImp">Importar JSON</button>
         <input type="file" id="fileImp" accept="application/json,.json" hidden>
@@ -730,6 +734,7 @@ const LUGARES_BASE = [
   {id:'l1',x:48,y:47,r:22},{id:'l2',x:75,y:24,r:18},{id:'l3',x:22,y:43,r:18},{id:'l4',x:44,y:68,r:20},{id:'l5',x:73,y:46,r:15},
   {id:'l6',x:25,y:21,r:17},{id:'l7',x:26,y:63,r:12},{id:'l8',x:60,y:9,r:14},{id:'l9',x:84,y:70,r:17}];
 const FRANJAS = ['Mañana','Tarde','Medianoche'];
+const FRANJAS_PUB = ['Mañana','Tarde','Noche']; // como las leen los jugadores
 const DIFS = [[25,'Imposible'],[21,'Épica'],[18,'Heroica'],[15,'Difícil'],[12,'Complicada'],[9,'Moderada'],[7,'Fácil'],[5,'Rutinaria']];
 const NIVELES = [5,7,9,12,15,18,21,25];
 const PASOS = ['TRATO','CONFIANZA','ALIADO'];
@@ -776,7 +781,7 @@ const hora = () => new Date().toLocaleTimeString('es', {hour:'2-digit', minute:'
 
 function blank(){
   return { v:1,
-    estado:{repeticion:1, franja:0, desgaste:0, revelacion:false},
+    estado:{repeticion:1, aviso:0, franja:0, desgaste:0, revelacion:false},
     lugares: LUGARES_BASE.map(l => ({...l, nombre:'', desc:'', estado:'niebla'})),
     pjs:[], pistas:{}, vecinos:[], registro:[],
     trama:{indicadores:[], finales:[], memoria:null, notas:''},
@@ -805,6 +810,10 @@ function normalizar(o){
   return o;
 }
 
+/* Nombres de turno: a los jugadores solo les llega «Turno N». */
+const turnoPorCorregir = n => /\bd[ií]a\b|mañana|tarde|noche/i.test(String(n || ''));
+const turnoPublico = n => turnoPorCorregir(n) ? ((String(n).match(/turno\s*\d+/i) || ['Turno sin nombre'])[0]) : n;
+
 /* Lo que ven los jugadores: solo lo revelado. Se guarda en lindenmere/publico.
    S.tienda (penalizadores, compras) nunca entra aquí. */
 function publicar(S){
@@ -813,13 +822,16 @@ function publicar(S){
     ? {id:l.id, x:l.x, y:l.y, r:l.r, estado:'despejado', nombre:l.nombre, desc:l.desc}
     : {id:l.id, x:l.x, y:l.y, r:l.r, estado:'niebla'});
   const nubes = S.lugares.filter(l => l.estado === 'oculto').map(l => ({x:l.x, y:l.y, r:l.r}));
-  const pistas = {}; vis.forEach(k => { const v = S.pistas[k]; pistas[k] = {t:v.t, lugar:v.lugar, dia:v.dia}; });
+  const pistas = {}; vis.forEach(k => { const v = S.pistas[k]; pistas[k] = {t:v.t, lugar:v.lugar}; });
   const pjs = S.pjs.map(p => { const {privado, memoriaPendiente, ...r} = p; const c = copia(r);
     c.pistas = p.pistas.filter(k => vis.has(k)); c.olvidadas = (p.olvidadas || []).filter(k => vis.has(k)); return c; });
   const vecinos = S.vecinos.filter(v => v.visible).map(v => ({id:v.id, nombre:v.nombre, rol:v.rol, paso:v.paso}));
-  const registro = S.registro.map(t => ({turno:t.turno, tiradas:t.tiradas.filter(x => !x.privada && !x.revisar).map(({privada, ...x}) => x)})).filter(t => t.tiradas.length);
+  // De cada tirada salen solo estos campos: lo que se agregue después queda en privado.
+  const CAMPOS = ['pj','autor','acc','atr','hab','mod','d','dif','lind'];
+  const registro = S.registro.map(t => ({turno:turnoPublico(t.turno), tiradas:t.tiradas.filter(x => !x.privada && !x.revisar)
+    .map(x => Object.fromEntries(CAMPOS.filter(c => x[c] !== undefined).map(c => [c, x[c]])))})).filter(t => t.tiradas.length);
   const e = S.estado;
-  return {v:1, estado:{repeticion:e.repeticion, franja:e.franja, revelacion:!!e.revelacion, velo:Math.min(4, Math.floor(e.desgaste / 5))},
+  return {v:1, estado:{aviso:num(e.aviso), franja:e.franja, revelacion:!!e.revelacion, velo:Math.min(4, Math.floor(e.desgaste / 5))},
     lugares, nubes, pjs, pistas, vecinos, registro, asistencia:posteoPublico(S)};
 }
 
@@ -870,14 +882,18 @@ async function guardar(){
 }
 
 /* ---------- lectura en tiempo real ---------- */
-let repVista = null;
+let avisoVisto = null; // las campanas solo suenan cuando la máster suma un aviso con la página ya abierta
 onSnapshot(D_PUB, snap => {
   PUB = snap.exists() ? JSON.parse(snap.data().d) : null;
-  const r = PUB ? PUB.estado.repeticion : null;
-  if (!S && repVista != null && r > repVista) campanas(() => {});
-  if (!S) { repVista = r; renderAll(); }
+  const r = PUB ? num(PUB.estado.aviso) : null;
+  if (!S && avisoVisto != null && r != null && r > avisoVisto) campanas(() => {});
+  if (r != null) avisoVisto = r;
+  if (!S) renderAll();
+  limpiarPublico();
 }, e => { console.warn('Lindenmere: no pude leer el estado público', e); $('#pie').textContent = 'SIN CONEXIÓN CON LA NUBE'; });
 
+// Si lo publicado todavía trae campos de una versión anterior, la máster lo vuelve a guardar al entrar.
+function limpiarPublico(){ if (S && ES_MASTER && !PRUEBA && !sucio && PUB && 'repeticion' in PUB.estado) cambio(); }
 let unsubPriv = null;
 function escucharPrivado(){
   unsubPriv = onSnapshot(D_PRIV, snap => {
@@ -890,6 +906,7 @@ function escucharPrivado(){
       const txt = snap.data().d;
       if (txt !== ultimo && !sucio) { S = normalizar(JSON.parse(txt)); ultimo = txt; nube('Sincronizado · ' + hora()); }
     }
+    limpiarPublico();
     if (abrirAlEntrar) { abrirAlEntrar = false; ponerVista(true); return; }
     renderAll();
   }, e => {
@@ -908,8 +925,9 @@ onAuthStateChanged(auth, u => {
    ========================================================= */
 function renderClock(){
   $('#rep').textContent = 'TURNO ' + TURNO;
-  [...$('#franjas').children].forEach((s, i) => s.classList.toggle('on', i === ESTADO.franja));
-  $('#cartFranja').textContent = FRANJAS[ESTADO.franja].toUpperCase() + ' · DÍA ' + ESTADO.repeticion;
+  const f = ESTADO.franja, tramo = (n, i) => `<span class="${i === 2 ? 'noche ' : ''}${i === f ? 'on' : ''}">${n.toUpperCase()}</span>`;
+  $('#franjas').innerHTML = VISTA_M ? FRANJAS.map(tramo).join('') : tramo(FRANJAS_PUB[f], f);
+  $('#cartFranja').textContent = VISTA_M ? FRANJAS[f].toUpperCase() + ' · DÍA ' + ESTADO.repeticion : FRANJAS_PUB[f].toUpperCase();
 }
 
 function renderMap(){
@@ -1043,7 +1061,7 @@ function renderPJs(){
     ? Object.entries(S.pistas).map(([k, v]) => `<div class="mem ${olv.includes(k) ? 'forgot' : ''} ${p.pistas.includes(k) ? '' : 'ausente'}">${esc(v.t)}<span class="src">${esc(nombreLugar(v.lugar)).toUpperCase()} · DÍA ${esc(v.dia)}${v.revelada ? '' : ' · SIN REVELAR'}</span>
         <span class="mm"><label><input type="checkbox" data-mem="${k}" ${p.pistas.includes(k) ? 'checked' : ''}> La conoce</label><label><input type="checkbox" data-olv="${k}" ${olv.includes(k) ? 'checked' : ''}> La olvidó</label></span></div>`).join('') || '<div class="hint" style="color:var(--lluvia)">No hay pistas cargadas. Agrégalas en el Cuaderno.</div>'
     : (p.pistas.map(k => { const v = PISTAS[k]; if (!v) return '';
-        return `<div class="mem ${olv.includes(k) ? 'forgot' : ''}">${esc(v.t)}<span class="src">${esc(nombreLugar(v.lugar)).toUpperCase()} · DÍA ${esc(v.dia)}</span></div>`; }).join('') || '<div class="hint" style="color:var(--lluvia)">Todavía no encontró ninguna pista.</div>');
+        return `<div class="mem ${olv.includes(k) ? 'forgot' : ''}">${esc(v.t)}<span class="src">${esc(nombreLugar(v.lugar)).toUpperCase()}</span></div>`; }).join('') || '<div class="hint" style="color:var(--lluvia)">Todavía no encontró ninguna pista.</div>');
 
   let editor = '';
   if (master && pjTab === 'inv' && editSlot !== null) {
@@ -1225,7 +1243,7 @@ document.addEventListener('keydown', e => {
 /* ---------- cuaderno ---------- */
 let pistasAbiertas = null; // qué desplegable dejó abierto quien mira: no se cierra cuando llegan cambios
 function pintarPistasPorPersona(ent){
-  const nota = ([, v], i, off) => `<div class="note ${off ? 'off' : ''}"><span class="n">N.º ${i + 1}</span><span class="t">${esc(v.t)}</span><div class="meta">${esc(nombreLugar(v.lugar))} · día ${esc(v.dia)}</div></div>`;
+  const nota = ([, v], i, off) => `<div class="note ${off ? 'off' : ''}"><span class="n">N.º ${i + 1}</span><span class="t">${esc(v.t)}</span><div class="meta">${esc(nombreLugar(v.lugar))}</div></div>`;
   const caja = (id, nombre, c, lista, olv) => `<details class="pjnotes" data-pn="${esc(id)}" style="--c:${c}" ${pistasAbiertas === id ? 'open' : ''}><summary>${esc(nombre)}<span class="c">${lista.length} ${lista.length === 1 ? 'pista' : 'pistas'}</span></summary>${lista.map((e, i) => nota(e, i, olv.includes(e[0]))).join('')}</details>`;
   const grupos = PJS.map(p => [p, ent.filter(([k]) => p.pistas.includes(k))]).filter(([, l]) => l.length);
   const sueltas = ent.filter(([k]) => !PJS.some(p => p.pistas.includes(k)));
@@ -1290,13 +1308,14 @@ function resultado(x){
   if (ok) NIVELES.forEach(L => { if (L > dif && tot >= L) g++; }); else NIVELES.forEach(L => { if (L < dif && tot < L) g++; });
   return {tot, ok, cls:ok ? 'ok' : 'ko', txt:ok ? `Éxito${g ? ` · ${g} grado${g > 1 ? 's' : ''}` : ''}` : `Fallo${g ? ` · ${g} grado${g > 1 ? 's' : ''} de fracaso` : ''}`};
 }
+const turnoActual = () => 'Turno ' + Math.max(1, S.asistencia.turnos.length);
 function renderRegistro(){
   const master = VISTA_M, reg = master ? S.registro : REGISTRO, pjs = master ? S.pjs : PJS;
   let form = '';
   if (master) {
     const [ti, xi] = edTir || [];
     const x = edTir ? S.registro[ti].tiradas[xi] : {pj:(pjs[0] || {}).id, acc:'', atr:{n:'', v:0}, hab:{n:'', v:0}, mod:0, d:'', dif:9, privada:false};
-    const turno = edTir ? S.registro[ti].turno : ((S.registro[S.registro.length - 1] || {}).turno || `Día ${S.estado.repeticion}, ${FRANJAS[S.estado.franja].toLowerCase()}`);
+    const turno = edTir ? S.registro[ti].turno : turnoActual();
     const A = parteN(x.atr), H = parteN(x.hab);
     form = `<div class="medit"><h5>${edTir ? 'EDITAR TIRADA' : 'NUEVA TIRADA'}</h5>
       <div class="rgrid">
@@ -1309,17 +1328,20 @@ function renderRegistro(){
         <label>DIFICULTAD<input type="number" id="rgF" min="1" list="rgDifs" value="${num(x.dif) || 9}"><datalist id="rgDifs">${[...DIFS].reverse().map(([n, t]) => `<option value="${n}">${n} ${t}</option>`).join('')}</datalist></label>
         <label>LINDENMERE<input type="number" id="rgLv" max="0" value="${num(x.lind)}"></label>
       </div>
+      <label>POR QUÉ / QUÉ OBTUVO (solo máster)</label><textarea id="rgN" placeholder="Por qué esa dificultad y qué información dio">${esc(x.nota || '')}</textarea>
       <div class="row2"><label><input type="checkbox" id="rgL" ${x.medianoche ? 'checked' : ''}> Tirada de medianoche (aplica Lindenmere)</label>
         <label><input type="checkbox" id="rgX" ${x.privada ? 'checked' : ''}> Solo máster (los jugadores no la ven)</label>
         <button id="rgS">GUARDAR</button>${edTir ? '<button class="del" id="rgB">BORRAR</button><button class="ghost" id="rgC">CANCELAR</button>' : ''}</div>
       <div class="small">Modificadores externos: tope +7. Acción grupal: +1 por apoyo, máximo +3.</div></div>`;
   }
+  const malos = master ? reg.filter(t => turnoPorCorregir(t.turno)) : [];
+  if (malos.length) form += `<div class="regaviso"><b>Hay turnos por corregir a mano.</b> El nombre debería ser solo «Turno N». Edita cada tirada y cambia el campo TURNO:<ul>${malos.map(t => `<li>${esc(t.turno)} (${t.tiradas.length} ${t.tiradas.length === 1 ? 'tirada' : 'tiradas'})</li>`).join('')}</ul></div>`;
   $('#registro').innerHTML = form + (reg.length ? [...reg].map((t, ti) => ({t, ti})).reverse().map(({t, ti}) => `<div class="turnhead">${esc(t.turno)}</div>
     <div class="tscroll"><table><tr><th>PERSONAJE</th><th>ACCIÓN</th><th>TIRADA</th><th>DIFICULTAD</th><th>RESULTADO</th>${master ? '<th></th>' : ''}</tr>
     ${t.tiradas.map((x, xi) => {
       const p = pjs.find(q => q.id === x.pj) || {nombre:x.autor || 'Sin personaje', color:'#67564A'}, r = resultado(x), A = parteN(x.atr), H = parteN(x.hab);
       const difName = (DIFS.find(d => d[0] === num(x.dif)) || [0, ''])[1];
-      return `<tr class="${x.revisar ? 'revisar' : ''}"><td style="color:${color(p.color)};font-weight:600">${esc(p.nombre)}</td><td>${esc(x.acc)}${x.url && master ? ` <a href="${url(x.url)}" target="_blank" rel="noopener">post</a>` : ''}</td>
+      return `<tr class="${x.revisar ? 'revisar' : ''}"><td style="color:${color(p.color)};font-weight:600">${esc(p.nombre)}</td><td>${esc(x.acc)}${x.url && master ? ` <a href="${url(x.url)}" target="_blank" rel="noopener">post</a>` : ''}${master && x.nota ? `<div class="rnota">${esc(x.nota)}</div>` : ''}</td>
         <td class="calc">${esc(x.d)} + ${A.v} + ${H.v}${num(x.mod) ? ` + ${num(x.mod)}` : ''}${num(x.lind) ? ` - ${Math.abs(num(x.lind))} <span class="lindtag">Lindenmere</span>` : ''} = <b>${r.tot}</b><br><small>${esc(A.n)} ${A.v} · ${esc(H.n)} ${H.v >= 0 ? '+' : ''}${H.v}</small></td>
         <td class="calc">${num(x.dif) ? num(x.dif) + ' ' + difName : '-'}</td><td><span class="res ${r.cls}">${r.txt}</span>${master && x.privada ? '<span class="secretflag">PRIVADA</span>' : ''}</td>
         ${master ? `<td><button class="lnk" data-et="${ti}.${xi}">editar</button></td>` : ''}</tr>`;
@@ -1331,9 +1353,9 @@ function renderRegistro(){
     const turno = $('#rgT').value.trim() || 'Sin turno';
     const x = {pj:$('#rgP').value, acc:$('#rgA').value.trim(), atr:{n:$('#rgAn').value.trim(), v:num($('#rgAv').value)}, hab:{n:$('#rgHn').value.trim(), v:num($('#rgHv').value)},
       mod:num($('#rgM').value), d:$('#rgD').value === '' ? '' : clamp(num($('#rgD').value), 1, 10), dif:num($('#rgF').value), privada:$('#rgX').checked,
-      medianoche:$('#rgL').checked, lind:Math.min(0, num($('#rgLv').value))};
+      medianoche:$('#rgL').checked, lind:Math.min(0, num($('#rgLv').value)), nota:$('#rgN').value.trim()};
     if (edTir) { const [ti, xi] = edTir; const old = S.registro[ti].tiradas[xi]; S.registro[ti].tiradas.splice(xi, 1);
-      if (old.pid) x.pid = old.pid; if (old.url) x.url = old.url; if (!S.registro[ti].tiradas.length && S.registro[ti].turno !== turno) S.registro.splice(ti, 1); }
+      if (old.pid) { x.pid = old.pid; x.i = num(old.i); } if (old.url) x.url = old.url; if (!S.registro[ti].tiradas.length && S.registro[ti].turno !== turno) S.registro.splice(ti, 1); }
     let t = S.registro.find(r => r.turno === turno); if (!t) { t = {turno, tiradas:[]}; S.registro.push(t); }
     t.tiradas.push(x); edTir = null; cambio(); renderAll();
   };
@@ -1487,7 +1509,7 @@ function midnight(){
     cons.forEach(a => { const q = S.pjs.find(z => z.id === a.pj); if (q) q.inventario = q.inventario.filter(o => o.uid !== a.item); });
     S.tienda.activos = S.tienda.activos.filter(a => a.tipo !== 'consumible');
     S.tienda.compras = {};
-    e.repeticion++; e.franja = 0; e.desgaste = Math.min(20, e.desgaste + 2);
+    e.repeticion++; e.aviso = num(e.aviso) + 1; e.franja = 0; e.desgaste = Math.min(20, e.desgaste + 2);
     S.pjs.forEach(p => {
       p.arraigo = Math.min(10, p.arraigo + 1);
       if (p.heridas[0] >= p.heridas[1] && p.heridas[1] > 0) { p.heridas[0] = 0; p.pa[0] = p.pa[1]; p.arraigo = Math.min(10, p.arraigo + 2); } // regla del amanecer
@@ -1602,7 +1624,8 @@ $('#fileImp').onchange = async e => {
   let o; try { o = JSON.parse(await f.text()); } catch (err) { alert('Ese archivo no es un JSON válido.'); return; }
   if (!o || typeof o !== 'object' || !o.estado) { alert('El JSON no tiene la forma esperada (falta «estado»). Mira datos.ejemplo.json.'); return; }
   if (!confirm('Esto reemplaza TODO el estado del tracker (también lo que ven los jugadores) por el del archivo. ¿Seguir?')) return;
-  S = normalizar(o); cambio(); renderAll(); nube('Importado. Guardando...');
+  const aviso = num(S && S.estado.aviso); S = normalizar(o); S.estado.aviso = aviso; // importar nunca hace sonar las campanas
+  cambio(); renderAll(); nube('Importado. Guardando...');
 };
 
 /* ---------- importar excursionista ---------- */
@@ -1658,7 +1681,7 @@ $('#btnForo').onclick = () => cajaImport('PEGAR DEL FORO',
     let o; try { o = JSON.parse(txt); } catch (e) { return 'Eso no parece venir del userscript (no es JSON).'; }
     if (!o || o.tipo !== 'lindenmere-foro') return 'Eso no parece venir del userscript.';
     const res = (o.fichas || []).map(importarFicha);
-    let n = 0, sin = 0; const turno = String(o.turno || `Día ${S.estado.repeticion}, ${FRANJAS[S.estado.franja].toLowerCase()}`);
+    let n = 0, sin = 0; const turno = String(o.turno || turnoActual());
     (o.tiradas || []).forEach(x => {
       const p = S.pjs.find(q => q.nombre.trim().toLowerCase() === String(x.autor || '').trim().toLowerCase());
       if (!p) { sin++; return; }
@@ -1670,6 +1693,56 @@ $('#btnForo').onclick = () => cajaImport('PEGAR DEL FORO',
     });
     cambio(); renderAll();
     return [...res.map(esc), `${n} tirada${n === 1 ? '' : 's'} nueva${n === 1 ? '' : 's'} en «${esc(turno)}»`, sin ? `${sin} dado${sin === 1 ? '' : 's'} de alguien que no está en el tracker` : ''].filter(Boolean).join('<br>');
+  });
+
+/* ---------- pegar tiradas ----------
+   Solo toca S.registro: completa las que esperan revisión, actualiza las que ya están y crea el resto. */
+const llano = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+function pegarTiradas(o){
+  const R = {creadas:0, completadas:0, actualizadas:0, faltan:[], malas:[], dados:[]}, usadas = new Set();
+  const turno = String(o.turno || '').trim() || turnoActual();
+  let T = S.registro.find(t => llano(t.turno) === llano(turno));
+  const destino = () => { if (!T) { T = {turno, tiradas:[]}; S.registro.push(T); } return T; };
+  o.tiradas.forEach(n => {
+    const quien = String((n || {}).nombre || '').trim(), p = quien && S.pjs.find(q => llano(q.nombre) === llano(quien));
+    if (!p) { R.faltan.push(quien || 'Una tirada sin nombre'); return; }
+    const d = Number(n.d); if (!Number.isInteger(d) || d < 1 || d > 10) { R.malas.push(p.nombre); return; }
+    const de = (t, f) => t.tiradas.find(y => y.pj === p.id && !usadas.has(y) && f(y));
+    let t = T && de(T, y => y.revisar && num(y.d) === d) ? T : S.registro.find(z => de(z, y => y.revisar && num(y.d) === d)), x = t && de(t, y => y.revisar && num(y.d) === d);
+    const completa = !!x;
+    if (!x && T) { t = T; x = de(T, y => !y.revisar && num(y.d) === d && llano(y.acc) === llano(n.acc)) || de(T, y => !y.revisar && num(y.d) === d) || de(T, y => !y.revisar) || de(T, () => true); }
+    const nueva = !x; if (nueva) x = {pj:p.id, acc:'', atr:{n:'', v:0}, hab:{n:'', v:0}, mod:0, d, dif:0, privada:false};
+    else if (num(x.d) !== d) R.dados.push(`${p.nombre}: ${x.d === '' ? 'sin dado' : x.d} por ${d}`);
+    const par = (v, antes) => v && typeof v === 'object' ? {n:String(v.n || ''), v:num(v.v)} : antes;
+    if (n.acc != null) x.acc = String(n.acc);
+    x.atr = par(n.atr, x.atr); x.hab = par(n.hab, x.hab); x.d = d;
+    if (n.mod != null) x.mod = num(n.mod);
+    if (n.dif != null) x.dif = num(n.dif);
+    if (n.privada != null) x.privada = n.privada === true;
+    if (n.nota != null) x.nota = String(n.nota);
+    delete x.revisar; usadas.add(x);
+    if (nueva) { destino().tiradas.push(x); R.creadas++; }
+    else {
+      if (t !== destino()) { t.tiradas.splice(t.tiradas.indexOf(x), 1); destino().tiradas.push(x); }
+      completa ? R.completadas++ : R.actualizadas++;
+    }
+  });
+  S.registro = S.registro.filter(t => t.tiradas.length);
+  return R;
+}
+$('#btnTir').onclick = () => cajaImport('PEGAR TIRADAS',
+  'Pega las tiradas de un turno. Completa las que esperan revisión, actualiza las que ya están en ese turno y crea las demás. No cambia nada más del tracker.',
+  '{&quot;tipo&quot;:&quot;lindenmere-tiradas&quot;, ...}',
+  async txt => {
+    let o; try { o = JSON.parse(txt); } catch (e) { return 'Eso no es un JSON válido. No se cargó nada.'; }
+    if (!o || o.tipo !== 'lindenmere-tiradas' || !Array.isArray(o.tiradas)) return 'Eso no tiene el formato de tiradas. No se cargó nada.';
+    const R = pegarTiradas(o), tot = R.creadas + R.completadas + R.actualizadas;
+    if (tot) { edTir = null; cambio(); renderAll(); }
+    const lista = a => a.map(esc).join(', ');
+    return [`Creadas: ${R.creadas} · Completadas: ${R.completadas} · Actualizadas: ${R.actualizadas}`,
+      R.dados.length ? `Cambió el dado de: ${lista(R.dados)}` : '',
+      R.faltan.length ? `No están en el tracker, no se cargaron: ${lista(R.faltan)}` : '',
+      R.malas.length ? `Con un dado que no va de 1 a 10, no se cargaron: ${lista(R.malas)}` : ''].filter(Boolean).join('<br>');
   });
 
 renderAll();

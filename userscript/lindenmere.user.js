@@ -92,7 +92,7 @@
     panel.innerHTML = `<h4>LINDENMERE · DEL FORO AL TRACKER</h4>
       ${F.length ? `<div>Fichas de excursionista:</div><ul>${F.map(f => `<li>${esc(f.nombre)} (${esc(f.grupo || '')})</li>`).join('')}</ul>` : ''}
       ${esTema ? `<div>Dados encontrados:</div><ul>${Object.entries(porPJ).map(([a, d]) => `<li>${esc(a)}: ${d.join(', ')}</li>`).join('') || '<li>ninguno</li>'}</ul>
-      <label>Turno (como quieres que aparezca en el Registro)<input id="lmf-t" placeholder="Turno 3 · Día 1, medianoche"></label>` : ''}
+      <label>Turno (como quieres que aparezca en el Registro)<input id="lmf-t" placeholder="Turno 3"></label>` : ''}
       <button id="lmf-c">Copiar para el tracker</button><button id="lmf-x">Cerrar</button><div id="lmf-m"></div>`;
     panel.querySelector('#lmf-x').onclick = () => panel.remove();
     panel.querySelector('#lmf-c').onclick = async () => {

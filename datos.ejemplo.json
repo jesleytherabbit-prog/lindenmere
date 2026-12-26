@@ -1,7 +1,7 @@
 {
  "v": 1,
  "estado": {
-  "repeticion": 2,
+  "repeticion": 1,
   "franja": 1,
   "desgaste": 4,
   "revelacion": false
@@ -244,7 +244,7 @@
   "k3": {
    "t": "Una pista que todavía no se reveló.",
    "lugar": "l3",
-   "dia": 2,
+   "dia": 1,
    "revelada": false
   }
  },
@@ -266,7 +266,7 @@
  ],
  "registro": [
   {
-   "turno": "Turno 1 · Día 1, mañana",
+   "turno": "Turno 1",
    "tiradas": [
     {
      "pj": "pj1",
