@@ -476,7 +476,7 @@ td a{color:var(--vino);font-family:var(--rotulo);font-size:11px}
   .masterbar{padding:12px}
   .midnight .big{font-size:38px}
 }
-/* ---------- la trastienda del pub ---------- */
+/* ---------- la trastienda ---------- */
 .tbtn{display:block;width:100%;margin-top:16px;padding:10px 14px;background:linear-gradient(180deg,#4a3a2e,#2e231b);color:var(--perg);border:1px solid var(--oro);outline:1px solid rgba(179,154,112,.4);outline-offset:3px;font-family:var(--rotulo);letter-spacing:3px;font-size:14px;transition:.25s}
 .tbtn:hover{background:linear-gradient(180deg,#5a4738,#3a2c22)}
 .ringcol{display:flex;flex-direction:column;align-items:center}
@@ -689,9 +689,9 @@ select.pz option{background:#f6f0e1;color:var(--tinta)}
 </div>
 
 <div class="modal" id="tienda" aria-hidden="true">
-  <div class="shop" role="dialog" aria-label="La trastienda del pub">
+  <div class="shop" role="dialog" aria-label="La trastienda">
     <button class="shop-x" id="tdX" aria-label="Cerrar">x</button>
-    <div class="shop-head"><span class="shop-k">EL PUB · DETRÁS DE LA CORTINA</span><h3>La trastienda del pub</h3><div class="shop-line">La dueña sonríe. Nunca anota nada.</div></div>
+    <div class="shop-head"><span class="shop-k">LA POSADA · DETRÁS DEL ABRIGO</span><h3>La trastienda</h3><div class="shop-line">La dueña sonríe. Nunca anota nada.</div></div>
     <div class="shop-who" id="tdWho"></div>
     <div class="shelf" id="tdShelf"></div>
     <div class="shop-foot" id="tdFoot"></div>
@@ -740,7 +740,7 @@ const DIFS = [[25,'Imposible'],[21,'Épica'],[18,'Heroica'],[15,'Difícil'],[12,
 const NIVELES = [5,7,9,12,15,18,21,25];
 const PASOS = ['TRATO','CONFIANZA','ALIADO'];
 
-/* ---------- La trastienda del pub ----------
+/* ---------- La trastienda ----------
    Catálogo público. Los penalizadores NO están aquí: viven solo en los datos privados de la máster
    (S.tienda.penal, en lindenmere/privado), y se cargan desde tienda.privado.json. */
 const TIENDA_LUGAR = 'l4';
@@ -786,7 +786,7 @@ function blank(){
     lugares: LUGARES_BASE.map(l => ({...l, nombre:'', desc:'', estado:'niebla'})),
     pjs:[], pistas:{}, vecinos:[], registro:[],
     trama:{indicadores:[], finales:[], memoria:null, notas:''},
-    tienda:{penal:{}, activos:[], compras:{}},
+    tienda:{penal:{}, activos:[], compras:{}, abierta:false},
     asistencia:{turnos:[{tipo:'tirada', posts:{}}], idos:{}, pjPropio:false} };
 }
 function normPJ(p){
@@ -816,7 +816,7 @@ const turnoPorCorregir = n => /\bd[ií]a\b|mañana|tarde|noche/i.test(String(n |
 const turnoPublico = n => turnoPorCorregir(n) ? ((String(n).match(/turno\s*\d+/i) || ['Turno sin nombre'])[0]) : n;
 
 /* Lo que ven los jugadores: solo lo revelado. Se guarda en lindenmere/publico.
-   S.tienda (penalizadores, compras) nunca entra aquí. */
+   De S.tienda solo sale si está abierta: los penalizadores y las compras nunca entran aquí. */
 function publicar(S){
   const vis = new Set(Object.entries(S.pistas).filter(([, v]) => v.revelada).map(([k]) => k));
   const lugares = S.lugares.filter(l => l.estado !== 'oculto').map(l => l.estado === 'despejado'
@@ -832,7 +832,7 @@ function publicar(S){
   const registro = S.registro.map(t => ({turno:turnoPublico(t.turno), tiradas:t.tiradas.filter(x => !x.privada && !x.revisar)
     .map(x => Object.fromEntries(CAMPOS.filter(c => x[c] !== undefined).map(c => [c, x[c]])))})).filter(t => t.tiradas.length);
   const e = S.estado;
-  return {v:1, estado:{aviso:num(e.aviso), franja:e.franja, revelacion:!!e.revelacion, velo:Math.min(4, Math.floor(e.desgaste / 5))},
+  return {v:1, estado:{aviso:num(e.aviso), franja:e.franja, revelacion:!!e.revelacion, velo:Math.min(4, Math.floor(e.desgaste / 5)), trastienda:!!S.tienda.abierta},
     lugares, nubes, pjs, pistas, vecinos, registro, asistencia:posteoPublico(S)};
 }
 
@@ -976,13 +976,16 @@ function renderPlace(){
     <div class="chips">${aqui.length ? aqui.map(p => `<span class="chip pjlink" data-pj="${p.id}"><i style="background:${color(p.color)}"></i>${esc(p.nombre)}</span>`).join('') : '<span class="hint">Nadie en esta franja.</span>'}</div>
     <div class="lab">LO QUE SE DESCUBRIÓ AQUÍ</div>
     ${pistas.length && !master ? `<div class="hint" style="margin-top:6px">${pistas.length === 1 ? 'Una pista' : pistas.length + ' pistas'}. Cada quien tiene las suyas en el Cuaderno.</div>` : pistas.length ? pistas.map(([, v]) => `<div class="clue">${esc(v.t)}${master && !v.revelada ? '<span class="secretflag">SIN REVELAR</span>' : ''}<br><small>DÍA ${esc(v.dia)}</small></div>`).join('') : '<div class="hint" style="margin-top:6px">Todavía nada.</div>'}
-    ${l.id === TIENDA_LUGAR ? (l.estado === 'despejado' ? `<button class="tbtn" id="abrirTienda">La trastienda del pub</button>` : (master ? '<div class="hint" style="margin-top:10px">La trastienda se abre cuando el lugar esté despejado.</div>' : '')) : ''}
+    ${l.id === TIENDA_LUGAR ? (l.estado !== 'despejado' ? (master ? '<div class="hint" style="margin-top:10px">La trastienda aparece cuando el lugar esté despejado.</div>' : '')
+      : master ? `<button class="tbtn" id="abrirTienda">La trastienda</button><div class="medit flat"><label><input type="checkbox" id="tdAbierta" ${S.tienda.abierta ? 'checked' : ''}> Abierta para los jugadores</label><div class="small">Mientras esté cerrada, los jugadores no ven que existe.</div></div>`
+      : ESTADO.trastienda ? '<button class="tbtn" id="abrirTienda">La trastienda</button>' : '') : ''}
     ${master ? `<div class="lab">EDITAR LUGAR</div><div class="medit flat">
       <label>NOMBRE</label><input type="text" data-l="nombre" value="${esc(l.nombre)}">
       <label>DESCRIPCIÓN</label><textarea data-l="desc">${esc(l.desc)}</textarea></div>` : ''}`;
   box.querySelectorAll('[data-pj]').forEach(c => c.onclick = () => openPJ(c.dataset.pj));
   box.querySelectorAll('[data-l]').forEach(el => el.onchange = () => { l[el.dataset.l] = el.value; cambio(); renderAll(); });
   if ($('#abrirTienda')) $('#abrirTienda').onclick = abrirTienda;
+  if ($('#tdAbierta')) $('#tdAbierta').onchange = e => { S.tienda.abierta = e.target.checked; cambio(); renderAll(); };
 }
 
 /* ---------- iconos ---------- */
@@ -1539,7 +1542,7 @@ try { tdYo = localStorage.getItem('lnd-yo'); } catch (e) {}
 function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2600); }
 function abrirTienda(){
   const pub = lugarDe(TIENDA_LUGAR);
-  if (!pub || pub.estado !== 'despejado') return;
+  if (!pub || pub.estado !== 'despejado' || !(VISTA_M || ESTADO.trastienda)) return;
   $('#tienda').classList.add('on'); $('#tienda').setAttribute('aria-hidden', 'false'); renderTienda();
 }
 function cerrarTienda(){ $('#tienda').classList.remove('on'); $('#tienda').setAttribute('aria-hidden', 'true'); }
@@ -1548,6 +1551,7 @@ $('#tienda').onclick = e => { if (e.target.id === 'tienda') cerrarTienda(); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { cerrarTienda(); } });
 function renderTienda(){
   if (!$('#tienda').classList.contains('on')) return;
+  if (!VISTA_M && !ESTADO.trastienda) { cerrarTienda(); return; }
   const master = VISTA_M, lista = master ? S.pjs : PJS;
   if (master) { if (!lista.find(p => p.id === tdPj)) tdPj = (lista[0] || {}).id || null; }
   else if (!lista.find(p => p.id === tdYo)) tdYo = null;
@@ -1751,7 +1755,7 @@ $('#btnTir').onclick = () => cajaImport('PEGAR TIRADAS',
    Se puede pegar dos veces: lo que ya está no se duplica. */
 const POSTEO_PALABRA = {rapido:'r', normal:'n', lento:'l', 'no posteo':'a'};
 function pegarTurno(o){
-  const R = {tir:null, pistas:0, yaPistas:0, repartos:0, vecinos:0, asis:0, turnos:0, avisos:[]};
+  const R = {tir:null, lugares:0, movidos:0, pistas:0, yaPistas:0, repartos:0, vecinos:0, asis:0, turnos:0, avisos:[]};
   const lista = v => Array.isArray(v) ? v : [];
   const pj = n => { const p = S.pjs.find(q => llano(q.nombre) === llano(n)); if (!p && !R.avisos.includes('No está en el tracker: ' + n)) R.avisos.push('No está en el tracker: ' + n); return p; };
   const dar = (k, nombres) => lista(nombres).forEach(n => { const p = pj(n); if (p && !p.pistas.includes(k)) { p.pistas.push(k); R.repartos++; } });
@@ -1774,6 +1778,15 @@ function pegarTurno(o){
     if (n.visible != null) v.visible = n.visible === true;
     R.vecinos++;
   });
+  lista(o.lugares).forEach(n => {
+    const l = S.lugares.find(x => x.id === (n || {}).id); if (!l) { R.avisos.push('No existe el lugar ' + (n || {}).id); return; }
+    if (n.nombre != null) l.nombre = String(n.nombre);
+    if (n.desc != null) l.desc = String(n.desc);
+    if (['oculto', 'niebla', 'despejado'].includes(n.estado)) l.estado = n.estado;
+    lista(n.pistas).forEach(k => S.pistas[k] ? S.pistas[k].lugar = l.id : R.avisos.push('No encontré la pista ' + k));
+    lista(n.estan).forEach(q => { const p = pj(q); if (p && p.lugar !== l.id) { p.lugar = l.id; R.movidos++; } });
+    R.lugares++;
+  });
   const A = S.asistencia, hasta = clamp(num(o.turnos), 0, 60);
   while (A.turnos.length < hasta) { A.turnos.push({tipo:'tirada', posts:{}}); R.turnos++; }
   Object.entries(o.asistencia || {}).forEach(([i, posts]) => {
@@ -1785,7 +1798,7 @@ function pegarTurno(o){
   return R;
 }
 $('#btnTurno').onclick = () => cajaImport('PEGAR TURNO',
-  'Pega el resumen de un turno: carga juntas las tiradas, las pistas, quién sabe cada una, los vecinos y las asistencias. No cambia la franja, el mapa ni las fichas, y lo que ya está no se duplica.',
+  'Pega el resumen de un turno: carga juntas las tiradas, las pistas, quién sabe cada una, los vecinos, los lugares y las asistencias. No cambia la franja ni el Arraigo, y lo que ya está no se duplica.',
   '{&quot;tipo&quot;:&quot;lindenmere-turno&quot;, ...}',
   async txt => {
     let o; try { o = JSON.parse(txt); } catch (e) { return 'Eso no es un JSON válido. No se cargó nada.'; }
@@ -1795,6 +1808,7 @@ $('#btnTurno').onclick = () => cajaImport('PEGAR TURNO',
     return [t ? `Tiradas: ${t.creadas} creadas, ${t.completadas} completadas, ${t.actualizadas} actualizadas` : '',
       `Pistas nuevas: ${R.pistas}${R.yaPistas ? ` (${R.yaPistas} ya estaban)` : ''} · Repartidas a personajes: ${R.repartos}`,
       `Vecinos: ${R.vecinos} · Asistencias cambiadas: ${R.asis} · Turnos agregados: ${R.turnos}`,
+      R.lugares ? `Lugares: ${R.lugares} · Personajes que cambiaron de lugar: ${R.movidos}` : '',
       ...[...R.avisos, ...(t ? [...t.faltan.map(x => 'Tirada sin personaje: ' + x), ...t.malas.map(x => 'Dado fuera de rango: ' + x), ...t.dados.map(x => 'Cambió el dado de ' + x)] : [])].map(esc)].filter(Boolean).join('<br>');
   });
 

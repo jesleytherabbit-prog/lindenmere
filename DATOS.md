@@ -46,7 +46,7 @@ Los archivos con la trama real se nombran `*.privado.json` para que git los igno
 | `pistas[]`, `olvidadas[]` | Claves de `pistas` que conoce y las que olvidó. |
 | `memoriaPendiente` | Solo máster. Marca una tirada pendiente. |
 | `privado` | Solo máster: `porque`, `recuerdo`, `miedo`, `canto`, `aventuras`, `fechas`, `notas`. |
-| `chelines` | Moneda de La trastienda del pub. Público. |
+| `chelines` | Moneda de La trastienda. Público. |
 | `lindenmere` | Penalizador revelado (0 a -3). Se calcula solo al cerrar la noche; si es 0 no se muestra. Público. |
 
 Iconos posibles en `i`: `reloj`, `camara`, `foto`, `libreta`, `prismaticos`, `varita`, `bolsa`, `billete`, `caja`, `otro`.
@@ -79,12 +79,14 @@ Un solo pegado con todo lo que dejó un turno. Todos los bloques son opcionales 
  "pistas":[{"t":"Qué se descubrió","lugar":"l1","de":["Nombre Apellido"]}],
  "compartir":[{"clave":"clave de una pista que ya existe","con":["Nombre Apellido"]}],
  "vecinos":[{"nombre":"Nombre","antes":"Nombre anterior, si cambió","rol":"Lo que se sabe","paso":1,"visible":true}],
+ "lugares":[{"id":"l1","nombre":"Nombre","estado":"despejado","estan":["Nombre Apellido"],"pistas":["clave"]}],
  "asistencia":{"1":{"Nombre Apellido":"Rápido"}}}
 ```
 
 `turnos` es cuántos turnos tiene que haber en Asistencias. Los valores de asistencia son `Rápido`, `Normal`, `Lento` y `No posteó`.
 Una pista llega a los jugadores salvo que lleve `"revelada": false`. El hilo de un vecino (`paso`) nunca retrocede.
-No toca la franja, el mapa ni las fichas.
+En `lugares`, `estan` dice quién está ahora ahí y `pistas` mueve pistas que ya existen a ese lugar.
+No toca la franja ni el Arraigo.
 
 ### `trama` (solo máster)
 | Campo | Qué es |
@@ -98,11 +100,12 @@ Requisitos posibles:
 - `{"tipo": "indicador", "id": "...", "min": n}`: el indicador tiene que estar en la opción `n` o más.
 - `{"tipo": "despiertos", "min": n}`: al menos `n` vecinos con el hilo en 3.
 
-### `tienda` (solo máster: nunca llega a los jugadores)
+### `tienda` (solo máster, salvo `abierta`)
 | Campo | Qué es |
 |---|---|
 | `penal` | `{idObjeto: número}`. Los penalizadores secretos. Se cargan desde `tienda.privado.json` («Importar penalizadores» en la trastienda). |
 | `activos[]` | Penalizadores en curso: `{pj, objetoId, valor, tipo, desde: {repeticion, franja}, item}`. Los consumibles se borran al cerrar la noche (con su objeto); los persistentes, al «Deshacerse» del objeto. |
+| `abierta` | sí/no. Mientras sea «no», los jugadores no ven la trastienda aunque el lugar esté despejado. Es lo único de este bloque que se publica (como `estado.trastienda`). |
 | `compras` | `{idPJ: número}`. Compras seguidas desde el último cierre (a la tercera, aviso narrativo para la máster). |
 
 El catálogo de la trastienda (nombre, descripción, precio, bonificador, tipo) está en el código del tracker, sin penalizadores.
