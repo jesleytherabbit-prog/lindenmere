@@ -70,6 +70,22 @@ Las que llegan del foro traen además `revisar: true`, `pid`, `url` (no las ven 
 {"tipo":"lindenmere-tiradas","turno":"Turno 1","tiradas":[{"nombre":"Nombre Apellido","acc":"Acción","atr":{"n":"Percepción","v":2},"hab":{"n":"Alerta","v":1},"mod":0,"d":6,"dif":9,"privada":false,"nota":"Texto para la máster"}]}
 ```
 
+### «Pegar turno»
+Un solo pegado con todo lo que dejó un turno. Todos los bloques son opcionales y lo que ya está no se duplica:
+
+```json
+{"tipo":"lindenmere-turno","turnos":2,
+ "tiradas":{"turno":"Turno 1","tiradas":[]},
+ "pistas":[{"t":"Qué se descubrió","lugar":"l1","de":["Nombre Apellido"]}],
+ "compartir":[{"clave":"clave de una pista que ya existe","con":["Nombre Apellido"]}],
+ "vecinos":[{"nombre":"Nombre","antes":"Nombre anterior, si cambió","rol":"Lo que se sabe","paso":1,"visible":true}],
+ "asistencia":{"1":{"Nombre Apellido":"Rápido"}}}
+```
+
+`turnos` es cuántos turnos tiene que haber en Asistencias. Los valores de asistencia son `Rápido`, `Normal`, `Lento` y `No posteó`.
+Una pista llega a los jugadores salvo que lleve `"revelada": false`. El hilo de un vecino (`paso`) nunca retrocede.
+No toca la franja, el mapa ni las fichas.
+
 ### `trama` (solo máster)
 | Campo | Qué es |
 |---|---|

@@ -669,6 +669,7 @@ select.pz option{background:#f6f0e1;color:var(--tinta)}
         <button id="btnImpPJ">Importar excursionista</button>
         <button id="btnForo">Pegar del foro</button>
         <button id="btnTir">Pegar tiradas</button>
+        <button id="btnTurno">Pegar turno</button>
         <button id="btnExp">Exportar JSON</button>
         <button id="btnImp">Importar JSON</button>
         <input type="file" id="fileImp" accept="application/json,.json" hidden>
@@ -1743,6 +1744,58 @@ $('#btnTir').onclick = () => cajaImport('PEGAR TIRADAS',
       R.dados.length ? `Cambió el dado de: ${lista(R.dados)}` : '',
       R.faltan.length ? `No están en el tracker, no se cargaron: ${lista(R.faltan)}` : '',
       R.malas.length ? `Con un dado que no va de 1 a 10, no se cargaron: ${lista(R.malas)}` : ''].filter(Boolean).join('<br>');
+  });
+
+/* ---------- pegar turno ----------
+   Un solo pegado con todo lo que dejó un turno: tiradas, pistas nuevas, pistas compartidas, vecinos y asistencias.
+   Se puede pegar dos veces: lo que ya está no se duplica. */
+const POSTEO_PALABRA = {rapido:'r', normal:'n', lento:'l', 'no posteo':'a'};
+function pegarTurno(o){
+  const R = {tir:null, pistas:0, yaPistas:0, repartos:0, vecinos:0, asis:0, turnos:0, avisos:[]};
+  const lista = v => Array.isArray(v) ? v : [];
+  const pj = n => { const p = S.pjs.find(q => llano(q.nombre) === llano(n)); if (!p && !R.avisos.includes('No está en el tracker: ' + n)) R.avisos.push('No está en el tracker: ' + n); return p; };
+  const dar = (k, nombres) => lista(nombres).forEach(n => { const p = pj(n); if (p && !p.pistas.includes(k)) { p.pistas.push(k); R.repartos++; } });
+  if (o.tiradas && Array.isArray(o.tiradas.tiradas)) R.tir = pegarTiradas(o.tiradas);
+  lista(o.pistas).forEach(n => {
+    const t = String((n || {}).t || '').trim(); if (!t) return;
+    let k = Object.keys(S.pistas).find(x => llano(S.pistas[x].t) === llano(t));
+    if (k) R.yaPistas++;
+    else { k = nid('k'); const l = S.lugares.find(z => z.id === n.lugar) ? n.lugar : 'l1';
+      S.pistas[k] = {t, lugar:l, dia:num(n.dia, S.estado.repeticion), revelada:n.revelada !== false}; R.pistas++; }
+    dar(k, n.de);
+  });
+  lista(o.compartir).forEach(c => S.pistas[c.clave] ? dar(c.clave, c.con) : R.avisos.push('No encontré la pista ' + c.clave));
+  lista(o.vecinos).forEach(n => {
+    const nombre = String((n || {}).nombre || '').trim(); if (!nombre) return;
+    let v = S.vecinos.find(x => llano(x.nombre) === llano(nombre) || (n.antes && llano(x.nombre) === llano(n.antes)));
+    if (!v) { v = {id:nid('v'), nombre, rol:'', paso:0, visible:true}; S.vecinos.push(v); }
+    v.nombre = nombre; if (n.rol != null) v.rol = String(n.rol);
+    if (n.paso != null) v.paso = Math.max(num(v.paso), clamp(num(n.paso), 0, 3)); // el hilo nunca retrocede
+    if (n.visible != null) v.visible = n.visible === true;
+    R.vecinos++;
+  });
+  const A = S.asistencia, hasta = clamp(num(o.turnos), 0, 60);
+  while (A.turnos.length < hasta) { A.turnos.push({tipo:'tirada', posts:{}}); R.turnos++; }
+  Object.entries(o.asistencia || {}).forEach(([i, posts]) => {
+    const T = A.turnos[i - 1]; if (!T) { R.avisos.push('No existe el turno ' + i + ' en Asistencias'); return; }
+    Object.entries(posts || {}).forEach(([n, c]) => { const p = pj(n), k = POSTEO_PALABRA[llano(c)]; if (!p) return;
+      if (!k) { R.avisos.push(`Asistencia que no entiendo (${n}: ${c})`); return; }
+      if (T.posts[p.id] !== k) { T.posts[p.id] = k; R.asis++; } });
+  });
+  return R;
+}
+$('#btnTurno').onclick = () => cajaImport('PEGAR TURNO',
+  'Pega el resumen de un turno: carga juntas las tiradas, las pistas, quién sabe cada una, los vecinos y las asistencias. No cambia la franja, el mapa ni las fichas, y lo que ya está no se duplica.',
+  '{&quot;tipo&quot;:&quot;lindenmere-turno&quot;, ...}',
+  async txt => {
+    let o; try { o = JSON.parse(txt); } catch (e) { return 'Eso no es un JSON válido. No se cargó nada.'; }
+    if (!o || o.tipo !== 'lindenmere-turno') return 'Eso no tiene el formato de un turno. No se cargó nada.';
+    const R = pegarTurno(o), t = R.tir;
+    edPista = edVec = edTir = null; cambio(); renderAll();
+    return [t ? `Tiradas: ${t.creadas} creadas, ${t.completadas} completadas, ${t.actualizadas} actualizadas` : '',
+      `Pistas nuevas: ${R.pistas}${R.yaPistas ? ` (${R.yaPistas} ya estaban)` : ''} · Repartidas a personajes: ${R.repartos}`,
+      `Vecinos: ${R.vecinos} · Asistencias cambiadas: ${R.asis} · Turnos agregados: ${R.turnos}`,
+      ...[...R.avisos, ...(t ? [...t.faltan.map(x => 'Tirada sin personaje: ' + x), ...t.malas.map(x => 'Dado fuera de rango: ' + x), ...t.dados.map(x => 'Cambió el dado de ' + x)] : [])].map(esc)].filter(Boolean).join('<br>');
   });
 
 renderAll();
